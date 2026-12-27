@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Top Down Trading | World ETFs & Indexes (pg. 33)</title>
@@ -459,7 +459,7 @@ function flagImg(sym) {
          + `alt="${iso.toUpperCase()}" class="flag-img" onerror="this.style.display='none'">`;
 }
 
-function homeURL(sym) { return 'coming_soon.html'; }
+function homeURL(sym) { return `/static/pages/${DEMO_PAGE(sym)}`; }
 
 /* ── ETF NAMES ───────────────────────────────────────────── */
 const NAMES = {

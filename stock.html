@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stock — Top Down Trading</title>
@@ -634,10 +634,10 @@ function closeMenu() {
 }
 function doSearch() {
   const q = document.getElementById('searchInput').value.trim().toUpperCase();
-  if (q) window.open(`coming_soon.html`, '_blank');
+  if (q) window.open(DEMO_PAGE(q), '_blank');
 }
 function goIssue(sym) {
-  window.open(`coming_soon.html`, '_blank');
+  window.open(DEMO_PAGE(sym), '_blank');
 }
 </script>
 </body>

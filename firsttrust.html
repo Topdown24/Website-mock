@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Trust ETFs — Sponsor Page</title>
+<style>
+:root {
+  --bg:#08111e; --panel:#0d1829; --panel-alt:#0a1420;
+  --border:#1a2d44; --border-lite:#243c58;
+  --text:#b8cce0; --text-dim:#5a7a9a; --text-bright:#ddeeff;
+  --accent:#2a7abf; --accent-glow:#3090d8;
+  --z1:#00cc55; --z2:#88cc44; --z3:#7a9aaa;
+  --z4:#aa9a7a; --z5:#ddcc00; --z6:#e83535;
+  --font-mono:'Courier New',Courier,monospace;
+  --font-ui:'Trebuchet MS',Tahoma,Geneva,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:13px;min-height:100vh}
+
+.header-bar{background:var(--panel);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:10px}
+.btn-nav{background:#1a2d44;color:var(--text-bright);border:1px solid var(--border-lite);padding:5px 14px;font-family:var(--font-ui);font-size:12px;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:background .15s,border-color .15s}
+.btn-nav:hover{background:#243c58;border-color:var(--accent);color:#fff}
+.search-box{background:#060f1a;border:1px solid var(--border-lite);color:var(--text-bright);padding:5px 10px;font-family:var(--font-mono);font-size:12px;width:180px;outline:none}
+.search-box:focus{border-color:var(--accent)}
+.search-box::placeholder{color:var(--text-dim)}
+
+.sponsor-nav{background:var(--panel-alt);border-bottom:1px solid var(--border);padding:5px 16px;text-align:right;font-size:11px}
+.sponsor-nav a{color:var(--accent-glow);text-decoration:none;margin-left:12px;letter-spacing:.03em}
+.sponsor-nav a:hover{color:#fff;text-decoration:underline}
+.sponsor-nav a.active{color:#fff;font-weight:bold}
+
+.page-title-block{padding:14px 16px 0;text-align:center}
+.page-title{font-size:20px;font-weight:bold;color:var(--text-bright);letter-spacing:.04em;text-transform:uppercase}
+
+.desc-block{margin:10px 16px 6px;background:var(--panel);border:1px solid var(--border);padding:10px 14px}
+.desc-text{color:var(--text);line-height:1.55;font-size:12px}
+.desc-text.collapsed{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.desc-toggle{background:none;border:none;color:var(--accent-glow);font-size:11px;cursor:pointer;margin-top:4px;padding:0;letter-spacing:.04em}
+.desc-toggle:hover{color:#fff}
+
+.main-body{display:flex;height:calc(100vh - 125px);overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{width:285px;min-width:285px;border-right:2px solid var(--border-lite);display:flex;flex-direction:column;overflow:hidden;background:var(--panel-alt)}
+.sidebar-header{padding:8px 10px 6px;border-bottom:1px solid var(--border);flex-shrink:0}
+.sidebar-title{font-weight:bold;font-size:12px;color:var(--text-bright);text-align:center;display:block;margin-bottom:5px}
+.toggle-btns{display:flex;gap:4px;justify-content:center}
+.toggle-btn{background:#1a2d44;color:var(--text-dim);border:1px solid var(--border);padding:3px 10px;font-size:11px;cursor:pointer;font-family:var(--font-ui);transition:all .15s}
+.toggle-btn.active{background:var(--accent);color:#fff;border-color:var(--accent-glow)}
+.toggle-btn:hover:not(.active){border-color:var(--accent);color:var(--text-bright)}
+.sidebar-scroll{overflow-y:auto;flex:1}
+.sidebar-scroll::-webkit-scrollbar{width:4px}
+.sidebar-scroll::-webkit-scrollbar-track{background:var(--bg)}
+.sidebar-scroll::-webkit-scrollbar-thumb{background:var(--border-lite)}
+
+/* RIGHT CONTENT */
+.right-content{flex:1;overflow-y:auto;padding:10px 14px}
+.right-content::-webkit-scrollbar{width:5px}
+.right-content::-webkit-scrollbar-track{background:var(--bg)}
+.right-content::-webkit-scrollbar-thumb{background:var(--border-lite)}
+
+/* IR TABLE */
+.ir-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:11px}
+.ir-table th{background:#0d1829;color:var(--text-dim);padding:4px 6px;text-align:left;border-bottom:1px solid var(--border);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ir-table th.sortable{cursor:pointer;user-select:none}
+.ir-table th.sortable:hover{color:var(--text-bright)}
+.ir-table th.sort-active{color:var(--accent-glow)}
+.sort-arrow{font-size:10px;margin-left:3px;opacity:0.5}
+.sort-arrow.active{opacity:1;color:var(--accent-glow)}
+.ir-table td{padding:3px 6px;border-bottom:1px solid #0e1a28;white-space:nowrap}
+.ir-table tr:hover td{background:#111e30}
+.col-symbol{color:var(--text-bright);font-weight:bold}
+.zone-badge{display:inline-block;padding:1px 5px;font-size:10px;font-weight:bold;border-radius:2px;color:#000}
+
+.histo-wrap{margin-bottom:14px}
+.section-title{font-weight:bold;font-size:13px;color:var(--text-bright);text-align:center;margin-bottom:6px;letter-spacing:.03em}
+.histo-svg-box{background:var(--panel);border:1px solid var(--border);overflow:hidden}
+
+/* Two-level boxed title with explanation */
+.boxed-title-block{border:1px solid var(--border-lite);text-align:center;padding:8px 20px 10px;margin:14px 0 10px;background:var(--panel)}
+.boxed-title-line1{font-weight:bold;font-size:13px;color:var(--text-bright);letter-spacing:.03em;display:block}
+.boxed-title-line2{font-weight:bold;font-size:13px;color:var(--text-bright);letter-spacing:.03em;display:block;margin-bottom:6px}
+.boxed-title-explanation{font-style:italic;font-size:11px;color:var(--text-dim);line-height:1.45;border-top:1px solid var(--border);padding-top:6px;margin-top:2px}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toggle-wrap{background:var(--panel);border:1px solid var(--border)}
+.toggle-header{background:var(--panel-alt);border-bottom:1px solid var(--border);padding:6px 10px;display:flex;align-items:center;justify-content:space-between}
+.toggle-title{font-weight:bold;font-size:12px;color:var(--text-bright)}
+.scroll-table{max-height:340px;overflow-y:auto}
+.scroll-table::-webkit-scrollbar{width:4px}
+.scroll-table::-webkit-scrollbar-track{background:var(--bg)}
+.scroll-table::-webkit-scrollbar-thumb{background:var(--border-lite)}
+
+#histo-tip{position:fixed;background:#0d1829;border:1px solid #3090d8;color:#ddeeff;font-family:'Courier New',monospace;font-size:11px;padding:5px 9px;pointer-events:none;display:none;z-index:999;white-space:nowrap;border-radius:2px;box-shadow:0 2px 12px rgba(0,0,0,0.6)}
+</style>
+</head>
+<body>
+
+<div id="histo-tip"></div>
+
+<!-- HEADER (FT.1) -->
+<div class="header-bar">
+  <button class="btn-nav" onclick="history.back()">◀ Back</button>
+  <input class="search-box" type="text" placeholder="Search ticker…" id="searchInput"
+    onkeydown="if(event.key==='Enter'){var q=this.value.trim().toUpperCase();if(q)alert('Search: '+q);}">
+  <button class="btn-nav" onclick="var q=document.getElementById('searchInput').value.trim().toUpperCase();if(q)alert('Search: '+q);">Search</button>
+</div>
+
+<!-- SPONSOR NAV (FT.2) -->
+<div class="sponsor-nav">
+  <a href="ishares.html">iShares</a>
+  <a href="statestreet.html">State Street</a>
+  <a href="invesco.html">Invesco</a>
+  <a href="globx.html">Global X</a>
+  <a href="vanguard.html">Vanguard</a>
+  <a href="vaneck.html">Van Eck</a>
+  <a href="proshares.html">ProShares</a>
+  <a href="others.html">Others</a>
+  <a href="firsttrust.html" class="active">First Trust</a>
+</div>
+
+<!-- PAGE TITLE + DESCRIPTION (FT.3) -->
+<div class="page-title-block">
+  <div class="page-title">First Trust ETFs</div>
+</div>
+<div class="desc-block">
+  <div class="desc-text collapsed" id="descText">
+    First Trust Portfolios L.P. and First Trust Advisors L.P. were founded in 1991 and are headquartered in Wheaton, Illinois. The firms operate as sister companies with a shared mission to offer investors trusted investment products and advisory services. First Trust Advisors L.P. was formed as an Illinois limited partnership with The Charger Corporation serving as general partner. As of December 2025, First Trust Advisors L.P. manages approximately $189.9 billion in assets and serves over 5,000 clients. The firm provides investment management services across multiple product structures including unit investment trusts, exchange-traded funds, mutual funds, closed-end funds, and separately managed accounts for institutional and retail investors. First Trust's investment capabilities cover equity, fixed income, and alternative asset classes. First Trust pioneered several innovations in the ETF industry. In December 2006, the firm launched the First Trust Value Line Dividend Index Fund, which became the first closed-end fund to convert to an exchange-traded fund structure. First Trust developed and trademarked the AlphaDEX methodology, a rules-based selection process that enhances traditional indexing concepts. The AlphaDEX trademark has been licensed to index providers for use in creating specialized market indexes. The firm's approach to investing emphasizes five core principles: know what you own, invest for the long-term, employ discipline, rebalance, and control taxes. First Trust primarily serves the financial advisor market, working closely with investment professionals who use First Trust products to help their clients define goals and develop long-term investment strategies. First Trust Portfolios L.P. serves as principal underwriter for First Trust exchange-traded funds. Information gathered from company website.
+  </div>
+  <button class="desc-toggle" id="descBtn" onclick="toggleDesc()">▼ Show More</button>
+</div>
+
+<!-- MAIN BODY -->
+<div class="main-body">
+
+  <!-- SIDEBAR — Left Hand Toggle (FT.4 / full list) -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">First Trust ETFs</span>
+      <div class="toggle-btns">
+        <button class="toggle-btn active" data-group="all" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
+        <button class="toggle-btn"        data-group="all" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+      </div>
+    </div>
+    <div class="sidebar-scroll">
+      <table class="ir-table">
+        <thead>
+          <tr>
+            <th>Tick</th><th>Name</th>
+            <th class="sortable sort-active" onclick="handleSortClick('all','ir')" id="all-th-ir" style="text-align:center">
+              IR <span class="sort-arrow active" id="all-arr-ir">↓</span>
+            </th>
+            <th style="text-align:center">Zn</th>
+          </tr>
+        </thead>
+        <tbody id="all-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="right-content">
+
+    <!-- HISTOGRAM (FT.5) -->
+    <div class="histo-wrap">
+      <div class="section-title">First Trust ETFs — 90-day Implied Risk Histogram</div>
+      <div class="histo-svg-box">
+        <svg id="mainHisto" viewBox="0 0 920 268" width="100%"
+             preserveAspectRatio="xMidYMid meet" style="display:block;"></svg>
+      </div>
+    </div>
+
+    <!-- TWO-LEVEL BOXED TITLE WITH EXPLANATION (FT.6) -->
+    <div class="boxed-title-block">
+      <span class="boxed-title-line1">First Trust ETFs</span>
+      <span class="boxed-title-line2">With Members and Without Members</span>
+      <div class="boxed-title-explanation">
+        Membership lists of some ETFs are difficult to obtain for various reasons. ETFs With Members have base pages that contain histograms and toggles, while the base pages for ETFs Without Members don't contain histograms or toggles.
+      </div>
+    </div>
+
+    <!-- TWO-COL TOGGLES (FT.7 & FT.8) -->
+    <div class="two-col">
+
+      <!-- WITH MEMBERS (FT.7) -->
+      <div class="toggle-wrap">
+        <div class="toggle-header">
+          <span class="toggle-title">First Trust ETFs With Members</span>
+          <div class="toggle-btns">
+            <button class="toggle-btn active" data-group="with" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
+            <button class="toggle-btn"        data-group="with" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+          </div>
+        </div>
+        <div class="scroll-table">
+          <table class="ir-table">
+            <thead>
+              <tr>
+                <th>Ticker</th><th>Name</th>
+                <th class="sortable sort-active" onclick="handleSortClick('with','ir')" id="with-th-ir" style="text-align:center">IR <span class="sort-arrow active" id="with-arr-ir">↓</span></th>
+                <th style="text-align:center">Zn</th>
+                <th class="sortable" onclick="handleSortClick('with','3mo')" id="with-th-3mo" style="text-align:center;padding-left:14px">3Mo Ago <span class="sort-arrow" id="with-arr-3mo">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="with-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WITHOUT MEMBERS (FT.8) -->
+      <div class="toggle-wrap">
+        <div class="toggle-header">
+          <span class="toggle-title">First Trust ETFs Without Members</span>
+          <div class="toggle-btns">
+            <button class="toggle-btn active" data-group="without" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
+            <button class="toggle-btn"        data-group="without" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+          </div>
+        </div>
+        <div class="scroll-table">
+          <table class="ir-table">
+            <thead>
+              <tr>
+                <th>Ticker</th><th>Name</th>
+                <th class="sortable sort-active" onclick="handleSortClick('without','ir')" id="without-th-ir" style="text-align:center">IR <span class="sort-arrow active" id="without-arr-ir">↓</span></th>
+                <th style="text-align:center">Zn</th>
+                <th class="sortable" onclick="handleSortClick('without','3mo')" id="without-th-3mo" style="text-align:center;padding-left:14px">3Mo Ago <span class="sort-arrow" id="without-arr-3mo">↕</span></th>
+              </tr>
+            </thead>
+            <tbody id="without-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /right-content -->
+</div><!-- /main-body -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA — 77 unique ETFs (false IR readings)
+// Notes:
+//   FXH duplicate removed; FNX duplicate removed
+//   AIRR & FIW both kept (distinct tickers, different funds)
+//   FEUZ used (FEOZ in source = typo)
+//   AFMC added from Without Members list
+//   EMOT kept in Without Members per spec
+// ═══════════════════════════════════════════════════════════
+
+const WITH_DATA = [
+  {t:'FCG',  name:'Natural Gas ETF',                         ir90: 88,ir10: 82,ir90_3mo: 65,ir10_3mo: 58},
+  {t:'FMTL', name:'Indxx Critical Metals ETF',               ir90: 78,ir10: 72,ir90_3mo: 55,ir10_3mo: 48},
+  {t:'FAN',  name:'Global Wind Energy ETF',                  ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
+  {t:'FPWR', name:'EIP Power Solutions ETF',                 ir90: 58,ir10: 52,ir90_3mo: 36,ir10_3mo: 28},
+  {t:'FIW',  name:'Water ETF',                               ir90: 52,ir10: 46,ir90_3mo: 30,ir10_3mo: 22},
+  {t:'FTXN', name:'Nasdaq Oil & Gas ETF',                    ir90: 42,ir10: 36,ir90_3mo: 20,ir10_3mo: 12},
+  {t:'AIRR', name:'RBA American Industrial Renaissance ETF', ir90: 38,ir10: 32,ir90_3mo: 16,ir10_3mo:  8},
+  {t:'DGLO', name:'RBA Deglobalization ETF',                  ir90: 34,ir10: 28,ir90_3mo: 12,ir10_3mo:  4},
+  {t:'FRI',  name:'S&P REIT Index Fund',                     ir90: 28,ir10: 22,ir90_3mo:  6,ir10_3mo: -2},
+  {t:'FXO',  name:'Financials AlphaDEX Fund',                ir90: 25,ir10: 19,ir90_3mo:  3,ir10_3mo: -5},
+  {t:'FXG',  name:'Consumer Staples AlphaDEX Fund',          ir90: 22,ir10: 16,ir90_3mo:  0,ir10_3mo: -8},
+  {t:'FTXG', name:'Nasdaq Food & Beverage ETF',              ir90: 18,ir10: 12,ir90_3mo: -4,ir10_3mo:-12},
+  {t:'MISL', name:'Indxx Aerospace & Defense Fund',          ir90: 15,ir10:  9,ir90_3mo: -7,ir10_3mo:-14},
+  {t:'DVOL', name:'DW Momentum & Low Volatility ETF',        ir90: 12,ir10:  6,ir90_3mo:-10,ir10_3mo:-18},
+  {t:'FXR',  name:'Industrials AlphaDEX Fund',               ir90: -5,ir10: -9,ir90_3mo:-25,ir10_3mo:-30},
+  {t:'FXH',  name:'Health Care AlphaDEX Fund',               ir90: -8,ir10:-12,ir90_3mo:-28,ir10_3mo:-34},
+  {t:'DVLU', name:'DW Momentum & Value ETF',                 ir90:-10,ir10:-14,ir90_3mo:-30,ir10_3mo:-36},
+  {t:'FV',   name:'DW Focus 5 ETF',                          ir90:-12,ir10:-16,ir90_3mo:-32,ir10_3mo:-38},
+  {t:'FVC',  name:'DW Dynamic Focus 5 ETF',                  ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-40},
+  {t:'DALI', name:'DW DALI Equity ETF',                      ir90:-18,ir10:-22,ir90_3mo:-38,ir10_3mo:-44},
+  {t:'EDOW', name:'Dow 30 Equal Weight ETF',                 ir90: -5,ir10: -9,ir90_3mo:-25,ir10_3mo:-30},
+  {t:'DOGG', name:'DJIA Dogs 10 Target Income ETF',          ir90:-22,ir10:-26,ir90_3mo:-42,ir10_3mo:-48},
+  {t:'BNGE', name:'S-Network Streaming & Gaming ETF',        ir90:-35,ir10:-38,ir90_3mo:-55,ir10_3mo:-62},
+  {t:'QQEW', name:'Nasdaq-100 Select Equal Weight ETF',      ir90:-38,ir10:-42,ir90_3mo:-58,ir10_3mo:-65},
+  {t:'ISHP', name:'S-Network E-Commerce ETF',                ir90:-42,ir10:-46,ir90_3mo:-62,ir10_3mo:-69},
+  {t:'FTXR', name:'Nasdaq Transportation ETF',               ir90:-38,ir10:-42,ir90_3mo:-58,ir10_3mo:-65},
+  {t:'FTXH', name:'Nasdaq Pharmaceuticals ETF',              ir90:-45,ir10:-48,ir90_3mo:-65,ir10_3mo:-72},
+  {t:'NXTG', name:'Indxx NextG ETF',                         ir90:-42,ir10:-46,ir90_3mo:-62,ir10_3mo:-69},
+  {t:'CARZ', name:'S-Network Future Vehicles & Tech ETF',    ir90:-48,ir10:-52,ir90_3mo:-68,ir10_3mo:-75},
+  {t:'MDEV', name:'Indxx Medical Devices ETF',               ir90:-48,ir10:-52,ir90_3mo:-68,ir10_3mo:-75},
+  {t:'QQXT', name:'Nasdaq-100 Ex-Technology Index Fund',     ir90:-45,ir10:-48,ir90_3mo:-65,ir10_3mo:-72},
+  {t:'FDN',  name:'Dow Jones Internet Index Fund',           ir90:-55,ir10:-58,ir90_3mo:-75,ir10_3mo:-82},
+  {t:'XPND', name:'Expanded Technology ETF',                 ir90:-55,ir10:-58,ir90_3mo:-75,ir10_3mo:-82},
+  {t:'FTXO', name:'Nasdaq Bank ETF',                         ir90:-62,ir10:-66,ir90_3mo:-82,ir10_3mo:-88},
+  {t:'SKYY', name:'Cloud Computing ETF',                     ir90:-68,ir10:-72,ir90_3mo:-88,ir10_3mo:-92},
+  {t:'FAI',  name:'Bloomberg Artificial Intelligence ETF',   ir90:-72,ir10:-76,ir90_3mo:-90,ir10_3mo:-94},
+  {t:'EKG',  name:'Nasdaq Lux Digital Health Solutions ETF', ir90:-75,ir10:-78,ir90_3mo:-90,ir10_3mo:-94},
+  {t:'FTXL', name:'Nasdaq Semiconductor ETF',                ir90:-78,ir10:-82,ir90_3mo:-92,ir10_3mo:-96},
+  {t:'CIBR', name:'Nasdaq Cybersecurity ETF',                ir90:-85,ir10:-88,ir90_3mo:-95,ir10_3mo:-98},
+  {t:'ROBT', name:'Nasdaq AI & Robotics ETF',                ir90:-88,ir10:-92,ir90_3mo:-95,ir10_3mo:-98}
+];
+
+const WITHOUT_DATA = [
+  {t:'IGLD', name:'Gold Strategy Target Income ETF',         ir90: 82,ir10: 76,ir90_3mo: 58,ir10_3mo: 50},
+  {t:'FLN',  name:'Latin America AlphaDEX Fund',             ir90: 76,ir10: 70,ir90_3mo: 52,ir10_3mo: 44},
+  {t:'FEM',  name:'Emerging Markets AlphaDEX Fund',          ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
+  {t:'FEMS', name:'Emerging Markets Small Cap AlphaDEX Fund',ir90: 62,ir10: 55,ir90_3mo: 40,ir10_3mo: 32},
+  {t:'NFTY', name:'India NIFTY 50 Equal Weight ETF',         ir90: 58,ir10: 52,ir90_3mo: 36,ir10_3mo: 28},
+  {t:'FCA',  name:'China AlphaDEX Fund',                     ir90: 55,ir10: 48,ir90_3mo: 34,ir10_3mo: 26},
+  {t:'FPA',  name:'Asia Pacific ex-Japan AlphaDEX Fund',     ir90: 50,ir10: 44,ir90_3mo: 28,ir10_3mo: 20},
+  {t:'FJP',  name:'Japan AlphaDEX Fund',                     ir90: 46,ir10: 40,ir90_3mo: 24,ir10_3mo: 16},
+  {t:'WCMW', name:'WCM Developing World Equity ETF',         ir90: 42,ir10: 36,ir90_3mo: 20,ir10_3mo: 12},
+  {t:'EMOT', name:'S&P 500 Economic Moat ETF',               ir90: 38,ir10: 32,ir90_3mo: 16,ir10_3mo:  8},
+  {t:'FDNI', name:'Dow Jones International Internet ETF',    ir90: 38,ir10: 32,ir90_3mo: 16,ir10_3mo:  8},
+  {t:'FDT',  name:'Developed Markets ex-US AlphaDEX Fund',   ir90: 32,ir10: 26,ir90_3mo: 10,ir10_3mo:  3},
+  {t:'FDTS', name:'Dev Markets ex-US Small Cap AlphaDEX Fund',ir90: 28,ir10: 22,ir90_3mo:  6,ir10_3mo: -2},
+  {t:'WCMI', name:'WCM International Equity ETF',            ir90: 22,ir10: 16,ir90_3mo:  0,ir10_3mo: -8},
+  {t:'FEP',  name:'Europe AlphaDEX Fund',                    ir90: 22,ir10: 16,ir90_3mo:  0,ir10_3mo: -8},
+  {t:'FEUZ', name:'Eurozone AlphaDEX ETF',                   ir90: 18,ir10: 12,ir90_3mo: -4,ir10_3mo:-12},
+  {t:'FGM',  name:'Germany AlphaDEX Fund',                   ir90: 16,ir10: 10,ir90_3mo: -6,ir10_3mo:-13},
+  {t:'FAB',  name:'Multi-Cap Value AlphaDEX Fund',           ir90: 14,ir10:  8,ir90_3mo: -8,ir10_3mo:-15},
+  {t:'FKU',  name:'United Kingdom AlphaDEX Fund',            ir90: 12,ir10:  6,ir90_3mo:-10,ir10_3mo:-17},
+  {t:'FSZ',  name:'Switzerland AlphaDEX Fund',               ir90: 10,ir10:  4,ir90_3mo:-12,ir10_3mo:-18},
+  {t:'FTA',  name:'Large Cap Value AlphaDEX Fund',           ir90:  8,ir10:  2,ir90_3mo:-14,ir10_3mo:-20},
+  {t:'FNK',  name:'Mid Cap Value AlphaDEX Fund',             ir90:  5,ir10: -1,ir90_3mo:-17,ir10_3mo:-23},
+  {t:'BUFQ', name:'Laddered Nasdaq Buffer ETF',              ir90: -5,ir10: -9,ir90_3mo:-25,ir10_3mo:-30},
+  {t:'FTLS', name:'Long/Short Equity ETF',                   ir90: -8,ir10:-12,ir90_3mo:-28,ir10_3mo:-34},
+  {t:'FEX',  name:'Large Cap Core AlphaDEX Fund',            ir90: -8,ir10:-12,ir90_3mo:-28,ir10_3mo:-34},
+  {t:'FTHI', name:'BuyWrite Income ETF',                     ir90:-10,ir10:-14,ir90_3mo:-30,ir10_3mo:-36},
+  {t:'FNX',  name:'Mid Cap Core AlphaDEX Fund',              ir90:-12,ir10:-16,ir90_3mo:-32,ir10_3mo:-38},
+  {t:'FTQI', name:'Nasdaq BuyWrite Income ETF',              ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-40},
+  {t:'FAD',  name:'Multi Cap Growth AlphaDEX Fund',          ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-40},
+  {t:'FYX',  name:'Small Cap Core AlphaDEX Fund',            ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-40},
+  {t:'AFMC', name:'Active Factor Mid Cap ETF',               ir90:-18,ir10:-22,ir90_3mo:-38,ir10_3mo:-44},
+  {t:'FTKI', name:'Small Cap BuyWrite Income ETF',           ir90:-20,ir10:-24,ir90_3mo:-40,ir10_3mo:-46},
+  {t:'FTC',  name:'Large Cap Growth AlphaDEX Fund',          ir90:-20,ir10:-24,ir90_3mo:-40,ir10_3mo:-46},
+  {t:'FYT',  name:'Small Cap Value AlphaDEX Fund',           ir90:-22,ir10:-26,ir90_3mo:-42,ir10_3mo:-48},
+  {t:'FNY',  name:'Mid Cap Growth AlphaDEX Fund',            ir90:-25,ir10:-28,ir90_3mo:-45,ir10_3mo:-52},
+  {t:'FYC',  name:'Small Cap Growth AlphaDEX Fund',          ir90:-28,ir10:-32,ir90_3mo:-48,ir10_3mo:-55},
+  {t:'FXD',  name:'Consumer Discretionary AlphaDEX Fund',    ir90:-38,ir10:-42,ir90_3mo:-58,ir10_3mo:-65}
+];
+
+// Combine — WITH first so dedup keeps WITH entry if ticker appears in both
+const _seen = new Set();
+const ALL_DATA = [...WITH_DATA, ...WITHOUT_DATA].filter(d=>{
+  if(_seen.has(d.t)) return false; _seen.add(d.t); return true;
+});
+
+// ═══════════════════════════════════════
+// ZONE META
+// ═══════════════════════════════════════
+const ZONE_META = [
+  {label:'Zone 1',range:'+99 to +67',color:'#00cc55',bg:'rgba(0,204,85,0.07)'},
+  {label:'Zone 2',range:'+66 to +34',color:'#88cc44',bg:'rgba(136,204,68,0.07)'},
+  {label:'Zone 3',range:'+33 to +1', color:'#7a9aaa',bg:'rgba(122,154,170,0.07)'},
+  {label:'Zone 4',range:'−1 to −33', color:'#aa9a7a',bg:'rgba(170,154,122,0.07)'},
+  {label:'Zone 5',range:'−34 to −66',color:'#ddcc00',bg:'rgba(221,204,0,0.07)'},
+  {label:'Zone 6',range:'−67 to −99',color:'#e83535',bg:'rgba(232,53,53,0.07)'}
+];
+
+// ═══════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════
+function irToZone(ir){
+  if(ir>=67)return 1; if(ir>=34)return 2; if(ir>=1)return 3;
+  if(ir>=-33)return 4; if(ir>=-66)return 5; return 6;
+}
+function irToGlobalSlot(ir){
+  return Math.min(23,Math.max(0,Math.floor((99-ir)/8.25)));
+}
+const ZC={1:'#00cc55',2:'#88cc44',3:'#7a9aaa',4:'#aa9a7a',5:'#ddcc00',6:'#e83535'};
+function zoneBadge(z){return`<span class="zone-badge" style="background:${ZC[z]};color:#000">Z${z}</span>`}
+function irColor(ir){return ir>0?'#00cc55':ir<0?'#e83535':'#b8cce0'}
+function fmtIR(ir){return(ir>0?'+':'')+ir}
+
+const sortState   = {all:{field:'ir',dir:1}, with:{field:'ir',dir:1}, without:{field:'ir',dir:1}};
+const periodState = {all:'90', with:'90', without:'90'};
+
+function renderToggleTable(gid){
+  const map={all:ALL_DATA, with:WITH_DATA, without:WITHOUT_DATA};
+  const data=map[gid]; if(!data)return;
+  const period=periodState[gid];
+  const {field,dir}=sortState[gid];
+  const irField=period==='90'?'ir90':'ir10';
+  const moField=period==='90'?'ir90_3mo':'ir10_3mo';
+  const sortField=field==='ir'?irField:moField;
+  const sorted=[...data].sort((a,b)=>dir*(b[sortField]-a[sortField]));
+  const tbody=document.getElementById(`${gid}-tbody`); if(!tbody)return;
+  const hasThreeMo=(gid!=='all');
+  tbody.innerHTML=sorted.map(d=>{
+    const ir=d[irField],mo=d[moField],z=irToZone(ir);
+    const nm=d.name.length>22?d.name.slice(0,22)+'…':d.name;
+    const moCell=hasThreeMo
+      ?`<td style="color:${irColor(mo)};font-size:10px;text-align:center;padding-left:14px;font-family:'Courier New',monospace">${fmtIR(mo)}</td>`:'';
+    return`<tr>
+      <td class="col-symbol">${d.t}</td>
+      <td style="color:var(--text-dim);font-size:10px" title="${d.name}">${nm}</td>
+      <td style="color:${irColor(ir)};text-align:center;font-family:'Courier New',monospace;font-size:11px">${fmtIR(ir)}</td>
+      <td style="text-align:center">${zoneBadge(z)}</td>
+      ${moCell}
+    </tr>`;
+  }).join('');
+  updateSortArrows(gid);
+}
+
+function updateSortArrows(gid){
+  const {field,dir}=sortState[gid];
+  const sym=dir===1?'↓':'↑';
+  ['ir','3mo'].forEach(f=>{
+    const th=document.getElementById(`${gid}-th-${f}`);
+    const ar=document.getElementById(`${gid}-arr-${f}`);
+    if(!th||!ar)return;
+    if(field===f){th.classList.add('sort-active');ar.classList.add('active');ar.textContent=sym;}
+    else{th.classList.remove('sort-active');ar.classList.remove('active');ar.textContent='↕';}
+  });
+}
+
+function handlePeriodToggle(btn){
+  const{group,period}=btn.dataset;
+  btn.closest('.toggle-btns').querySelectorAll('.toggle-btn')
+     .forEach(b=>b.classList.toggle('active',b===btn));
+  periodState[group]=period;
+  renderToggleTable(group);
+}
+
+function handleSortClick(gid,field){
+  const st=sortState[gid];
+  if(st.field===field){st.dir*=-1;} else{st.field=field;st.dir=1;}
+  renderToggleTable(gid);
+}
+
+function toggleDesc(){
+  const t=document.getElementById('descText'),b=document.getElementById('descBtn');
+  if(t.classList.contains('collapsed')){t.classList.remove('collapsed');b.textContent='▲ Show Less';}
+  else{t.classList.add('collapsed');b.textContent='▼ Show More';}
+}
+
+// ═══════════════════════════════════════
+// HISTOGRAM
+// ═══════════════════════════════════════
+function buildHistogram(){
+  const W=920,OW=28,BX=OW,BW=W-2*OW,ZW=BW/6;
+  const SLOT_PITCH=BW/24;
+  let BY=205; const SH=13,SFS=9;
+  const BELL_A=168,BELL_FLOOR=16,BELL_SIG=ZW,BCX=BX+BW/2;
+
+  const slots=Array.from({length:24},()=>[]);
+  ALL_DATA.forEach(d=>{
+    const i=irToGlobalSlot(d.ir90);
+    slots[i].push({tr:d.t.slice(0,3),full:d.t,name:d.name,ir90:d.ir90});
+  });
+  slots.forEach(sl=>sl.sort((a,b)=>a.tr.localeCompare(b.tr)));
+
+  const _maxStk=Math.max(1,...slots.map(s=>s.length));
+  if(_maxStk*SH+20>BY)BY=_maxStk*SH+20;
+  const H=BY+63;
+  document.getElementById('mainHisto').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const LY_RANGE=BY+18,LY_ZONE=BY+31;
+
+  let s='';
+  s+=`<defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow"><feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>`;
+
+  s+=`<rect x="0" y="0" width="${OW}" height="${H}" fill="rgba(0,0,0,0.3)"/>`;
+  s+=`<rect x="${BX+BW}" y="0" width="${OW}" height="${H}" fill="rgba(0,0,0,0.3)"/>`;
+  for(let z=0;z<6;z++){
+    const zm=ZONE_META[z];
+    s+=`<rect x="${(BX+z*ZW).toFixed(1)}" y="0" width="${ZW.toFixed(1)}" height="${BY}" fill="${zm.bg}"/>`;
+  }
+  for(let z=0;z<=6;z++){
+    const x=(BX+z*ZW).toFixed(1),op=(z===0||z===6)?'0.45':'0.22',sw=(z===0||z===6)?1.5:1;
+    s+=`<line x1="${x}" y1="0" x2="${x}" y2="${BY}" stroke="rgba(255,255,255,${op})" stroke-width="${sw}"/>`;
+  }
+  for(let i=1;i<24;i++){
+    const x=(BX+i*SLOT_PITCH).toFixed(1);
+    s+=`<line x1="${x}" y1="8" x2="${x}" y2="${BY}" stroke="rgba(255,255,255,0.055)" stroke-width="0.5" stroke-dasharray="3,6"/>`;
+  }
+  s+=`<line x1="0" y1="${BY}" x2="${W}" y2="${BY}" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>`;
+
+  let cp='';
+  for(let px=BX;px<=BX+BW;px+=2){
+    const dx=px-BCX,fy=BY-(BELL_A*Math.exp(-(dx*dx)/(2*BELL_SIG*BELL_SIG))+BELL_FLOOR);
+    cp+=(px===BX?`M${px.toFixed(1)},${fy.toFixed(1)}`:`L${px.toFixed(1)},${fy.toFixed(1)}`);
+  }
+  s+=`<path d="${cp}" fill="none" stroke="rgba(120,185,255,0.14)" stroke-width="8"/>`;
+  s+=`<path d="${cp}" fill="none" stroke="rgba(155,210,255,0.72)" stroke-width="1.6" stroke-dasharray="8,4" filter="url(#glow)"/>`;
+  s+=`<path d="${cp}" fill="none" stroke="rgba(205,235,255,0.38)" stroke-width="0.8" stroke-dasharray="8,4"/>`;
+
+  for(let i=0;i<24;i++){
+    const syms=slots[i]; if(!syms.length)continue;
+    const zIdx=Math.floor(i/4),color=ZONE_META[zIdx].color,zm=ZONE_META[zIdx];
+    const scx=(BX+(i+0.5)*SLOT_PITCH).toFixed(1),n=syms.length;
+    syms.forEach((sym,i2)=>{
+      const sy=(BY-(n-i2)*SH+SH*0.78).toFixed(1);
+      const sign=sym.ir90>0?'+':'';
+      const tip=`${sym.full} — ${sym.name}  |  90-IR: ${sign}${sym.ir90}  |  ${zm.label}`;
+      s+=`<text x="${scx}" y="${sy}" text-anchor="middle"
+        font-family="'Courier New',monospace" font-size="${SFS}" font-weight="bold"
+        fill="${color}" cursor="pointer" class="hsym" data-tip="${tip}"
+        filter="url(#softglow)">${sym.tr}</text>`;
+    });
+  }
+
+  for(let z=0;z<6;z++){
+    const zm=ZONE_META[z],zx=BX+z*ZW,zcx=(zx+ZW/2).toFixed(1);
+    s+=`<text x="${zcx}" y="${LY_RANGE}" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" fill="rgba(255,255,255,0.48)">${zm.range}</text>`;
+    s+=`<text x="${zcx}" y="${LY_ZONE}" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="10.5" font-weight="bold" fill="${zm.color}">${zm.label}</text>`;
+  }
+
+  const OL=OW/2,OR=BX+BW+OW/2;
+  s+=`<text x="${OL}" y="20" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8.5" font-weight="bold" fill="#00cc55">OOB</text>`;
+  s+=`<text x="${OL}" y="32" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8" fill="#00cc55" opacity="0.7">Weak</text>`;
+  s+=`<text x="${OL}" y="${BY-8}" text-anchor="middle" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#00cc55">[0]</text>`;
+  s+=`<text x="${OL}" y="${LY_RANGE}" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="rgba(0,204,85,0.45)">≥+99</text>`;
+  s+=`<text x="${OR}" y="20" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8.5" font-weight="bold" fill="#e83535">OOB</text>`;
+  s+=`<text x="${OR}" y="32" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8" fill="#e83535" opacity="0.7">Strong</text>`;
+  s+=`<text x="${OR}" y="${BY-8}" text-anchor="middle" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e83535">[0]</text>`;
+  s+=`<text x="${OR}" y="${LY_RANGE}" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="rgba(232,53,53,0.45)">≤−99</text>`;
+  s+=`<text x="${BX+8}" y="${H-5}" font-family="'Trebuchet MS',sans-serif" font-size="7.5" fill="rgba(0,204,85,0.4)">← Weak / Oversold</text>`;
+  s+=`<text x="${BX+BW-8}" y="${H-5}" text-anchor="end" font-family="'Trebuchet MS',sans-serif" font-size="7.5" fill="rgba(232,53,53,0.4)">Overbought / Strong →</text>`;
+
+  document.getElementById('mainHisto').innerHTML=s;
+  document.querySelectorAll('.hsym').forEach(el=>{
+    el.addEventListener('mouseenter',e=>{
+      const tip=document.getElementById('histo-tip');
+      tip.textContent=el.dataset.tip;tip.style.display='block';
+      tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-8)+'px';
+    });
+    el.addEventListener('mousemove',e=>{
+      const tip=document.getElementById('histo-tip');
+      tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-8)+'px';
+    });
+    el.addEventListener('mouseleave',()=>document.getElementById('histo-tip').style.display='none');
+  });
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderToggleTable('all');
+  renderToggleTable('with');
+  renderToggleTable('without');
+  buildHistogram();
+});
+</script>
+</body>
+</html>

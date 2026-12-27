@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Portfolio — Top Down Trading</title>
@@ -180,10 +180,10 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 <!-- ══ HEADER ══ -->
 <nav class="top-nav">
   <div class="nav-cell">
-    <button class="nav-btn" onclick="navTo('coming_soon.html','trackerPage')">Portfolio Tracker</button>
+    <button class="nav-btn" onclick="navTo('tracker.html','trackerPage')">Portfolio Tracker</button>
   </div>
   <div class="nav-cell">
-    <button class="nav-btn" onclick="navTo('coming_soon.html','choicesPage')">Portfolio Choices</button>
+    <button class="nav-btn" onclick="navTo('choices.html','choicesPage')">Portfolio Choices</button>
   </div>
   <div class="nav-cell">
     <button class="nav-btn inactive" id="community-btn" onclick="communityClick()">Portfolio Community</button>
@@ -449,7 +449,7 @@ function renderPtTable() {
     const ir=r[iF], z=irToZone(ir);
     const cls = r.type==='assess'?'row-assess':r.type==='index'?'row-index':'row-issue';
     return `<tr class="${cls}">
-      <td class="col-sym" onclick="navTo('coming_soon.html','symbolWindow')">${r.sym}</td>
+      <td class="col-sym" onclick="navTo('symbol/${DEMO_PAGE(r.sym)}','symbolWindow')">${r.sym}</td>
       <td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td class="col-zn">${zoneBadge(z)}</td>
     </tr>`;
@@ -668,12 +668,12 @@ function buildSectorCards() {
   pairs.forEach(([symA,symB])=>{
     html+=`<div class="chart-grid-2">`;
     [symA,symB].forEach(sym=>{
-      if(!sym){ html+=`<div class="card-empty"><div class="card-empty-msg">Empty sector slot</div><button class="card-empty-link" onclick="navTo('coming_soon.html','choicesPage')">Add in Portfolio Choices →</button></div>`; return; }
+      if(!sym){ html+=`<div class="card-empty"><div class="card-empty-msg">Empty sector slot</div><button class="card-empty-link" onclick="navTo('choices.html','choicesPage')">Add in Portfolio Choices →</button></div>`; return; }
       const ir = SAMPLE_IR[sym] || {r90:0,r10:0};
       const cid = `chart-${sym.toLowerCase().replace(/[^a-z0-9]/g,'')}`;
       chartQ.push({id:cid, z90:placeholderZone30(ir.r90), z10:placeholderZone30(ir.r10)});
       const ir90cls = irCls(ir.r90), ir10cls = irCls(ir.r10);
-      html+=`<div class="chart-card" onclick="navTo('coming_soon.html','symbolWindow')">
+      html+=`<div class="chart-card" onclick="navTo('symbol/${DEMO_PAGE(sym)}','symbolWindow')">
         <div class="cc-head">${symName(sym)} (${sym})</div>
         <div class="cc-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
         <div class="cc-cv"><canvas id="${cid}"></canvas></div>
@@ -729,7 +729,7 @@ function buildStockCards() {
         html+=`<div class="card-empty">
           <div class="card-empty-num">#${slotNum}</div>
           <div class="card-empty-msg">Empty portfolio slot</div>
-          <button class="card-empty-link" onclick="navTo('coming_soon.html','choicesPage')">Add a symbol in Portfolio Choices →</button>
+          <button class="card-empty-link" onclick="navTo('choices.html','choicesPage')">Add a symbol in Portfolio Choices →</button>
         </div>`;
       } else {
         const ir = SAMPLE_IR[sym] || {r90:0,r10:0,buyP:null,currP:null};
@@ -746,7 +746,7 @@ function buildStockCards() {
           : `<div class="cc-price"><span class="cc-price-range">Price data pending</span></div>`;
 
         /* Buy/Sell button state — set by updateCardState after injection */
-        html+=`<div class="chart-card has-num" id="card-${sym}" onclick="navTo('coming_soon.html','symbolWindow')">
+        html+=`<div class="chart-card has-num" id="card-${sym}" onclick="navTo('symbol/${DEMO_PAGE(sym)}','symbolWindow')">
           <div class="card-num">#${slotNum}</div>
           <div class="cc-head">${symName(sym)} (${sym})</div>
           <div class="cc-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
@@ -924,7 +924,7 @@ function navTo(url,winName){
 
 function communityClick(){
   if(CFG.sharing===true){
-    navTo('coming_soon.html','communityPage');
+    navTo('community.html','communityPage');
   } else {
     alert('Portfolio Community is not yet active.\n\nVisit your Portfolio Choices page and choose Share in Step 5 to join the community and activate this button.');
   }

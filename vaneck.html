@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van Eck ETFs — Sponsor Page</title>
+<style>
+:root {
+  --bg:#08111e; --panel:#0d1829; --panel-alt:#0a1420;
+  --border:#1a2d44; --border-lite:#243c58;
+  --text:#b8cce0; --text-dim:#5a7a9a; --text-bright:#ddeeff;
+  --accent:#2a7abf; --accent-glow:#3090d8;
+  --z1:#00cc55; --z2:#88cc44; --z3:#7a9aaa;
+  --z4:#aa9a7a; --z5:#ddcc00; --z6:#e83535;
+  --font-mono:'Courier New',Courier,monospace;
+  --font-ui:'Trebuchet MS',Tahoma,Geneva,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:13px;min-height:100vh}
+
+.header-bar{background:var(--panel);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:10px}
+.btn-nav{background:#1a2d44;color:var(--text-bright);border:1px solid var(--border-lite);padding:5px 14px;font-family:var(--font-ui);font-size:12px;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:background .15s,border-color .15s}
+.btn-nav:hover{background:#243c58;border-color:var(--accent);color:#fff}
+.search-box{background:#060f1a;border:1px solid var(--border-lite);color:var(--text-bright);padding:5px 10px;font-family:var(--font-mono);font-size:12px;width:180px;outline:none}
+.search-box:focus{border-color:var(--accent)}
+.search-box::placeholder{color:var(--text-dim)}
+
+.sponsor-nav{background:var(--panel-alt);border-bottom:1px solid var(--border);padding:5px 16px;text-align:right;font-size:11px}
+.sponsor-nav a{color:var(--accent-glow);text-decoration:none;margin-left:12px;letter-spacing:.03em}
+.sponsor-nav a:hover{color:#fff;text-decoration:underline}
+.sponsor-nav a.active{color:#fff;font-weight:bold}
+
+.page-title-block{padding:14px 16px 0;text-align:center}
+.page-title{font-size:20px;font-weight:bold;color:var(--text-bright);letter-spacing:.04em;text-transform:uppercase}
+
+.desc-block{margin:10px 16px 6px;background:var(--panel);border:1px solid var(--border);padding:10px 14px}
+.desc-text{color:var(--text);line-height:1.55;font-size:12px}
+.desc-text.collapsed{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.desc-toggle{background:none;border:none;color:var(--accent-glow);font-size:11px;cursor:pointer;margin-top:4px;padding:0;letter-spacing:.04em}
+.desc-toggle:hover{color:#fff}
+
+.main-body{display:flex;height:calc(100vh - 125px);overflow:hidden}
+
+.sidebar{width:285px;min-width:285px;border-right:2px solid var(--border-lite);display:flex;flex-direction:column;overflow:hidden;background:var(--panel-alt)}
+.sidebar-header{padding:8px 10px 6px;border-bottom:1px solid var(--border);flex-shrink:0}
+.sidebar-title{font-weight:bold;font-size:12px;color:var(--text-bright);text-align:center;display:block;margin-bottom:5px}
+.toggle-btns{display:flex;gap:4px;justify-content:center}
+.toggle-btn{background:#1a2d44;color:var(--text-dim);border:1px solid var(--border);padding:3px 10px;font-size:11px;cursor:pointer;font-family:var(--font-ui);transition:all .15s}
+.toggle-btn.active{background:var(--accent);color:#fff;border-color:var(--accent-glow)}
+.toggle-btn:hover:not(.active){border-color:var(--accent);color:var(--text-bright)}
+.sidebar-scroll{overflow-y:auto;flex:1}
+.sidebar-scroll::-webkit-scrollbar{width:4px}
+.sidebar-scroll::-webkit-scrollbar-track{background:var(--bg)}
+.sidebar-scroll::-webkit-scrollbar-thumb{background:var(--border-lite)}
+
+.right-content{flex:1;overflow-y:auto;padding:10px 14px}
+.right-content::-webkit-scrollbar{width:5px}
+.right-content::-webkit-scrollbar-track{background:var(--bg)}
+.right-content::-webkit-scrollbar-thumb{background:var(--border-lite)}
+
+.ir-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:11px}
+.ir-table th{background:#0d1829;color:var(--text-dim);padding:4px 6px;text-align:left;border-bottom:1px solid var(--border);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ir-table th.sortable{cursor:pointer;user-select:none}
+.ir-table th.sortable:hover{color:var(--text-bright)}
+.ir-table th.sort-active{color:var(--accent-glow)}
+.sort-arrow{font-size:10px;margin-left:3px;opacity:0.5}
+.sort-arrow.active{opacity:1;color:var(--accent-glow)}
+.ir-table td{padding:3px 6px;border-bottom:1px solid #0e1a28;white-space:nowrap}
+.ir-table tr:hover td{background:#111e30}
+.col-symbol{color:var(--text-bright);font-weight:bold}
+.col-ir{text-align:right}
+.zone-badge{display:inline-block;padding:1px 5px;font-size:10px;font-weight:bold;border-radius:2px;color:#000}
+
+.histo-wrap{margin-bottom:14px}
+.section-title{font-weight:bold;font-size:13px;color:var(--text-bright);text-align:center;margin-bottom:6px;letter-spacing:.03em}
+.histo-svg-box{background:var(--panel);border:1px solid var(--border);overflow:hidden}
+
+.boxed-title{border:1px solid var(--border-lite);text-align:center;padding:6px 20px;font-weight:bold;font-size:13px;color:var(--text-bright);margin:14px 0 10px;background:var(--panel);letter-spacing:.03em}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toggle-wrap{background:var(--panel);border:1px solid var(--border)}
+.toggle-header{background:var(--panel-alt);border-bottom:1px solid var(--border);padding:6px 10px;display:flex;align-items:center;justify-content:space-between}
+.toggle-title{font-weight:bold;font-size:12px;color:var(--text-bright)}
+.scroll-table{max-height:340px;overflow-y:auto}
+.scroll-table::-webkit-scrollbar{width:4px}
+.scroll-table::-webkit-scrollbar-track{background:var(--bg)}
+.scroll-table::-webkit-scrollbar-thumb{background:var(--border-lite)}
+
+#histo-tip{position:fixed;background:#0d1829;border:1px solid #3090d8;color:#ddeeff;font-family:'Courier New',monospace;font-size:11px;padding:5px 9px;pointer-events:none;display:none;z-index:999;white-space:nowrap;border-radius:2px;box-shadow:0 2px 12px rgba(0,0,0,0.6)}
+</style>
+</head>
+<body>
+
+<div id="histo-tip"></div>
+
+<!-- HEADER -->
+<div class="header-bar">
+  <button class="btn-nav" onclick="history.back()">◀ Back</button>
+  <input class="search-box" type="text" placeholder="Search ticker…" id="searchInput"
+    onkeydown="if(event.key==='Enter'){var q=this.value.trim().toUpperCase();if(q)alert('Search: '+q);}">
+  <button class="btn-nav" onclick="var q=document.getElementById('searchInput').value.trim().toUpperCase();if(q)alert('Search: '+q);">Search</button>
+</div>
+
+<!-- SPONSOR NAV -->
+<div class="sponsor-nav">
+  <a href="ishares.html">iShares</a>
+  <a href="statestreet.html">State Street</a>
+  <a href="invesco.html">Invesco</a>
+  <a href="globx.html">Global X</a>
+  <a href="firsttrust.html">First Trust</a>
+  <a href="vanguard.html">Vanguard</a>
+  <a href="proshares.html">ProShares</a>
+  <a href="others.html">Others</a>
+  <a href="vaneck.html" class="active">Van Eck</a>
+</div>
+
+<!-- PAGE TITLE + DESCRIPTION -->
+<div class="page-title-block">
+  <div class="page-title">Van Eck ETFs</div>
+</div>
+<div class="desc-block">
+  <div class="desc-text collapsed" id="descText">
+    VanEck was founded by John C. van Eck in 1955 during the post-World War II recovery, launching one of the first U.S. mutual funds focused on international markets. This pioneering approach established VanEck as a firm willing to look beyond conventional ideas and act with conviction to provide investors meaningful portfolio exposures. The firm has been privately owned and operated by the van Eck family since its founding. In 1968, VanEck launched the first U.S. mutual fund dedicated to gold equities, recognizing the investment implications of shifting monetary and macroeconomic conditions shortly before gold was decoupled from the dollar. The firm began managing emerging markets assets in 1993 and founded its ETF business in 2006 with the launch of Market Vectors ETFs, including the first gold ETF based on miner shares. In 2011, VanEck launched its index company, Market Vectors Index Solutions. As of December 31, 2025, VanEck manages approximately $181.4 billion in assets across exchange-traded funds, mutual funds, institutional funds, separately managed accounts, model portfolios, and UCITS funds. The firm's capabilities range from core investment opportunities to specialized exposures designed to enhance portfolio diversification. VanEck offers both active and passive investment strategies supported by intelligently designed investment processes. Jan van Eck joined the firm in 1991 and has served as President and Chief Executive Officer since 2010. He serves as President and CEO of Van Eck Associates Corporation and Van Eck Securities Corporation, and as Trustee, President and Chief Executive Officer of VanEck ETF Trust, VanEck Funds and VanEck VIP Trust. VanEck is headquartered in New York with offices and local product offerings in Europe, Australia, Asia and Latin America. Van Eck Securities Corporation serves as distributor for VanEck ETFs. Information gathered from company website.
+  </div>
+  <button class="desc-toggle" id="descBtn" onclick="toggleDesc()">▼ Show More</button>
+</div>
+
+<!-- MAIN BODY -->
+<div class="main-body">
+
+  <!-- SIDEBAR — Left Hand Toggle -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Van Eck ETFs</span>
+      <div class="toggle-btns">
+        <button class="toggle-btn active" data-group="all" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
+        <button class="toggle-btn"        data-group="all" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+      </div>
+    </div>
+    <div class="sidebar-scroll">
+      <table class="ir-table">
+        <thead>
+          <tr>
+            <th>Tick</th>
+            <th>Name</th>
+            <th class="sortable sort-active" onclick="handleSortClick('all','ir')" id="all-th-ir" style="text-align:center">
+              IR <span class="sort-arrow active" id="all-arr-ir">↓</span>
+            </th>
+            <th style="text-align:center">Zn</th>
+          </tr>
+        </thead>
+        <tbody id="all-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="right-content">
+
+    <!-- HISTOGRAM -->
+    <div class="histo-wrap">
+      <div class="section-title">Van Eck ETFs — 90-day Implied Risk Histogram</div>
+      <div class="histo-svg-box">
+        <svg id="mainHisto" viewBox="0 0 920 268" width="100%"
+             preserveAspectRatio="xMidYMid meet" style="display:block;"></svg>
+      </div>
+    </div>
+
+    <!-- BOXED TITLE -->
+    <div class="boxed-title">Van Eck ETFs With Members and Without Members</div>
+
+    <!-- TWO-COL TOGGLES -->
+    <div class="two-col">
+
+      <!-- With Members -->
+      <div class="toggle-wrap">
+        <div class="toggle-header">
+          <span class="toggle-title">Van Eck ETFs With Members</span>
+          <div class="toggle-btns">
+            <button class="toggle-btn active" data-group="with" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
+            <button class="toggle-btn"        data-group="with" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+          </div>
+        </div>
+        <div class="scroll-table">
+          <table class="ir-table">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Name</th>
+                <th class="sortable sort-active" onclick="handleSortClick('with','ir')" id="with-th-ir" style="text-align:center">
+                  IR <span class="sort-arrow active" id="with-arr-ir">↓</span>
+                </th>
+                <th style="text-align:center">Zn</th>
+                <th class="sortable" onclick="handleSortClick('with','3mo')" id="with-th-3mo" style="text-align:center;padding-left:14px">
+                  3Mo Ago <span class="sort-arrow" id="with-arr-3mo">↕</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="with-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Without Members -->
+      <div class="toggle-wrap">
+        <div class="toggle-header">
+          <span class="toggle-title">Van Eck ETFs Without Members</span>
+          <div class="toggle-btns">
+            <button class="toggle-btn active" data-group="without" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
+            <button class="toggle-btn"        data-group="without" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+          </div>
+        </div>
+        <div class="scroll-table">
+          <table class="ir-table">
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Name</th>
+                <th class="sortable sort-active" onclick="handleSortClick('without','ir')" id="without-th-ir" style="text-align:center">
+                  IR <span class="sort-arrow active" id="without-arr-ir">↓</span>
+                </th>
+                <th style="text-align:center">Zn</th>
+                <th class="sortable" onclick="handleSortClick('without','3mo')" id="without-th-3mo" style="text-align:center;padding-left:14px">
+                  3Mo Ago <span class="sort-arrow" id="without-arr-3mo">↕</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="without-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// DATA  (false 90-day IR readings)
+// ═══════════════════════════════════════
+
+// Zone 1 (+67–99): HODL,VSOL,VVAX,GDX,GDXJ
+// Zone 2 (+34–66): ETHV,REMX,SLX,EMET,NLR,MOO,CRAK
+// Zone 3 (+1–33):  HAP,SMOG,AFK,BRF,HYD,VNM,SHYD,MLN
+// Zone 4 (-1–33):  ITM,IDX,BJK,ESPO,ISRA,GLIN,RTH,DGIN
+// Zone 5 (-34–66): PPH,EVX,SMH,RAXX,DESK,DIH
+// Zone 6 (-67–99): NODE,IBOT,DAPP,BBH,SDMHX
+
+const ALL_DATA = [
+  {t:'HODL', name:'Bitcoin Trust',                    ir90: 88,ir10: 82,ir90_3mo: 62,ir10_3mo: 55},
+  {t:'VSOL', name:'Solana ETF',                       ir90: 85,ir10: 78,ir90_3mo: 58,ir10_3mo: 52},
+  {t:'VVAX', name:'Avalanche ETF',                    ir90: 78,ir10: 72,ir90_3mo: 52,ir10_3mo: 45},
+  {t:'GDX',  name:'Gold Miners ETF',                  ir90: 72,ir10: 68,ir90_3mo: 48,ir10_3mo: 42},
+  {t:'GDXJ', name:'Junior Gold Miners ETF',           ir90: 68,ir10: 65,ir90_3mo: 45,ir10_3mo: 38},
+  {t:'ETHV', name:'Ethereum ETF',                     ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
+  {t:'REMX', name:'Rare Earth & Strategic Metals ETF',ir90: 62,ir10: 55,ir90_3mo: 38,ir10_3mo: 32},
+  {t:'SLX',  name:'Steel ETF',                        ir90: 55,ir10: 48,ir90_3mo: 32,ir10_3mo: 25},
+  {t:'EMET', name:'Copper & Green Metals ETF',        ir90: 52,ir10: 45,ir90_3mo: 28,ir10_3mo: 22},
+  {t:'NLR',  name:'Uranium & Nuclear ETF',            ir90: 48,ir10: 42,ir90_3mo: 25,ir10_3mo: 18},
+  {t:'MOO',  name:'Agribusiness ETF',                 ir90: 42,ir10: 38,ir90_3mo: 18,ir10_3mo: 12},
+  {t:'CRAK', name:'Oil Refiners ETF',                 ir90: 38,ir10: 35,ir90_3mo: 15,ir10_3mo:  8},
+  {t:'HAP',  name:'Natural Resources ETF',            ir90: 32,ir10: 28,ir90_3mo: 12,ir10_3mo:  5},
+  {t:'SMOG', name:'Low Carbon Energy ETF',            ir90: 28,ir10: 22,ir90_3mo:  8,ir10_3mo:  2},
+  {t:'AFK',  name:'Africa Index ETF',                 ir90: 22,ir10: 18,ir90_3mo:  5,ir10_3mo: -2},
+  {t:'BRF',  name:'Brazil Small-Cap ETF',             ir90: 18,ir10: 15,ir90_3mo:  2,ir10_3mo: -5},
+  {t:'HYD',  name:'High Yield Muni ETF',              ir90: 15,ir10: 12,ir90_3mo: -2,ir10_3mo: -8},
+  {t:'VNM',  name:'Vietnam ETF',                      ir90: 12,ir10:  8,ir90_3mo: -5,ir10_3mo:-12},
+  {t:'SHYD', name:'Short High Yield Muni ETF',        ir90:  8,ir10:  5,ir90_3mo: 22,ir10_3mo: 18},
+  {t:'MLN',  name:'Long Muni ETF',                    ir90:  5,ir10:  2,ir90_3mo: 18,ir10_3mo: 15},
+  {t:'ITM',  name:'Intermediate Muni ETF',            ir90: -5,ir10: -8,ir90_3mo: 12,ir10_3mo:  8},
+  {t:'IDX',  name:'Indonesia Index ETF',              ir90: -8,ir10:-12,ir90_3mo:  8,ir10_3mo:  5},
+  {t:'BJK',  name:'Gaming ETF',                       ir90:-12,ir10:-15,ir90_3mo:  5,ir10_3mo:  2},
+  {t:'ESPO', name:'Video Gaming & eSports ETF',       ir90:-15,ir10:-18,ir90_3mo:  2,ir10_3mo: -2},
+  {t:'ISRA', name:'Israel ETF',                       ir90:-22,ir10:-25,ir90_3mo: -5,ir10_3mo:-10},
+  {t:'GLIN', name:'India Growth Leaders ETF',         ir90:-25,ir10:-28,ir90_3mo:-10,ir10_3mo:-15},
+  {t:'RTH',  name:'Retail ETF',                       ir90:-28,ir10:-32,ir90_3mo:-15,ir10_3mo:-20},
+  {t:'DGIN', name:'Digital India ETF',                ir90:-32,ir10:-35,ir90_3mo:-18,ir10_3mo:-22},
+  {t:'PPH',  name:'Pharmaceutical ETF',               ir90:-35,ir10:-38,ir90_3mo:-22,ir10_3mo:-28},
+  {t:'EVX',  name:'Environmental Services ETF',       ir90:-42,ir10:-45,ir90_3mo:-28,ir10_3mo:-32},
+  {t:'SMH',  name:'Semiconductor ETF',                ir90:-45,ir10:-48,ir90_3mo:-32,ir10_3mo:-38},
+  {t:'RAXX', name:'Real Assets ETF',                  ir90:-48,ir10:-52,ir90_3mo:-35,ir10_3mo:-42},
+  {t:'DESK', name:'Office & Commercial REIT ETF',     ir90:-55,ir10:-58,ir90_3mo:-42,ir10_3mo:-48},
+  {t:'DIH',  name:'Oil Services ETF',                 ir90:-62,ir10:-65,ir90_3mo:-48,ir10_3mo:-55},
+  {t:'NODE', name:'Onchain Economy ETF',              ir90:-68,ir10:-72,ir90_3mo:-55,ir10_3mo:-62},
+  {t:'IBOT', name:'Robotics ETF',                     ir90:-72,ir10:-75,ir90_3mo:-58,ir10_3mo:-65},
+  {t:'DAPP', name:'Digital Transformation ETF',       ir90:-78,ir10:-82,ir90_3mo:-62,ir10_3mo:-68},
+  {t:'BBH',  name:'Biotech ETF',                      ir90:-82,ir10:-85,ir90_3mo:-65,ir10_3mo:-72},
+  {t:'SDMHX',name:'Fabless Semiconductor ETF',        ir90:-88,ir10:-92,ir90_3mo:-72,ir10_3mo:-78}
+];
+
+const WITH_TICKERS  = ['RTH','SDMHX','SMH','PPH','NODE','IBOT','EVX','DAPP','BBH','DESK','GDX','HAP','NLR','DIH','RAXX'];
+const WITH_DATA     = ALL_DATA.filter(d => WITH_TICKERS.includes(d.t));
+const WITHOUT_DATA  = ALL_DATA.filter(d => !WITH_TICKERS.includes(d.t));
+
+// ═══════════════════════════════════════
+// HISTOGRAM ZONE DATA
+// ═══════════════════════════════════════
+const HISTO_ZONES = [
+  { label:'Zone 1', range:'+99 to +67', color:'#00cc55', bg:'rgba(0,204,85,0.07)',
+    slots:[
+      // S1 +99-91: empty
+      [],
+      // S2 +90-83: HODL(88), VSOL(85)
+      [{tr:'HOD',full:'HODL',name:'Bitcoin Trust',ir90:88},
+       {tr:'VSO',full:'VSOL',name:'Solana ETF',ir90:85}],
+      // S3 +82-75: VVAX(78)
+      [{tr:'VVA',full:'VVAX',name:'Avalanche ETF',ir90:78}],
+      // S4 +74-67: GDX(72), GDXJ(68)
+      [{tr:'GDX',full:'GDX', name:'Gold Miners ETF',ir90:72},
+       {tr:'GDJ',full:'GDXJ',name:'Junior Gold Miners ETF',ir90:68}]
+    ]},
+  { label:'Zone 2', range:'+66 to +34', color:'#88cc44', bg:'rgba(136,204,68,0.07)',
+    slots:[
+      // S1 +66-59: ETHV(65), REMX(62)
+      [{tr:'ETH',full:'ETHV',name:'Ethereum ETF',ir90:65},
+       {tr:'REM',full:'REMX',name:'Rare Earth & Strategic Metals ETF',ir90:62}],
+      // S2 +58-52: SLX(55), EMET(52)
+      [{tr:'SLX',full:'SLX', name:'Steel ETF',ir90:55},
+       {tr:'EME',full:'EMET',name:'Copper & Green Metals ETF',ir90:52}],
+      // S3 +51-43: NLR(48)
+      [{tr:'NLR',full:'NLR', name:'Uranium & Nuclear ETF',ir90:48}],
+      // S4 +42-34: MOO(42), CRAK(38)
+      [{tr:'MOO',full:'MOO', name:'Agribusiness ETF',ir90:42},
+       {tr:'CRA',full:'CRAK',name:'Oil Refiners ETF',ir90:38}]
+    ]},
+  { label:'Zone 3', range:'+33 to +1', color:'#7a9aaa', bg:'rgba(122,154,170,0.07)',
+    slots:[
+      // S1 +33-26: HAP(32), SMOG(28)
+      [{tr:'HAP',full:'HAP', name:'Natural Resources ETF',ir90:32},
+       {tr:'SMO',full:'SMOG',name:'Low Carbon Energy ETF',ir90:28}],
+      // S2 +25-18: AFK(22), BRF(18)
+      [{tr:'AFK',full:'AFK', name:'Africa Index ETF',ir90:22},
+       {tr:'BRF',full:'BRF', name:'Brazil Small-Cap ETF',ir90:18}],
+      // S3 +17-9: HYD(15), VNM(12)
+      [{tr:'HYD',full:'HYD', name:'High Yield Muni ETF',ir90:15},
+       {tr:'VNM',full:'VNM', name:'Vietnam ETF',ir90:12}],
+      // S4 +8-1: SHYD(8), MLN(5)
+      [{tr:'SHY',full:'SHYD',name:'Short High Yield Muni ETF',ir90:8},
+       {tr:'MLN',full:'MLN', name:'Long Muni ETF',ir90:5}]
+    ]},
+  { label:'Zone 4', range:'−1 to −33', color:'#aa9a7a', bg:'rgba(170,154,122,0.07)',
+    slots:[
+      // S1 -1 to -8: ITM(-5), IDX(-8)
+      [{tr:'ITM',full:'ITM', name:'Intermediate Muni ETF',ir90:-5},
+       {tr:'IDX',full:'IDX', name:'Indonesia Index ETF',ir90:-8}],
+      // S2 -9 to -17: BJK(-12), ESPO(-15)
+      [{tr:'BJK',full:'BJK', name:'Gaming ETF',ir90:-12},
+       {tr:'ESP',full:'ESPO',name:'Video Gaming & eSports ETF',ir90:-15}],
+      // S3 -18 to -25: ISRA(-22), GLIN(-25)
+      [{tr:'ISR',full:'ISRA',name:'Israel ETF',ir90:-22},
+       {tr:'GLI',full:'GLIN',name:'India Growth Leaders ETF',ir90:-25}],
+      // S4 -26 to -33: RTH(-28), DGIN(-32)
+      [{tr:'RTH',full:'RTH', name:'Retail ETF',ir90:-28},
+       {tr:'DGI',full:'DGIN',name:'Digital India ETF',ir90:-32}]
+    ]},
+  { label:'Zone 5', range:'−34 to −66', color:'#ddcc00', bg:'rgba(221,204,0,0.07)',
+    slots:[
+      // S1 -34 to -42: PPH(-35), EVX(-42)
+      [{tr:'PPH',full:'PPH', name:'Pharmaceutical ETF',ir90:-35},
+       {tr:'EVX',full:'EVX', name:'Environmental Services ETF',ir90:-42}],
+      // S2 -43 to -51: SMH(-45), RAXX(-48)
+      [{tr:'SMH',full:'SMH', name:'Semiconductor ETF',ir90:-45},
+       {tr:'RAX',full:'RAXX',name:'Real Assets ETF',ir90:-48}],
+      // S3 -52 to -58: DESK(-55)
+      [{tr:'DES',full:'DESK',name:'Office & Commercial REIT ETF',ir90:-55}],
+      // S4 -59 to -66: DIH(-62)
+      [{tr:'DIH',full:'DIH', name:'Oil Services ETF',ir90:-62}]
+    ]},
+  { label:'Zone 6', range:'−67 to −99', color:'#e83535', bg:'rgba(232,53,53,0.07)',
+    slots:[
+      // S1 -67 to -74: NODE(-68), IBOT(-72)
+      [{tr:'NOD',full:'NODE',name:'Onchain Economy ETF',ir90:-68},
+       {tr:'IBO',full:'IBOT',name:'Robotics ETF',ir90:-72}],
+      // S2 -75 to -82: DAPP(-78), BBH(-82)
+      [{tr:'DAP',full:'DAPP',name:'Digital Transformation ETF',ir90:-78},
+       {tr:'BBH',full:'BBH', name:'Biotech ETF',ir90:-82}],
+      // S3 -83 to -90: SDMHX(-88)
+      [{tr:'SDM',full:'SDMHX',name:'Fabless Semiconductor ETF',ir90:-88}],
+      // S4 empty
+      []
+    ]}
+];
+
+// ═══════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════
+function irToZone(ir){
+  if(ir>=67)return 1; if(ir>=34)return 2; if(ir>=1)return 3;
+  if(ir>=-33)return 4; if(ir>=-66)return 5; return 6;
+}
+const ZC={1:'#00cc55',2:'#88cc44',3:'#7a9aaa',4:'#aa9a7a',5:'#ddcc00',6:'#e83535'};
+function zoneBadge(z){return`<span class="zone-badge" style="background:${ZC[z]};color:#000">Z${z}</span>`}
+function irColor(ir){return ir>0?'#00cc55':ir<0?'#e83535':'#b8cce0'}
+function fmtIR(ir){return(ir>0?'+':'')+ir}
+
+// ═══════════════════════════════════════
+// SORT STATE — weakest first default
+// ═══════════════════════════════════════
+const sortState   = {all:{field:'ir',dir:1}, with:{field:'ir',dir:1}, without:{field:'ir',dir:1}};
+const periodState = {all:'90', with:'90', without:'90'};
+
+// ═══════════════════════════════════════
+// RENDER TOGGLE TABLE
+// ═══════════════════════════════════════
+function renderToggleTable(gid){
+  const map={all:ALL_DATA,with:WITH_DATA,without:WITHOUT_DATA};
+  const data=map[gid]; if(!data)return;
+  const period=periodState[gid];
+  const {field,dir}=sortState[gid];
+  const irField =period==='90'?'ir90':'ir10';
+  const moField =period==='90'?'ir90_3mo':'ir10_3mo';
+  const sortField=field==='ir'?irField:moField;
+  const sorted=[...data].sort((a,b)=>dir*(b[sortField]-a[sortField]));
+  const tbody=document.getElementById(`${gid}-tbody`); if(!tbody)return;
+  const hasThreeMo=(gid!=='all');
+  tbody.innerHTML=sorted.map(d=>{
+    const ir=d[irField], mo=d[moField], z=irToZone(ir);
+    const nm=d.name.length>22?d.name.slice(0,22)+'…':d.name;
+    const moCell=hasThreeMo
+      ?`<td class="col-ir" style="color:${irColor(mo)};font-size:10px;text-align:center;padding-left:14px">${fmtIR(mo)}</td>`:'';
+    return`<tr>
+      <td class="col-symbol">${d.t}</td>
+      <td style="color:var(--text-dim);font-size:10px" title="${d.name}">${nm}</td>
+      <td class="col-ir" style="color:${irColor(ir)};text-align:center">${fmtIR(ir)}</td>
+      <td style="text-align:center">${zoneBadge(z)}</td>
+      ${moCell}
+    </tr>`;
+  }).join('');
+  updateSortArrows(gid);
+}
+
+function updateSortArrows(gid){
+  const {field,dir}=sortState[gid];
+  const sym=dir===1?'↓':'↑';
+  ['ir','3mo'].forEach(f=>{
+    const th=document.getElementById(`${gid}-th-${f}`);
+    const ar=document.getElementById(`${gid}-arr-${f}`);
+    if(!th||!ar)return;
+    if(field===f){th.classList.add('sort-active');ar.classList.add('active');ar.textContent=sym;}
+    else{th.classList.remove('sort-active');ar.classList.remove('active');ar.textContent='↕';}
+  });
+}
+
+function handlePeriodToggle(btn){
+  const{group,period}=btn.dataset;
+  btn.closest('.toggle-btns').querySelectorAll('.toggle-btn')
+     .forEach(b=>b.classList.toggle('active',b===btn));
+  periodState[group]=period;
+  renderToggleTable(group);
+}
+
+function handleSortClick(gid,field){
+  const st=sortState[gid];
+  if(st.field===field){st.dir*=-1;}
+  else{st.field=field;st.dir=1;}
+  renderToggleTable(gid);
+}
+
+function toggleDesc(){
+  const t=document.getElementById('descText'),b=document.getElementById('descBtn');
+  if(t.classList.contains('collapsed')){t.classList.remove('collapsed');b.textContent='▲ Show Less';}
+  else{t.classList.add('collapsed');b.textContent='▼ Show More';}
+}
+
+// ═══════════════════════════════════════
+// HISTOGRAM
+// ═══════════════════════════════════════
+function buildHistogram(){
+  const W=920,OW=28,BX=OW,BW=W-2*OW,ZW=BW/6,SW=ZW/4;
+  const SLOT_PITCH=BW/24;
+  let BY=205; const SH=13,SFS=9;
+  const BELL_A=168,BELL_FLOOR=16,BELL_SIG=ZW,BCX=BX+BW/2;
+  // Dynamic height: grow SVG upward if tallest stack would clip
+  const _maxStk=Math.max(1,...HISTO_ZONES.flatMap(z=>z.slots.map(s=>s.length)));
+  if(_maxStk*SH+20>BY)BY=_maxStk*SH+20;
+  const H=BY+63;
+  document.getElementById('mainHisto').setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const LY_RANGE=BY+18,LY_ZONE=BY+31;
+
+  let s='';
+  s+=`<defs>
+    <filter id="glow"><feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="softglow"><feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>`;
+
+  s+=`<rect x="0" y="0" width="${OW}" height="${H}" fill="rgba(0,0,0,0.3)"/>`;
+  s+=`<rect x="${BX+BW}" y="0" width="${OW}" height="${H}" fill="rgba(0,0,0,0.3)"/>`;
+
+  for(let z=0;z<6;z++){
+    s+=`<rect x="${(BX+z*ZW).toFixed(1)}" y="0" width="${ZW.toFixed(1)}" height="${BY}" fill="${HISTO_ZONES[z].bg}"/>`;
+  }
+  for(let z=0;z<=6;z++){
+    const x=(BX+z*ZW).toFixed(1);
+    const op=(z===0||z===6)?'0.45':'0.22', sw=(z===0||z===6)?1.5:1;
+    s+=`<line x1="${x}" y1="0" x2="${x}" y2="${BY}" stroke="rgba(255,255,255,${op})" stroke-width="${sw}"/>`;
+  }
+  for(let i=1;i<24;i++){
+    const x=(BX+i*SLOT_PITCH).toFixed(1);
+    s+=`<line x1="${x}" y1="8" x2="${x}" y2="${BY}" stroke="rgba(255,255,255,0.055)" stroke-width="0.5" stroke-dasharray="3,6"/>`;
+  }
+  s+=`<line x1="0" y1="${BY}" x2="${W}" y2="${BY}" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>`;
+
+  let cp='';
+  for(let px=BX;px<=BX+BW;px+=2){
+    const dx=px-BCX,fy=BY-(BELL_A*Math.exp(-(dx*dx)/(2*BELL_SIG*BELL_SIG))+BELL_FLOOR);
+    cp+=(px===BX?`M${px.toFixed(1)},${fy.toFixed(1)}`:`L${px.toFixed(1)},${fy.toFixed(1)}`);
+  }
+  s+=`<path d="${cp}" fill="none" stroke="rgba(120,185,255,0.14)" stroke-width="8"/>`;
+  s+=`<path d="${cp}" fill="none" stroke="rgba(155,210,255,0.72)" stroke-width="1.6" stroke-dasharray="8,4" filter="url(#glow)"/>`;
+  s+=`<path d="${cp}" fill="none" stroke="rgba(205,235,255,0.38)" stroke-width="0.8" stroke-dasharray="8,4"/>`;
+
+  for(let z=0;z<6;z++){
+    const zone=HISTO_ZONES[z],color=zone.color;
+    for(let sl=0;sl<4;sl++){
+      const syms=zone.slots[sl]; if(!syms||!syms.length)continue;
+      const i=z*4+sl;
+      const scx=(BX+(i+0.5)*SLOT_PITCH).toFixed(1),n=syms.length;
+      [...syms].sort((a,b)=>a.tr.localeCompare(b.tr)).forEach((sym,i2)=>{
+        const sy=(BY-(n-i2)*SH+SH*0.78).toFixed(1);
+        const sign=sym.ir90>0?'+':'';
+        const tip=`${sym.full} — ${sym.name}  |  90-IR: ${sign}${sym.ir90}  |  ${zone.label}`;
+        s+=`<text x="${scx}" y="${sy}" text-anchor="middle"
+          font-family="'Courier New',monospace" font-size="${SFS}" font-weight="bold"
+          fill="${color}" cursor="pointer" class="hsym" data-tip="${tip}"
+          filter="url(#softglow)">${sym.tr}</text>`;
+      });
+    }
+  }
+
+  for(let z=0;z<6;z++){
+    const zone=HISTO_ZONES[z],zx=BX+z*ZW,zcx=(zx+ZW/2).toFixed(1);
+    s+=`<text x="${zcx}" y="${LY_RANGE}" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" fill="rgba(255,255,255,0.48)">${zone.range}</text>`;
+    s+=`<text x="${zcx}" y="${LY_ZONE}" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="10.5" font-weight="bold" fill="${zone.color}">${zone.label}</text>`;
+  }
+
+  const OL=OW/2,OR=BX+BW+OW/2;
+  s+=`<text x="${OL}" y="20" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8.5" font-weight="bold" fill="#00cc55">OOB</text>`;
+  s+=`<text x="${OL}" y="32" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8" fill="#00cc55" opacity="0.7">Weak</text>`;
+  s+=`<text x="${OL}" y="${BY-8}" text-anchor="middle" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#00cc55">[0]</text>`;
+  s+=`<text x="${OL}" y="${LY_RANGE}" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="rgba(0,204,85,0.45)">≥+99</text>`;
+  s+=`<text x="${OR}" y="20" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8.5" font-weight="bold" fill="#e83535">OOB</text>`;
+  s+=`<text x="${OR}" y="32" text-anchor="middle" font-family="'Trebuchet MS',sans-serif" font-size="8" fill="#e83535" opacity="0.7">Strong</text>`;
+  s+=`<text x="${OR}" y="${BY-8}" text-anchor="middle" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e83535">[0]</text>`;
+  s+=`<text x="${OR}" y="${LY_RANGE}" text-anchor="middle" font-family="'Courier New',monospace" font-size="7" fill="rgba(232,53,53,0.45)">≤−99</text>`;
+  s+=`<text x="${BX+8}" y="${H-5}" font-family="'Trebuchet MS',sans-serif" font-size="7.5" fill="rgba(0,204,85,0.4)">← Weak / Oversold</text>`;
+  s+=`<text x="${BX+BW-8}" y="${H-5}" text-anchor="end" font-family="'Trebuchet MS',sans-serif" font-size="7.5" fill="rgba(232,53,53,0.4)">Overbought / Strong →</text>`;
+
+  document.getElementById('mainHisto').innerHTML=s;
+  document.querySelectorAll('.hsym').forEach(el=>{
+    el.addEventListener('mouseenter',e=>{
+      const tip=document.getElementById('histo-tip');
+      tip.textContent=el.dataset.tip;tip.style.display='block';
+      tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-8)+'px';
+    });
+    el.addEventListener('mousemove',e=>{
+      const tip=document.getElementById('histo-tip');
+      tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-8)+'px';
+    });
+    el.addEventListener('mouseleave',()=>document.getElementById('histo-tip').style.display='none');
+  });
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  renderToggleTable('all');
+  renderToggleTable('with');
+  renderToggleTable('without');
+  buildHistogram();
+});
+</script>
+</body>
+</html>
