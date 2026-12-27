@@ -197,7 +197,7 @@ canvas      { background-color:#122e16 !important; }
 <script>
 var ZCL=['#00cc55','#88cc44','#7a9aaa','#aa9a7a','#ddcc00','#e83535'];
 function navTo(u,w){if(window.innerWidth<768)location.href=u;else window.open(u,w);}
-function doSearch(v){var s=v.trim().toUpperCase();if(s)navTo('coming_soon.html'+s,'symbolWindow');}
+function doSearch(v){var s=v.trim().toUpperCase();if(s)navTo(DEMO_PAGE(s),'symbolWindow');}
 function getCookie(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null;}
 /* DEMO: tier hardcoded to 'options' — local file:// blocks cookies.
    Production: server writes tier cookie at login; remove the line below. */
@@ -347,5 +347,6 @@ setTimeout(function(){
   document.querySelectorAll('.chart-wrap,.chart-cv,.histo-svg-box,.options-section,canvas').forEach(function(el){el.style.setProperty('background-color',bg2,'important');});
 }, 100);
 </script>
+<script src="demo-search.js"></script>
 </body>
 </html>
