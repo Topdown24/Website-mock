@@ -447,7 +447,7 @@ function renderLH(filter){
   rows.sort((a,b)=>(b[iF]-a[iF])*sbDir);
   document.getElementById('sb-tbody').innerHTML=rows.map(r=>{
     const ir=r[iF],z=irToZone(ir);
-    return `<tr><td style="color:var(--text);font-weight:bold">${r.symbol}</td>
+    return `<tr><td style="color:var(--text);font-weight:bold"><a href="${DEMO_PAGE(r.symbol)}" style="color:inherit;text-decoration:none">${r.symbol}</a></td>
       <td style="color:var(--dim);font-size:10px">${trunc(r.name,22)}</td>
       <td style="text-align:center"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td style="text-align:center">${zoneBadge(z)}</td></tr>`;
@@ -502,7 +502,7 @@ function renderToggle(g){
   document.getElementById(g+'-tbody').innerHTML=rows.map(r=>{
     const ir=r[iF],mo=r[mF],z=irToZone(ir),nm=trunc(r.name,22);
     return `<tr>
-      <td class="col-sym">${r.symbol}</td>
+      <td class="col-sym"><a href="${DEMO_PAGE(r.symbol)}" style="color:inherit;text-decoration:none">${r.symbol}</a></td>
       <td style="color:var(--dim);font-size:10px">${nm}</td>
       <td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td class="col-zone">${zoneBadge(z)}</td>

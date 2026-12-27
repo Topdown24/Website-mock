@@ -543,7 +543,7 @@ function renderLH(g){
   const tbody=document.getElementById(`${g}-lh-tbody`);if(!tbody)return;
   tbody.innerHTML=rows.map(r=>{
     const ir=r[iF],z=irToZone(ir),nm=r.name.length>22?r.name.slice(0,22)+'…':r.name;
-    return `<tr><td class="ck">${r.sym}</td><td class="cn">${nm}</td><td class="ci"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="cz">${zoneBadge(z)}</td></tr>`;
+    return `<tr><td class="ck"><a href="${DEMO_PAGE(r.sym)}" style="color:inherit;text-decoration:none">${r.sym}</a></td><td class="cn">${nm}</td><td class="ci"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="cz">${zoneBadge(z)}</td></tr>`;
   }).join('');
   const arr=document.getElementById(`${g}-lh-arr`),th=document.getElementById(`${g}-lh-th`);
   if(arr){arr.textContent=dir===1?'↓':'↑';arr.classList.add('active');}
@@ -566,7 +566,7 @@ function renderStockLH(){
   const tbody=document.getElementById('stk-lh-tbody');if(!tbody)return;
   tbody.innerHTML=list.map(r=>{
     const z=irToZone(r.ir),nm=r.name.length>22?r.name.slice(0,22)+'…':r.name;
-    return `<tr><td class="ck">${r.sym}</td><td class="cn">${nm}</td><td class="ci"><span class="${irCls(r.ir)}">${irFmt(r.ir)}</span></td><td class="cz">${zoneBadge(z)}</td></tr>`;
+    return `<tr><td class="ck"><a href="${DEMO_PAGE(r.sym)}" style="color:inherit;text-decoration:none">${r.sym}</a></td><td class="cn">${nm}</td><td class="ci"><span class="${irCls(r.ir)}">${irFmt(r.ir)}</span></td><td class="cz">${zoneBadge(z)}</td></tr>`;
   }).join('');
 }
 
@@ -589,7 +589,7 @@ function renderRT(g){
   const tbody=document.getElementById(`${g}-rt-tbody`);if(!tbody)return;
   tbody.innerHTML=rows.map(r=>{
     const ir=r[iF],mo=r[mF],z=irToZone(ir),nm=r.name.length>22?r.name.slice(0,22)+'…':r.name;
-    return `<tr><td class="ck">${r.sym}</td><td style="color:#5a7a9a;font-size:10px">${nm}</td><td class="ci"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="cz">${zoneBadge(z)}</td><td style="text-align:center;font-size:10px;padding-left:14px"><span class="${irCls(mo)}">${irFmt(mo)}</span></td></tr>`;
+    return `<tr><td class="ck"><a href="${DEMO_PAGE(r.sym)}" style="color:inherit;text-decoration:none">${r.sym}</a></td><td style="color:#5a7a9a;font-size:10px">${nm}</td><td class="ci"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="cz">${zoneBadge(z)}</td><td style="text-align:center;font-size:10px;padding-left:14px"><span class="${irCls(mo)}">${irFmt(mo)}</span></td></tr>`;
   }).join('');
   updateRTArrows(g);
 }

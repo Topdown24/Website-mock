@@ -476,7 +476,7 @@ function navTo(url, winName) {
 
 function doSearch(val) {
   const sym = val.trim().toUpperCase();
-  if (sym) navTo(`symbol/${DEMO_PAGE(sym)}`, 'symbolWindow');
+  if (sym) navTo(`${DEMO_PAGE(sym)}`, 'symbolWindow');
 }
 
 function irToZone(ir) {

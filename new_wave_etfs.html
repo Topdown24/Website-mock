@@ -914,7 +914,7 @@ function renderSb() {
     const z  = irToZone(ir);
     const nm = truncName(d.sym, 22);
     return `<tr>
-      <td style="font-weight:700;color:var(--text)">${d.sym}</td>
+      <td style="font-weight:700;color:var(--text)"><a href="${DEMO_PAGE(d.sym)}" style="color:inherit;text-decoration:none">${d.sym}</a></td>
       <td style="color:var(--muted);font-size:10px">${nm}</td>
       <td style="text-align:center"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td style="text-align:center">${zoneBadge(z)}</td>
@@ -986,7 +986,7 @@ function renderToggleTable(g) {
     const z  = irToZone(ir);
     const nm = truncName(r.sym, 22);
     return `<tr>
-      <td class="col-symbol">${r.sym}</td>
+      <td class="col-symbol"><a href="${DEMO_PAGE(r.sym)}" style="color:inherit;text-decoration:none">${r.sym}</a></td>
       <td style="color:var(--muted);font-size:10px">${nm}</td>
       <td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td class="col-zone">${zoneBadge(z)}</td>

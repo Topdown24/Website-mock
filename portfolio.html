@@ -449,7 +449,7 @@ function renderPtTable() {
     const ir=r[iF], z=irToZone(ir);
     const cls = r.type==='assess'?'row-assess':r.type==='index'?'row-index':'row-issue';
     return `<tr class="${cls}">
-      <td class="col-sym" onclick="navTo('symbol/${DEMO_PAGE(r.sym)}','symbolWindow')">${r.sym}</td>
+      <td class="col-sym" onclick="navTo(DEMO_PAGE(r.sym),'symbolWindow')">${r.sym}</td>
       <td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td class="col-zn">${zoneBadge(z)}</td>
     </tr>`;
@@ -673,7 +673,7 @@ function buildSectorCards() {
       const cid = `chart-${sym.toLowerCase().replace(/[^a-z0-9]/g,'')}`;
       chartQ.push({id:cid, z90:placeholderZone30(ir.r90), z10:placeholderZone30(ir.r10)});
       const ir90cls = irCls(ir.r90), ir10cls = irCls(ir.r10);
-      html+=`<div class="chart-card" onclick="navTo('symbol/${DEMO_PAGE(sym)}','symbolWindow')">
+      html+=`<div class="chart-card" onclick="navTo('${DEMO_PAGE(sym)}','symbolWindow')">
         <div class="cc-head">${symName(sym)} (${sym})</div>
         <div class="cc-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
         <div class="cc-cv"><canvas id="${cid}"></canvas></div>
@@ -746,7 +746,7 @@ function buildStockCards() {
           : `<div class="cc-price"><span class="cc-price-range">Price data pending</span></div>`;
 
         /* Buy/Sell button state — set by updateCardState after injection */
-        html+=`<div class="chart-card has-num" id="card-${sym}" onclick="navTo('symbol/${DEMO_PAGE(sym)}','symbolWindow')">
+        html+=`<div class="chart-card has-num" id="card-${sym}" onclick="navTo('${DEMO_PAGE(sym)}','symbolWindow')">
           <div class="card-num">#${slotNum}</div>
           <div class="cc-head">${symName(sym)} (${sym})</div>
           <div class="cc-sub">90-Day Zone · 10-Day Zone · 30 Days</div>

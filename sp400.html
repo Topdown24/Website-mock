@@ -524,7 +524,7 @@ function renderLHTable(g){
   document.getElementById(g+'-tbody').innerHTML=rows.map(r=>{
     const ir=r[iF],z=irToZone(ir);
     const nm=r.name.length>22?r.name.slice(0,22)+'…':r.name;
-    return`<tr><td class="col-tick">${r.symbol}</td><td class="col-name">${nm}</td><td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="col-zn">${zoneBadge(z)}</td></tr>`;
+    return`<tr><td class="col-tick"><a href="${DEMO_PAGE(r.symbol)}" style="color:inherit;text-decoration:none">${r.symbol}</a></td><td class="col-name">${nm}</td><td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="col-zn">${zoneBadge(z)}</td></tr>`;
   }).join('');
   const arr=document.getElementById(g+'-arr');
   if(arr){arr.textContent=dir===1?'↓':'↑';arr.classList.add('active');}
@@ -551,7 +551,7 @@ function renderStkTable(){
   document.getElementById('stk-tbody').innerHTML=rows.map(r=>{
     const ir=r.ir_90,z=irToZone(ir);
     const nm=r.name.length>22?r.name.slice(0,22)+'…':r.name;
-    return`<tr><td class="col-tick">${r.symbol}</td><td class="col-name">${nm}</td><td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="col-zn">${zoneBadge(z)}</td></tr>`;
+    return`<tr><td class="col-tick"><a href="${DEMO_PAGE(r.symbol)}" style="color:inherit;text-decoration:none">${r.symbol}</a></td><td class="col-name">${nm}</td><td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="col-zn">${zoneBadge(z)}</td></tr>`;
   }).join('');
   const arr=document.getElementById('stk-arr');
   if(arr)arr.textContent=stkDir===1?'↓':'↑';

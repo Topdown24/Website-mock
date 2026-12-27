@@ -1048,7 +1048,7 @@ function renderToggleTable(group, period) {
         const s90 = sortKey === 'ir90' ? ' style="font-weight:bold;"' : '';
         const s10 = sortKey === 'ir10' ? ' style="font-weight:bold;"' : '';
         return `<tr>
-            <td>${row.t}</td>
+            <td><a href="${DEMO_PAGE(row.t)}" style="color:inherit;text-decoration:none">${row.t}</a></td>
             ${nameTd}
             <td class="${irCls(row.ir90)}"${s90}>${fmtIR(row.ir90)}</td>
             <td class="${irCls(row.ir10)}"${s10}>${fmtIR(row.ir10)}</td>
@@ -1095,7 +1095,7 @@ function renderRankedList(tbodyId, sortKey, asc, limit) {
 
     tbody.innerHTML = sorted.map((row, i) => `<tr>
         <td style="color:var(--text-muted)">${i + 1}</td>
-        <td>${row.t}</td>
+        <td><a href="${DEMO_PAGE(row.t)}" style="color:inherit;text-decoration:none">${row.t}</a></td>
         <td class="${irCls(row.ir90)}">${fmtIR(row.ir90)}</td>
         <td class="${irCls(row.ir10)}">${fmtIR(row.ir10)}</td>
         <td>${zoneBadge(row.ir90)}</td>

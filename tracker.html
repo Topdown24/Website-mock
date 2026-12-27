@@ -353,7 +353,7 @@ function buildCurrentTable() {
     const res90= (r.curr90!=null) ? r.curr90-r.buy90 : null;
     const res10= (r.curr10!=null) ? r.curr10-r.buy10 : null;
     return `<tr>
-      <td class="col-sym" onclick="navTo('symbol/${DEMO_PAGE(r.sym)}','symbolWindow')" title="${r.sym}">${r.sym}</td>
+      <td class="col-sym" onclick="navTo(DEMO_PAGE(r.sym),'symbolWindow')" title="${r.sym}">${r.sym}</td>
       <td class="td-ctr">${r.buyDate}</td>
       <td class="td-ctr">${r.days}</td>
       <td class="td-rt">${fmtPrice(r.buyP)}</td>
@@ -490,7 +490,7 @@ function buildHistoricalTable() {
     const res90= r.sell90-r.buy90;
     const res10= r.sell10-r.buy10;
     return `<tr>
-      <td class="col-sym" onclick="navTo('symbol/${DEMO_PAGE(r.sym)}','symbolWindow')">${r.sym}</td>
+      <td class="col-sym" onclick="navTo(DEMO_PAGE(r.sym),'symbolWindow')">${r.sym}</td>
       <td class="td-ctr">${r.buyDate}</td>
       <td class="td-ctr">${r.sellDate}</td>
       <td class="td-ctr">${r.days}</td>

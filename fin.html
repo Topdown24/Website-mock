@@ -497,7 +497,7 @@ function renderLH(){
     const ir=r[iF], z=irToZone(ir);
     const nm=r.name.length>22?r.name.slice(0,22)+'…':r.name;
     return `<tr>
-      <td style="color:#ddeeff;font-weight:700">${r.sym}</td>
+      <td style="color:#ddeeff;font-weight:700"><a href="${DEMO_PAGE(r.sym)}" style="color:inherit;text-decoration:none">${r.sym}</a></td>
       <td style="color:#5a7a9a;font-size:10px">${nm}</td>
       <td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td style="text-align:center">${zoneBadge(z)}</td>
@@ -565,7 +565,7 @@ function renderToggleTable(gid){
     const nm=r.name.length>22?r.name.slice(0,22)+'…':r.name;
     const irs=v=>(v>0?'+':'')+v;
     return `<tr>
-      <td class="col-symbol">${r.sym}</td>
+      <td class="col-symbol"><a href="${DEMO_PAGE(r.sym)}" style="color:inherit;text-decoration:none">${r.sym}</a></td>
       <td style="color:#5a7a9a;font-size:10px">${nm}</td>
       <td class="col-ir"><span class="${irCls(ir)}">${irs(ir)}</span></td>
       <td class="col-zone">${zoneBadge(z)}</td>

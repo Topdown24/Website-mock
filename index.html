@@ -1003,7 +1003,7 @@ function renderToggle() {
     const nm = trunc(r.name, 18);
     const symColor = r.isWhite ? 'color:#ffffff;' : '';
     return `<tr>
-      <td class="col-sym" style="${symColor}cursor:default">${r.sym}</td>
+      <td class="col-sym" style="${symColor}cursor:default"><a href="${DEMO_PAGE(r.sym)}" style="color:inherit;text-decoration:none">${r.sym}</a></td>
       <td style="color:var(--dim);font-size:10px">${nm}</td>
       <td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td class="col-zone">${zoneBadge(z)}</td>

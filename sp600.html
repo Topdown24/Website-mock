@@ -620,7 +620,7 @@ function renderLH(sid){
     const nm=trunc(r.name,22);
     const isNS=ns&&r.symbol===ns;
     return`<tr>
-      <td class="col-sym${isNS?' northstar':''}">${r.symbol}</td>
+      <td class="col-sym${isNS?' northstar':''}"><a href="${DEMO_PAGE(r.symbol)}" style="color:inherit;text-decoration:none">${r.symbol}</a></td>
       <td class="col-name">${nm}</td>
       <td class="col-ir" style="text-align:center"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td class="col-zone" style="text-align:center">${zoneBadge(z)}</td>
@@ -670,7 +670,7 @@ function renderToggleTable(gid){
     const ir=r[iF],mo=r[mF],z=irToZone(ir);
     const nm=trunc(r.name,22);
     return`<tr>
-      <td class="col-symbol">${r.symbol}</td>
+      <td class="col-symbol"><a href="${DEMO_PAGE(r.symbol)}" style="color:inherit;text-decoration:none">${r.symbol}</a></td>
       <td style="color:var(--dim);font-size:10px">${nm}</td>
       <td class="col-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td>
       <td class="col-zone">${zoneBadge(z)}</td>
@@ -709,7 +709,7 @@ function renderStk(){
   document.getElementById('stk-tbody').innerHTML=rows.map(r=>{
     const z=irToZone(r.ir);
     return`<tr>
-      <td class="col-sym">${r.symbol}</td>
+      <td class="col-sym"><a href="${DEMO_PAGE(r.symbol)}" style="color:inherit;text-decoration:none">${r.symbol}</a></td>
       <td class="col-name">${trunc(r.name,22)}</td>
       <td class="col-ir" style="text-align:center"><span class="${irCls(r.ir)}">${irFmt(r.ir)}</span></td>
       <td class="col-zone" style="text-align:center">${zoneBadge(z)}</td>

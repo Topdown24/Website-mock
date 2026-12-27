@@ -528,7 +528,7 @@ function renderToggleTable(gid){
     const ir=d[irField],z=irToZone(ir);
     const nm=d.name.length>22?d.name.slice(0,22)+'…':d.name;
     return`<tr>
-      <td class="col-symbol">${d.t}</td>
+      <td class="col-symbol"><a href="${DEMO_PAGE(d.t)}" style="color:inherit;text-decoration:none">${d.t}</a></td>
       <td style="color:var(--text-dim);font-size:10px" title="${d.name}">${nm}</td>
       <td style="color:${irColor(ir)};text-align:center;font-family:'Courier New',monospace;font-size:11px">${fmtIR(ir)}</td>
       <td style="text-align:center">${zoneBadge(z)}</td>
