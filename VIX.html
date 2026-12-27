@@ -307,6 +307,7 @@
       letter-spacing: .03em;
     }
   </style>
+<style>.hl{color:#fff;font-weight:700}</style>
 </head>
 <body>
 
@@ -762,9 +763,9 @@ function buildPage(d, cc) {
 
   // ── Daily status (15px italic per spec) ───────────────────────────────────
   const zone = irToZone(d.ir_90);
-  document.getElementById('status-text').textContent =
-    `The ${d.name} is in Zone ${zone} with a 90-day Implied Risk (IR) reading of ` +
-    `${irFmt(d.ir_90)} and a 10-day Implied Risk (IR) reading of ${irFmt(d.ir_10)}.`;
+  document.getElementById('status-text').innerHTML =
+    `The ${d.name} is in <b class="hl">Zone ${zone}</b> with a 90-day Implied Risk (IR) reading of ` +
+    `<b class="hl">${irFmt(d.ir_90)}</b> and a 10-day Implied Risk (IR) reading of <b class="hl">${irFmt(d.ir_10)}</b>.`;
 
   // ── Close / IV ────────────────────────────────────────────────────────────
   document.getElementById('close-iv').innerHTML =
