@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PBG — Intellidex Biotech ETF</title>
+<title>PBE — Intellidex Biotech ETF</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
@@ -198,8 +198,8 @@ body{
 
     <!-- ETF Name & Description -->
     <div class="etf-title-block">
-      <div class="etf-title">Intellidex Biotech ETF (PBG)</div>
-      <div class="etf-description">The Intellidex Biotech ETF (PBG) tracks a dynamic index of U.S. biotech companies selected and weighted using the Intellidex methodology.</div>
+      <div class="etf-title">Intellidex Biotech ETF (PBE)</div>
+      <div class="etf-description">The Intellidex Biotech ETF (PBE) tracks a dynamic index of U.S. biotech companies selected and weighted using the Intellidex methodology.</div>
     </div>
 
     <!-- Two Empty Histograms -->
@@ -218,7 +218,7 @@ body{
 
     <!-- Comment & Stats -->
     <div class="etf-comment">
-      The Intellidex Biotech ETF (PBG) has slipped back into Zone 2 on a 90-day basis. The ETF is in Zone 3 over the short term.
+      The Intellidex Biotech ETF (PBE) has slipped back into Zone 2 on a 90-day basis. The ETF is in Zone 3 over the short term.
     </div>
     <div class="etf-stats">
       <span><span class="stat-label">Closing Price: </span><span class="stat-value">$38.75</span></span>
@@ -228,14 +228,14 @@ body{
     <!-- 90/10 Combo + Price/Mean Charts -->
     <div class="two-col">
       <div class="chart-wrap">
-        <div class="chart-head">PBG Implied Risk (IR)</div>
+        <div class="chart-head">PBE Implied Risk (IR)</div>
         <div class="chart-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
-        <div class="chart-cv"><canvas id="chart-pbg-ir"></canvas></div>
+        <div class="chart-cv"><canvas id="chart-pbe-ir"></canvas></div>
       </div>
       <div class="chart-wrap">
-        <div class="chart-head">PBG Closing Price</div>
+        <div class="chart-head">PBE Closing Price</div>
         <div class="chart-sub">Closing Price · 90-Day Mean · 90 Days</div>
-        <div class="chart-cv"><canvas id="chart-pbg-price"></canvas></div>
+        <div class="chart-cv"><canvas id="chart-pbe-price"></canvas></div>
       </div>
     </div>
 
@@ -282,7 +282,7 @@ function checkAlert(ir90) {
   if (Math.abs(ir90) >= 67) {
     const el = document.getElementById('tradingAlert');
     const dir = ir90 >= 67 ? 'Extremely Oversold' : 'Extremely Overbought';
-    el.textContent = `⚠  Trading Alert — PBG is ${dir}  (${ir90 > 0 ? '+' : ''}${ir90})`;
+    el.textContent = `⚠  Trading Alert — PBE is ${dir}  (${ir90 > 0 ? '+' : ''}${ir90})`;
     el.style.display = 'block';
   }
 }
@@ -338,6 +338,15 @@ function buildEmptyHistogram(boxId, irValue, rangeData) {
     s += `<line x1="${lx}" y1="8" x2="${lx}" y2="${BY}" stroke="rgba(255,255,255,0.055)" stroke-width="0.5" stroke-dasharray="3,6"/>`;
   }
 
+  // Bell curve (three passes)
+  { const BCX=BX+BW/2, A=80, FL=10, SG=ZW;
+    const by=px=>BY-(A*Math.exp(-Math.pow(px-BCX,2)/(2*SG*SG))+FL); let pts=[];
+    for(let px=BX;px<=BX+BW;px+=2) pts.push(px+','+by(px).toFixed(1));
+    const pd='M '+pts.join(' L ');
+    s += `<path d="${pd}" fill="none" stroke="rgba(120,185,255,0.14)" stroke-width="8"/>`;
+    s += `<path d="${pd}" fill="none" stroke="rgba(155,210,255,0.72)" stroke-width="1.6" stroke-dasharray="8,4"/>`;
+    s += `<path d="${pd}" fill="none" stroke="rgba(205,235,255,0.38)" stroke-width="0.8" stroke-dasharray="8,4"/>`; }
+
   // Baseline
   s += `<line x1="0" y1="${BY}" x2="${W}" y2="${BY}" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>`;
 
@@ -362,6 +371,8 @@ function buildEmptyHistogram(boxId, irValue, rangeData) {
   const highStr = '$' + Math.round(rangeData.high);
   s += `<text x="${BX}" y="${BY+46}" text-anchor="start" font-family="'Courier New',monospace" font-size="15" font-weight="bold" fill="${ZCL[0]}">${lowStr}</text>`;
   s += `<text x="${BX+BW}" y="${BY+46}" text-anchor="end" font-family="'Courier New',monospace" font-size="15" font-weight="bold" fill="${ZCL[5]}">${highStr}</text>`;
+
+  s += `<text x="${BX+BW/2}" y="${BY+46}" text-anchor="middle" font-family="'Courier New',monospace" font-size="15" font-weight="bold" fill="#cfe6ff">$${Math.round((rangeData.low+rangeData.high)/2)}</text>`;
 
   // Direction legend
   s += `<text x="${BX+4}" y="${H-5}" font-family="Trebuchet MS,sans-serif" font-size="7.5" fill="rgba(0,212,160,0.40)">← Weak / Oversold</text>`;
@@ -398,14 +409,14 @@ function genDates90() {
 const DATES30 = genDates30();
 const DATES90 = genDates90();
 
-// ── Zone Combo Data (PBG) ─────────────────────────────────────
+// ── Zone Combo Data (PBE) ─────────────────────────────────────
 // 90-day: moved from Zone 3 → Zone 2 (currently +42 = Zone 2)
-const PBG_Z90 = [3,3,3,3,3,3,3,2,3,3,3,3,2,2,3,3,2,2,2,3,2,2,2,2,3,2,2,2,2,2];
+const PBE_Z90 = [3,3,3,3,3,3,3,2,3,3,3,3,2,2,3,3,2,2,2,3,2,2,2,2,3,2,2,2,2,2];
 // 10-day: more volatile, probing Zone 1-3
-const PBG_Z10 = [3,3,4,3,3,2,3,3,2,2,3,2,2,3,3,2,3,2,1,2,3,2,2,3,2,3,3,2,3,3];
+const PBE_Z10 = [3,3,4,3,3,2,3,3,2,2,3,2,2,3,3,2,3,2,1,2,3,2,2,3,2,3,3,2,3,3];
 
-// ── Price/Mean Data (PBG — 90 days) ──────────────────────────
-// PBG drifted from ~$47 down to $38.75; mean declining ~$46→$42
+// ── Price/Mean Data (PBE — 90 days) ──────────────────────────
+// PBE drifted from ~$47 down to $38.75; mean declining ~$46→$42
 // Positive IR (oversold) = price below mean
 function genPriceSeries(startP, endP, startM, endM, days) {
   const prices = [], means = [];
@@ -423,7 +434,7 @@ Math.random = (function(seed) {
   return function() { s=(s*9301+49297)%233280; return s/233280; };
 })(42);
 
-const pbgSeries = genPriceSeries(47.20, 38.75, 45.60, 42.10, 90);
+const pbeSeries = genPriceSeries(47.20, 38.75, 45.60, 42.10, 90);
 const ibbSeries = genPriceSeries(188.40, 172.50, 184.20, 176.80, 90);
 
 // ── Zone Combo Data (IBB — C&C) ───────────────────────────────
@@ -581,8 +592,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   buildEmptyHistogram('histo90-box', IR_90, RANGE_90);
   buildEmptyHistogram('histo10-box', IR_10, RANGE_10);
-  buildZoneChart('chart-pbg-ir', PBG_Z90, PBG_Z10, DATES30);
-  buildPriceChart('chart-pbg-price', pbgSeries.prices, pbgSeries.means, DATES90);
+  buildZoneChart('chart-pbe-ir', PBE_Z90, PBE_Z10, DATES30);
+  buildPriceChart('chart-pbe-price', pbeSeries.prices, pbeSeries.means, DATES90);
   buildZoneChart('chart-ibb-ir', IBB_Z90, IBB_Z10, DATES30);
   buildPriceChart('chart-ibb-price', ibbSeries.prices, ibbSeries.means, DATES90);
 });

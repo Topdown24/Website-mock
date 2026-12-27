@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CBOE Volatility Index (VIX)</title>
@@ -476,7 +476,7 @@ function navTo(url, winName) {
 
 function doSearch(val) {
   const sym = val.trim().toUpperCase();
-  if (sym) navTo(`${DEMO_PAGE(sym)}`, 'symbolWindow');
+  if (sym) navTo(`symbol/${DEMO_PAGE(sym)}`, 'symbolWindow');
 }
 
 function irToZone(ir) {
@@ -565,6 +565,9 @@ function buildEmptyHistogram(svgId, ir, lowPrice, highPrice) {
   s += `<text x="${BX+BW-5}" y="${BY+14}" text-anchor="end"
          font-family="'Courier New',monospace" font-size="13" font-weight="bold"
          fill="#e83535">$${highPrice}</text>`;
+  s += `<text x="${BX+BW/2}" y="${BY+14}" text-anchor="middle"
+         font-family="'Courier New',monospace" font-size="13" font-weight="bold"
+         fill="#cfe6ff">$${Math.round((+lowPrice + +highPrice)/2)}</text>`;
 
   // Zone range and bold label below baseline
   for (let z = 0; z < 6; z++) {

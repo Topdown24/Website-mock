@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Community Portfolios — Top Down Trading</title>
@@ -765,7 +765,7 @@ function buildTop10() {
     const cls = r.avgIr > 0 ? 'pos' : r.avgIr < 0 ? 'neg' : 'zer';
     return `<tr>
       <td class="t10-rank">${i+1}</td>
-      <td class="t10-sym" onclick="navTo('${DEMO_PAGE(r.sym)}','symbolWindow')" title="${r.name}">${r.sym}</td>
+      <td class="t10-sym" onclick="navTo('symbol/${DEMO_PAGE(r.sym)}','symbolWindow')" title="${r.name}">${r.sym}</td>
       <td class="t10-cnt">${r.count}</td>
       <td class="t10-ir"><span class="${cls}">${irFmt(r.avgIr)}</span></td>
     </tr>`;

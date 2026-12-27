@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Six Zone Sector Analysis — Top Down Trading</title>
@@ -485,7 +485,7 @@ function renderT1W(id) {
   const rows=[...sec.stocks[mode]].sort((a,b)=>(b.ir-a.ir)*dir);
   const tb=document.getElementById(id+'-tbody'); if(!tb)return;
   tb.innerHTML=rows.map(r=>{const z=irToZone120(r.ir);return `<tr>
-    <td class="col-sym" onclick="navTo(DEMO_PAGE(r.sym),'symbolWindow')">${r.sym}</td>
+    <td class="col-sym" onclick="navTo('symbol/${DEMO_PAGE(r.sym)}','symbolWindow')">${r.sym}</td>
     <td style="color:var(--dim);font-size:10px">${trunc(r.name,18)}</td>
     <td class="col-ir"><span class="${irCls(r.ir)}">${irFmt(r.ir)}</span></td>
     <td class="col-zone">${zoneBadge(z)}</td>

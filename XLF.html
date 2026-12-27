@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Financial Select Sector SPDR (XLF) — Top Down Trading</title>
@@ -381,6 +381,7 @@ function buildHistogram(){
   // Trading range values — row below Zone bold labels, left=low green, right=high red
   s+=`<text x="${BX+6}" y="${BY+47}" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#00cc55">$28</text>`;
   s+=`<text x="${BX+BW-6}" y="${BY+47}" text-anchor="end" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#e83535">$48</text>`;
+  s+=`<text x="${BX+BW/2}" y="${BY+47}" text-anchor="middle" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#cfe6ff">$38</text>`;
   s+=`<text x="${BX+4}" y="${H-5}" font-family="Trebuchet MS,sans-serif" font-size="7.5" fill="rgba(0,212,160,0.40)">← Weak / Oversold</text>`;
   s+=`<text x="${BX+BW-4}" y="${H-5}" text-anchor="end" font-family="Trebuchet MS,sans-serif" font-size="7.5" fill="rgba(232,53,53,0.40)">Overbought / Strong →</text>`;
   svg.innerHTML=s;

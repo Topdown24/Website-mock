@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" style="background:#163a1c">
 <head>
-<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBG'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
+<meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Walt Disney (DIS) — Top Down Trading</title>
@@ -261,6 +261,12 @@ function buildEmptyHisto(cid,ir,rd){
   s+='<rect x="0" y="0" width="'+OW+'" height="'+BY+'" fill="'+ZCL[0]+'" fill-opacity="0.20"/>';
   s+='<rect x="'+(W-OW)+'" y="0" width="'+OW+'" height="'+BY+'" fill="'+ZCL[5]+'" fill-opacity="0.20"/>';
   for(var i=1;i<6;i++){var zx=(BX+i*ZW).toFixed(1);s+='<line x1="'+zx+'" y1="0" x2="'+zx+'" y2="'+BY+'" stroke="rgba(255,255,255,0.15)" stroke-width="0.8"/>';}
+  (function(){var BCX=BX+BW/2,A=30,FL=4,SG=ZW,pts=[];
+    for(var px=BX;px<=BX+BW;px+=2){pts.push(px+','+(BY-(A*Math.exp(-Math.pow(px-BCX,2)/(2*SG*SG))+FL)).toFixed(1));}
+    var pd='M '+pts.join(' L ');
+    s+='<path d="'+pd+'" fill="none" stroke="rgba(120,185,255,0.14)" stroke-width="5"/>';
+    s+='<path d="'+pd+'" fill="none" stroke="rgba(155,210,255,0.72)" stroke-width="1.2" stroke-dasharray="6,3"/>';
+    s+='<path d="'+pd+'" fill="none" stroke="rgba(205,235,255,0.38)" stroke-width="0.6" stroke-dasharray="6,3"/>';})();
   s+='<line x1="0" y1="'+BY+'" x2="'+W+'" y2="'+BY+'" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>';
   s+='<circle cx="'+dx+'" cy="'+BY+'" r="5.5" fill="'+dc+'" opacity="0.92" filter="url(#g'+uid+')"/>';
   s+='<text x="'+dx+'" y="'+(BY-9)+'" text-anchor="middle" font-family="Courier New,monospace" font-size="7.5" font-weight="bold" fill="'+dc+'">'+irFmt(ir)+'</text>';
@@ -273,6 +279,7 @@ function buildEmptyHisto(cid,ir,rd){
     var rLow=Math.round(rd.low), rHigh=Math.round(rd.high);
     s+='<text x="'+(BX+1)+'" y="'+(BY+34)+'" text-anchor="start" font-family="Courier New,monospace" font-size="10.5" font-weight="bold" fill="#88cc44">$'+rLow+'</text>';
     s+='<text x="'+(W-OW-1)+'" y="'+(BY+34)+'" text-anchor="end" font-family="Courier New,monospace" font-size="10.5" font-weight="bold" fill="#e83535">$'+rHigh+'</text>';
+    s+='<text x="'+(BX+BW/2)+'" y="'+(BY+34)+'" text-anchor="middle" font-family="Courier New,monospace" font-size="10.5" font-weight="bold" fill="#cfe6ff">$'+Math.round((rd.low+rd.high)/2)+'</text>';
   }
   s+='</svg>';
   document.getElementById(cid).innerHTML=s;

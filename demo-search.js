@@ -5,7 +5,7 @@
     {s:'VIX',n:'CBOE Volatility Index',k:['VIX','VOLATILITY','CBOE']},
     {s:'DIS',n:'Walt Disney',k:['DIS','DISNEY','WALT DISNEY']},
     {s:'XLF',n:'Financial Select Sector SPDR',k:['XLF','FINANCIAL SELECT','FINANCIAL SPDR']},
-    {s:'PBG',n:'Intellidex Biotech ETF',k:['PBG','INTELLIDEX','BIOTECH ETF']}
+    {s:'PBE',n:'Intellidex Biotech ETF',k:['PBE','INTELLIDEX','BIOTECH ETF']}
   ];
   function match(v){
     v=String(v||'').trim().toUpperCase(); if(!v) return null;
