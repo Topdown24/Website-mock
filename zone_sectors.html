@@ -124,6 +124,7 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 .chart-wrap { background:var(--panel); border:1px solid var(--border); padding:8px 10px; }
 .chart-cv { position:relative; height:220px; }
 </style>
+<style>html,body{overflow-y:auto!important}/*tdp-scroll*/</style>
 </head>
 <body>
 
@@ -199,6 +200,8 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 
   </div>
 </div>
+<div class="tdp-footer" id="tdpFooter" data-mode="page"></div>
+
 
 <script>
 // ── Colors & helpers ──
@@ -538,5 +541,6 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
+<script src="quotes.js"></script>
 </body>
 </html>

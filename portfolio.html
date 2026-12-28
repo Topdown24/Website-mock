@@ -174,6 +174,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 /* Tooltip */
 #histo-tip { position: fixed; background: #0d1829; border: 1px solid #3090d8; color: #ddeeff; font-family: 'Courier New', monospace; font-size: 11px; padding: 5px 9px; border-radius: 2px; box-shadow: 0 2px 12px rgba(0,0,0,.6); white-space: nowrap; z-index: 999; pointer-events: none; display: none; }
 </style>
+<style>html,body{overflow-y:auto!important}/*tdp-scroll*/</style>
 </head>
 <body>
 
@@ -274,7 +275,9 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
     <!-- Populated by buildStockCards() from portfolioChoices.portfolioIssues -->
   </div>
 
-</div><!-- /shell -->
+</div>
+<div class="tdp-footer" id="tdpFooter" data-mode="page"></div>
+<!-- /shell -->
 <div id="histo-tip"></div>
 
 
@@ -964,5 +967,6 @@ initPage();
 </script>
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
+<script src="quotes.js"></script>
 </body>
 </html>
