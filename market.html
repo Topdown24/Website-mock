@@ -187,50 +187,46 @@ table.tg tr:hover td{background:#111e30;}
 .zb{display:inline-block;padding:1px 5px;border-radius:2px;font-size:9px;font-weight:bold;color:#000;}
 .pg{color:var(--pos);} .ng{color:var(--neg);} .nu{color:var(--tmid);}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <!-- OVERLAY -->
-<div id="overlay" onclick="closeMenu()"></div>
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn cur">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+    <button class="tdp-tab" onclick="tdpGo('zone_sectors.html')">Six Zone Analysis</button>
+    <button class="tdp-tab" onclick="tdpGo('sp500.html')">S&amp;P 500<span class="tdp-t2">(SPX)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp400.html')">S&amp;P Mid Cap 400<span class="tdp-t2">(MID)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P Smallcap 600<span class="tdp-t2">(SML)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('world.html')">World<span class="tdp-t2">ETFs &amp; Indexes</span></button>
+  </div>
+</div>
 
 <!-- SLIDE-OUT MENU -->
-<nav id="smenu">
-  <div class="sm-top">
-    <span class="sm-brand">TOP DOWN TRADING</span>
-    <span class="sm-x" onclick="closeMenu()">✕</span>
-  </div>
-  <ul class="sm-items">
-    <li class="sm-item" onclick="goTo('portfolio.html')">My Portfolio</li>
-    <li class="sm-item" onclick="goTo('front.html')">Front</li>
-    <li class="sm-item cur">Market</li>
-    <li class="sm-item" onclick="goTo('sector.html')">Sector</li>
-    <li class="sm-item" onclick="goTo('stock.html')">Stock</li>
-    <div class="sm-div"></div>
-    <li id="opt-btn"  class="sm-item lock">Options</li>
-    <li id="osg-btn"  class="sm-item lock">Options Strategy Game</li>
-  </ul>
-</nav>
 
 <!-- TOP NAV — 6 boxes including Search -->
-<header id="tnav">
-  <div class="t-ham" onclick="openMenu()">☰</div>
-  <div class="t-boxes">
-    <div class="t-search">
-      <input type="text" placeholder="🔍  SEARCH">
-    </div>
-    <button class="t-btn" onclick="goTo('zone_sectors.html')">
-      <span>Six Zone</span>
-      <span class="t2">Analysis</span>
-    </button>
-    <button class="t-btn" onclick="goTo('sp500.html')">S&amp;P 500<br><span class="t2">(SPX)</span></button>
-    <button class="t-btn" onclick="goTo('sp400.html')">S&amp;P Mid Cap 400<br><span class="t2">(MID)</span></button>
-    <button class="t-btn" onclick="goTo('sp600.html')">S&amp;P Smallcap 600<br><span class="t2">(SML)</span></button>
-    <button class="t-btn" onclick="goTo('world.html')">
-      <span>World</span>
-      <span class="t2">ETFs &amp; Indexes</span>
-    </button>
-  </div>
-</header>
 
 <!-- PAGE CONTENT -->
 <div id="pg">
@@ -1079,5 +1075,6 @@ renderTog('brd');
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

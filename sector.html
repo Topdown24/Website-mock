@@ -181,49 +181,46 @@ a:hover{color:var(--text);text-decoration:underline}
 .key-bar{color:var(--pos)}.key-line{color:var(--btn-bdr)}
 .chart-canvas-wrap{position:relative;height:215px}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <div id="htip" style="position:fixed;background:#0d1829;border:1px solid #3090d8;color:#ddeeff;font-family:'Courier New',monospace;font-size:11px;padding:5px 9px;border-radius:2px;box-shadow:0 2px 12px rgba(0,0,0,.6);white-space:nowrap;z-index:999;pointer-events:none;display:none"></div>
-<div id="menu-overlay" onclick="closeMenu()"></div>
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn cur">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="srch" placeholder="TICKER OR NAME" autocomplete="off" oninput="handleSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+    <button class="tdp-tab" onclick="tdpGo('index_groups.html')">Index Groups<span class="tdp-t2">ETFs &amp; Indexes</span></button>
+    <button class="tdp-tab" onclick="tdpGo('fin.html')">Finance ETFs<span class="tdp-t2">Financial Sector</span></button>
+    <button class="tdp-tab" onclick="tdpGo('commodity_etfs.html')">Commodity ETFs<span class="tdp-t2">Energy · Metals · Ag</span></button>
+    <button class="tdp-tab" onclick="tdpGo('new_wave_etfs.html')">New Wave ETFs<span class="tdp-t2">Crypto · Blockchain</span></button>
+    <button class="tdp-tab" onclick="tdpGo('equity_sector_etfs.html')">Equity Sector ETFs<span class="tdp-t2">Sectors &amp; Industries</span></button>
+  </div>
+</div>
 
 <!-- SLIDE MENU -->
-<nav id="slide-menu">
-  <button class="menu-close" onclick="closeMenu()">✕</button>
-  <div class="menu-section">Information</div>
-  <a href="coming_soon.html"    class="menu-btn">About Us</a>
-  <a href="coming_soon.html"    class="menu-btn">The Zone System</a>
-  <a href="coming_soon.html" class="menu-btn">Stock Analysis</a>
-  <a href="options.html"  class="menu-btn" id="m-opt-info">Options Strategies</a>
-  <a href="coming_soon.html"class="menu-btn">Resources</a>
-  <a href="coming_soon.html"  class="menu-btn">Contacts</a>
-  <hr class="menu-div">
-  <div class="menu-section">Pages</div>
-  <a href="portfolio.html"class="menu-btn">My Portfolio</a>
-  <a href="front.html"    class="menu-btn">Front Page</a>
-  <a href="market.html"   class="menu-btn">Market</a>
-  <a href="sector.html"   class="menu-btn cur">Sector</a>
-  <a href="stock.html"    class="menu-btn">Stock</a>
-  <a href="options.html"  class="menu-btn" id="m-opt-page">Options</a>
-  <a href="coming_soon.html"     class="menu-btn" id="m-osg">Options Strategy Game</a>
-</nav>
 
 <!-- TOP NAV -->
-<header id="tnav">
-  <div class="t-ham" onclick="openMenu()">☰</div>
-  <div class="t-search-wrap">
-    <div class="t-search-icon">🔍</div>
-    <input type="text" id="srch" placeholder="TICKER OR NAME" oninput="handleSearch(this.value)">
-    <div class="t-search-sub">Search</div>
-  </div>
-  <div class="t-boxes">
-    <button class="t-btn" onclick="goTo('index_groups.html')">Index Groups<span class="t2">ETFs &amp; Indexes</span></button>
-    <button class="t-btn" onclick="goTo('fin.html')">Finance ETFs<span class="t2">Financial Sector</span></button>
-    <button class="t-btn" onclick="goTo('commodity_etfs.html')">Commodity ETFs<span class="t2">Energy · Metals · Ag</span></button>
-    <button class="t-btn" onclick="goTo('new_wave_etfs.html')">New Wave ETFs<span class="t2">Crypto · Blockchain</span></button>
-    <button class="t-btn" onclick="goTo('equity_sector_etfs.html')">Equity Sector ETFs<span class="t2">Sectors &amp; Industries</span></button>
-  </div>
-</header>
 
 <div id="pg">
   <!-- ── 4.7 LEFT SIDEBAR — LH Toggle ── -->
@@ -723,5 +720,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

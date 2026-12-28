@@ -35,7 +35,7 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 .search-box:focus { border-color:var(--accent); }
 
 /* ── Shell ── */
-.shell { display:flex; height:calc(100vh - 76px); overflow:hidden; }
+.shell { display:flex; height:calc(100vh - 90px); overflow:hidden; }
 .right-content { flex:1; overflow-y:auto; padding:10px 14px; }
 .right-content::-webkit-scrollbar { width:6px; }
 .right-content::-webkit-scrollbar-track { background:#08111e; }
@@ -125,15 +125,38 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 .chart-cv { position:relative; height:220px; }
 </style>
 <style>html,body{overflow-y:auto!important}/*tdp-scroll*/</style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <div class="header-block">
-  <nav class="top-nav">
-    <button class="nav-back" onclick="navTo('sector.html','sectorPage')">← Back</button>
-    <div class="nav-spacer"></div>
-    <input class="search-box" type="text" placeholder="Search ticker or name…">
-  </nav>
+  <div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('sector.html','go')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+  </div>
+</div>
   <div class="page-title-bar">
     <span class="page-title-text">Six Zone Sector Analysis</span>
   </div>
@@ -542,5 +565,6 @@ document.addEventListener('DOMContentLoaded',function(){
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

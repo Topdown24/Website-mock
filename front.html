@@ -163,7 +163,7 @@
        ═══════════════════════════════════════════ */
     .page-wrapper {
         display: flex;
-        min-height: calc(100vh - 76px); /* 44px nav + 32px search */
+        min-height: calc(100vh - 55px); /* 44px nav + 32px search */
     }
 
     /* ═══════════════════════════════════════════
@@ -180,7 +180,7 @@
         gap: 5px;
         position: sticky;
         top: 76px;
-        height: calc(100vh - 76px);
+        height: calc(100vh - 55px);
         overflow-y: auto;
     }
     .side-btn {
@@ -507,15 +507,44 @@
     ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 2px; }
 
     </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <!-- ══════════════════════════════════════════════════
      SEARCH BOX (above navigation — static page top)
      ══════════════════════════════════════════════════ -->
-<div class="search-bar">
-    <span class="search-label">Search</span>
-    <input type="text" id="searchInput" placeholder="Ticker or company name…" onkeyup="handleSearch(this.value)">
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn cur">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeyup="handleSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+    <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">About Us</button>
+    <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">The Zone System</button>
+    <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">Stock Analysis</button>
+    <button class="tdp-tab" onclick="tdpGo('options.html')">Options Strategies</button>
+    <button class="tdp-tab" onclick="tdpGo('resources.html')">Resources</button>
+    <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">Contact</button>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════
@@ -523,16 +552,6 @@
      Bright = About Us, Zone System, Stock Analysis, Resources, Contact
      Dim    = Options Strategies (requires paid Options subscription)
      ══════════════════════════════════════════════════ -->
-<nav class="top-nav">
-    <div class="top-nav-links">
-        <a href="coming_soon.html"    class="nav-btn bright">About Us</a>
-        <a href="coming_soon.html"    class="nav-btn bright">The Zone System</a>
-        <a href="coming_soon.html" class="nav-btn bright">Stock Analysis</a>
-        <a href="options.html"  class="nav-btn dim"   title="Options subscription required">Options Strategies</a>
-        <a href="coming_soon.html" class="nav-btn bright">Resources</a>
-        <a href="coming_soon.html"  class="nav-btn bright">Contact</a>
-    </div>
-</nav>
 
 <!-- ══════════════════════════════════════════════════
      PAGE WRAPPER: Sidebar + Main Content
@@ -1420,5 +1439,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

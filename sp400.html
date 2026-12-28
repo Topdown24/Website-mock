@@ -94,19 +94,41 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
   box-shadow:0 2px 12px rgba(0,0,0,.6);white-space:nowrap;z-index:999;
   pointer-events:none;display:none}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="top-nav">
-  <div class="nav-left">
-    <button class="nav-btn back" onclick="history.back()">← BACK</button>
-    <button class="nav-btn" onclick="window.open('sp400.html','_blank')">MID</button>
-    <button class="nav-btn" onclick="window.open('sp500.html','_blank')">S&amp;P 500</button>
-    <button class="nav-btn" onclick="window.open('sp600.html','_blank')">S&amp;P Small Cap 600</button>
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('market.html')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+    <button class="tdp-tab" onclick="tdpGo('sp500.html')">S&amp;P 500<span class="tdp-t2">(SPX)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P Smallcap 600<span class="tdp-t2">(SML)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">MID Index<span class="tdp-t2">with Members</span></button>
   </div>
-  <input class="search-box" type="text" placeholder="⌕  SEARCH">
-</nav>
+</div>
 
 <!-- PAGE TITLE -->
 <div class="page-title-block">
@@ -634,5 +656,6 @@ window.addEventListener('DOMContentLoaded',()=>{
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

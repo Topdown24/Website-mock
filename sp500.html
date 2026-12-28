@@ -85,18 +85,40 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
 .gate-note{background:#110f04;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-family:'Courier New',monospace;padding:6px 14px;border-radius:2px;margin-bottom:10px;letter-spacing:.03em;text-align:center}
 #histo-tip{position:fixed;background:var(--panel);border:1px solid var(--ac);color:var(--tb);font-family:'Courier New',monospace;font-size:11px;padding:5px 9px;border-radius:2px;box-shadow:0 2px 12px rgba(0,0,0,.7);white-space:nowrap;z-index:999;pointer-events:none;display:none}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
-<nav class="top-nav">
-  <div class="nav-left">
-    <button class="nav-btn back" onclick="history.back()">← BACK</button>
-    <button class="nav-btn" onclick="window.open('/spx','_blank')">SPX</button>
-    <button class="nav-btn" onclick="window.open('/sp400','_blank')">S&amp;P Midcap 400</button>
-    <button class="nav-btn" onclick="window.open('/sp600','_blank')">S&amp;P Small Cap 600</button>
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('market.html')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+    <button class="tdp-tab" onclick="tdpGo('sp400.html')">S&amp;P Mid Cap 400<span class="tdp-t2">(MID)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P Smallcap 600<span class="tdp-t2">(SML)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">SPX Index<span class="tdp-t2">with Members</span></button>
   </div>
-  <input class="search-box" type="text" placeholder="⌕  SEARCH">
-</nav>
+</div>
 
 <div class="pg-title">
   <div class="pg-t1">S&amp;P 500 (SPX)</div>
@@ -784,5 +806,6 @@ buildZoneChart('chart-rpv',RPV_Z90,RPV_Z10,DATES30);
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

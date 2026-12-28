@@ -26,7 +26,7 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;ov
 .page-title-text{font-size:15px;font-weight:700;color:var(--text);letter-spacing:.06em;text-transform:uppercase;}
 
 /* Shell */
-.shell{height:calc(100vh - 76px);overflow-y:auto;}
+.shell{height:calc(100vh - 90px);overflow-y:auto;}
 .shell::-webkit-scrollbar{width:6px;}.shell::-webkit-scrollbar-track{background:#08111e;}.shell::-webkit-scrollbar-thumb{background:#243c58;border-radius:3px;}
 
 /* Section wrappers */
@@ -103,13 +103,38 @@ thead .col-sym{z-index:3;text-align:left;background:var(--panel-alt);}
 .chart-sub{font-size:10px;color:var(--dim);text-align:center;margin-bottom:8px;font-style:italic;}
 .chart-cv{position:relative;height:220px;}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <div class="header-block">
-  <nav class="top-nav">
-    <button class="nav-back" onclick="navTo('portfolio.html','portfolioPage')">← Back</button>
-  </nav>
+  <div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('portfolio.html','go')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+  </div>
+</div>
   <div class="page-title-bar">
     <span class="page-title-text" id="tracker-page-title">Personal Portfolio Tracker</span>
   </div>
@@ -549,5 +574,6 @@ buildHistoricalTable();
 </script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

@@ -40,7 +40,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 .desc-toggle{background:none;border:none;color:var(--accent-glow);font-size:11px;cursor:pointer;margin-top:4px;padding:0;letter-spacing:.04em}
 .desc-toggle:hover{color:#fff}
 
-.main-body{display:flex;height:calc(100vh - 125px);overflow:hidden}
+.main-body{display:flex;height:calc(100vh - 169px);overflow:hidden}
 
 .sidebar{width:285px;min-width:285px;border-right:2px solid var(--border-lite);display:flex;flex-direction:column;overflow:hidden;background:var(--panel-alt)}
 .sidebar-header{padding:8px 10px 6px;border-bottom:1px solid var(--border);flex-shrink:0}
@@ -89,29 +89,49 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 #histo-tip{position:fixed;background:#0d1829;border:1px solid #3090d8;color:#ddeeff;font-family:'Courier New',monospace;font-size:11px;padding:5px 9px;pointer-events:none;display:none;z-index:999;white-space:nowrap;border-radius:2px;box-shadow:0 2px 12px rgba(0,0,0,0.6)}
 </style>
 <style>.sidebar-scroll::after{content:"";display:block;height:44px;margin:10px 8px 6px;border:1px solid var(--border,#1a2d44);border-radius:3px;background:rgba(255,255,255,0.02)}/*tdp-sbfoot*/</style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <div id="histo-tip"></div>
 
-<div class="header-bar">
-  <button class="btn-nav" onclick="history.back()">◀ Back</button>
-  <input class="search-box" type="text" placeholder="Search ticker…" id="searchInput"
-    onkeydown="if(event.key==='Enter'){var q=this.value.trim().toUpperCase();if(q)alert('Search: '+q);}">
-  <button class="btn-nav" onclick="var q=document.getElementById('searchInput').value.trim().toUpperCase();if(q)alert('Search: '+q);">Search</button>
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('sector.html')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeydown="if(event.key==='Enter'){var q=this.value.trim().toUpperCase();if(q)alert('Search: '+q);}"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+    <button class="tdp-tab" onclick="tdpGo('statestreet.html')">State Street</button>
+    <button class="tdp-tab" onclick="tdpGo('invesco.html')">Invesco</button>
+    <button class="tdp-tab" onclick="tdpGo('globx.html')">Global X</button>
+    <button class="tdp-tab" onclick="tdpGo('firsttrust.html')">First Trust</button>
+    <button class="tdp-tab" onclick="tdpGo('vanguard.html')">Vanguard</button>
+    <button class="tdp-tab" onclick="tdpGo('vaneck.html')">Van Eck</button>
+    <button class="tdp-tab" onclick="tdpGo('proshares.html')">ProShares</button>
+    <button class="tdp-tab" onclick="tdpGo('others.html')">Others</button>
+    <span class="tdp-tab cur">iShares</span>
+  </div>
 </div>
 
-<div class="sponsor-nav">
-  <a href="statestreet.html">State Street</a>
-  <a href="invesco.html">Invesco</a>
-  <a href="globx.html">Global X</a>
-  <a href="firsttrust.html">First Trust</a>
-  <a href="vanguard.html">Vanguard</a>
-  <a href="vaneck.html">Van Eck</a>
-  <a href="proshares.html">ProShares</a>
-  <a href="others.html">Others</a>
-  <a href="ishares.html" class="active">iShares</a>
-</div>
 
 <div class="page-title-block">
   <div class="page-title">iShares ETFs</div>
@@ -629,5 +649,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

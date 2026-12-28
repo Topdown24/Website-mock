@@ -61,7 +61,7 @@ body {
    ══════════════════════════════════════════════════════════ */
 .shell {
   display: flex;
-  height: calc(100vh - 76px);  /* total header = 76px */
+  height: calc(100vh - 90px);  /* total header = 76px */
   overflow: hidden;             /* CRITICAL — prevents page-level scroll */
 }
 
@@ -144,7 +144,7 @@ body {
 .right-content::-webkit-scrollbar-thumb { background: #243c58; border-radius: 3px; }
 
 /* ── Access gate (shown when sharing is false) ── */
-.access-gate { display:none; flex-direction:column; align-items:center; justify-content:center; height:calc(100vh - 76px); padding:40px; text-align:center; }
+.access-gate { display:none; flex-direction:column; align-items:center; justify-content:center; height:calc(100vh - 90px); padding:40px; text-align:center; }
 .access-gate.visible { display:flex; }
 .access-icon { font-size:36px; color:var(--border-lite); margin-bottom:20px; font-family:'Courier New',monospace; }
 .access-title { font-size:18px; font-weight:700; color:var(--text); letter-spacing:.05em; margin-bottom:14px; }
@@ -283,14 +283,39 @@ body {
   white-space: nowrap; z-index: 999; pointer-events: none; display: none;
 }
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <!-- ══ HEADER — Pattern B — 76px ══ -->
 <div class="header-block">
-  <nav class="top-nav">
-    <button class="nav-back" onclick="navTo('portfolio.html','portfolioPage')">← Back</button>
-  </nav>
+  <div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('portfolio.html','go')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+  </div>
+</div>
   <div class="page-title-bar">
     <span class="page-title-text">Community Portfolios</span>
   </div>
@@ -849,5 +874,6 @@ if (checkAccess()) {
 </script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

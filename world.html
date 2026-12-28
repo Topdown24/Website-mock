@@ -223,6 +223,7 @@ body {
     z-index: 9998; white-space: nowrap; box-shadow: 0 2px 12px rgba(0,0,0,0.55);
 }
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
@@ -232,15 +233,35 @@ body {
 <!-- ═══════════════════════════════════════════════════════
      PAGE HEADER
      ═══════════════════════════════════════════════════════ -->
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('market.html','go')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeydown="if(event.key==='Enter'){handleSearch()}"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+  </div>
+</div>
 <div class="pg-header">
-    <div class="top-bar">
-        <a href="market.html" class="btn-back">&#8592; BACK</a>
-        <div class="search-wrap">
-            <input class="search-input" id="searchInput" type="text" placeholder="Search symbol…">
-            <button class="btn-search" onclick="handleSearch()">SEARCH</button>
-        </div>
-    </div>
-    <div class="page-title">
+        <div class="page-title">
         <h1>World ETFs and Indexes</h1>
         <p>World ETFs that invest in companies headquartered in countries other than the U.S.</p>
     </div>
@@ -829,5 +850,6 @@ buildHistogram();
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

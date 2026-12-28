@@ -189,41 +189,40 @@ a:hover{text-decoration:underline;}
   font-style:italic;color:var(--text-dim);line-height:1.55;
 }
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <!-- ══ HEADER ══ -->
-<header class="page-header">
-  <button class="hamburger" onclick="toggleMenu()">☰</button>
-  <div class="hdr-brand">↓ Top Down Trading</div>
-  <div class="search-wrap">
-    <input class="search-input" id="searchInput" type="text" placeholder="Search ticker…"
-           onkeydown="if(event.key==='Enter')doSearch()">
-    <button class="search-btn" onclick="doSearch()">⌕</button>
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn cur">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('market.html')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeydown="if(event.key==='Enter')doSearch()"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
   </div>
-</header>
+</div>
 
 <!-- ══ SLIDE-OUT MENU ══ -->
-<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
-<nav class="slide-menu" id="slideMenu">
-  <button class="menu-close" onclick="closeMenu()">✕</button>
-  <div class="menu-section">Information</div>
-  <a class="menu-item" href="coming_soon.html">About Us</a>
-  <a class="menu-item" href="coming_soon.html">The Zone System</a>
-  <a class="menu-item" href="coming_soon.html">Stock Analysis</a>
-  <a class="menu-item lock" id="m-opt-info" href="options.html">Options Strategies</a>
-  <a class="menu-item" href="coming_soon.html">Resources</a>
-  <a class="menu-item" href="coming_soon.html">Contacts</a>
-  <div class="menu-divider"></div>
-  <div class="menu-section">Pages</div>
-  <a class="menu-item" href="portfolio.html">My Portfolio</a>
-  <a class="menu-item" href="front.html">Front Page</a>
-  <a class="menu-item" href="market.html">Market</a>
-  <a class="menu-item" href="sector.html">Sector</a>
-  <a class="menu-item current" href="stock.html">Stock</a>
-  <a class="menu-item lock" id="m-opt-page" href="options.html">Options</a>
-  <a class="menu-item lock" id="m-osg" href="coming_soon.html">Options Strategy Game</a>
-</nav>
 
 <!-- ══ PAGE CONTENT ══ -->
 <div class="page-content">
@@ -644,5 +643,6 @@ function goIssue(sym) {
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

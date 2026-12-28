@@ -14,7 +14,7 @@
     }
     return null;
   }
-  function go(d){ location.href=d.s+'.html'; }
+  function go(d){ var u=d.s+'.html'; if(window.innerWidth<768){location.href=u;}else{var w=window.open(u,'symbolWindow'); if(w&&w.focus)w.focus();} }
   function isSearch(el){
     if(!el||el.tagName!=='INPUT') return false;
     var t=(el.type||'text').toLowerCase(); if(t!=='text'&&t!=='search') return false;

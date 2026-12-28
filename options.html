@@ -162,7 +162,7 @@ body{
 
 /* ── Main Body ──────────────────────────────────────────────────────────────── */
 .main-body{
-  height:calc(100vh - 44px);
+  height:calc(100vh - 58px);
   overflow-y:auto;
   padding:10px 14px 18px;
 }
@@ -273,52 +273,43 @@ svg{display:block;width:100%;}
 .key-line{width:18px;height:2px;display:inline-block;background:var(--gold);}
 .graph-body{padding:8px 10px 4px;}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <!-- ══ NAVIGATION ════════════════════════════════════════════════════════════ -->
-<nav class="top-nav">
-  <button class="nav-btn" onclick="goPage('buywrites')">Buy/Writes</button>
-  <button class="nav-btn" onclick="goPage('optstrat')">
-    Option Strategy
-    <span class="sub">Indexes</span>
-  </button>
-  <button class="nav-btn" onclick="goPage('ivindexes')">IV Indexes</button>
-  <div class="nav-search">
-    <input type="text" placeholder="Search ticker…">
-    <button class="menu-icon" onclick="openMenu()">☰</button>
-  </div>
-</nav>
-
-<!-- ══ SLIDE-OUT MENU ════════════════════════════════════════════════════════ -->
-<div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
-<div class="menu-drawer" id="menuDrawer">
-  <div class="menu-hdr">
-    <span>Site Menu</span>
-    <button class="menu-close" onclick="closeMenu()">✕</button>
-  </div>
-
-  <div class="menu-sec">
-    <div class="menu-sec-title">Market Intelligence</div>
-    <div class="menu-item" onclick="goPage('market')"><span>Market Overview</span><span>→</span></div>
-    <div class="menu-item" onclick="goPage('sector')"><span>Equity Sectors</span><span>→</span></div>
-    <div class="menu-item" onclick="goPage('front')"><span>Dashboard</span><span>→</span></div>
-  </div>
-
-  <div class="menu-sec">
-    <div class="menu-sec-title">Stock Analytics</div>
-    <div class="menu-item" onclick="goPage('stock')"><span>Stock Zone Rankings</span><span>→</span></div>
-    <div class="menu-item" onclick="goPage('stockzone')"><span>Stocks By Zone</span><span>→</span></div>
-  </div>
-
-  <div class="menu-sec">
-    <div class="menu-sec-title">Options — Subscriber Access</div>
-    <div class="menu-item"><span>Options Dashboard</span><span class="menu-badge">Options</span></div>
-    <div class="menu-item" onclick="goPage('buywrites')"><span>Buy/Writes</span><span class="menu-badge">Options</span></div>
-    <div class="menu-item" onclick="goPage('optstrat')"><span>Strategy Indexes</span><span class="menu-badge">Options</span></div>
-    <div class="menu-item" onclick="goPage('ivindexes')"><span>IV Indexes</span><span class="menu-badge">Options</span></div>
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn cur">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('front.html')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+    <button class="tdp-tab" onclick="tdpGo('buywrites.html')">Buy/Writes</button>
+    <button class="tdp-tab" onclick="tdpGo('optstrat.html')">Option Strategy<span class="tdp-t2">Indexes</span></button>
+    <button class="tdp-tab" onclick="tdpGo('ivindexes.html')">IV Indexes</button>
   </div>
 </div>
+
+<!-- ══ SLIDE-OUT MENU ════════════════════════════════════════════════════════ -->
 
 <!-- ══ MAIN CONTENT ══════════════════════════════════════════════════════════ -->
 <div class="main-body">
@@ -886,5 +877,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

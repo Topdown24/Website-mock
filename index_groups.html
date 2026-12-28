@@ -51,7 +51,7 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;ov
 }
 
 /* ── SHELL — height accounts for both header lines (44 + 32 = 76px) ── */
-.shell{display:flex;height:calc(100vh - 76px);overflow:hidden;}
+.shell{display:flex;height:calc(100vh - 90px);overflow:hidden;}
 
 /* ── LEFT SIDEBAR ── */
 .sidebar{
@@ -151,15 +151,38 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;ov
 .zone-badge{display:inline-block;padding:1px 5px;font-size:10px;font-weight:bold;border-radius:2px;color:#000;}
 .pos{color:#88cc44;}.neg{color:#e83535;}.zer{color:#b8cce0;}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <div class="header-block">
-  <nav class="top-nav">
-    <button class="nav-back" onclick="navTo('sector.html','sectorPage')">&#8592; Back</button>
-    <div class="nav-spacer"></div>
-    <input class="search-box" type="text" placeholder="Search ticker or name&#8230;" id="searchInput" oninput="doSearch(this.value)">
-  </nav>
+  <div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('sector.html','go')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" oninput="doSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
+  </div>
+</div>
   <div class="page-title-bar">
     <span class="page-title-text">ETF and Index Groups</span>
   </div>
@@ -732,5 +755,6 @@ TOGGLE_GROUPS.forEach(grp=>{
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>

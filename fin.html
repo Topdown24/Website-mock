@@ -30,7 +30,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
 .search-box:focus{border-color:#3090d8}
 
 /* ── SHELL ────────────────────────────────────────────── */
-#shell{display:flex;height:calc(100vh - 44px);overflow:hidden}
+#shell{display:flex;height:calc(100vh - 58px);overflow:hidden}
 
 /* ── LEFT SIDEBAR ─────────────────────────────────────── */
 .sidebar{width:285px;min-width:285px;background:#0a1420;
@@ -141,16 +141,38 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
 .col-zone{text-align:center}
 .col-3mo{text-align:center;font-size:10px}
 </style>
+<link rel="stylesheet" href="header.css">
 </head>
 <body>
 
 <!-- NAV -->
-<nav class="top-nav">
-  <div class="nav-left">
-    <button class="nav-btn back" onclick="window.location.href='market.html'">← BACK</button>
+<div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
+<div id="tdpMenu">
+  <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
+  <div class="tdp-msec">Information</div>
+  <a href="coming_soon.html" class="tdp-mbtn">About Us</a>
+  <a href="coming_soon.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
+  <hr>
+  <div class="tdp-msec">Pages</div>
+  <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
+  <a href="front.html" class="tdp-mbtn">Front Page</a>
+  <a href="market.html" class="tdp-mbtn">Market</a>
+  <a href="sector.html" class="tdp-mbtn">Sector</a>
+  <a href="stock.html" class="tdp-mbtn">Stock</a>
+  <a href="options.html" class="tdp-mbtn">Options</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+</div>
+<div id="tdpNav">
+  <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
+  <button class="tdp-back" onclick="tdpBack('market.html','go')">← Back</button>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-tabs">
   </div>
-  <input class="search-box" type="text" placeholder="⌕  SEARCH">
-</nav>
+</div>
 
 <!-- SHELL -->
 <div id="shell">
@@ -829,5 +851,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
+<script src="header.js"></script>
 </body>
 </html>
