@@ -12,7 +12,7 @@
       ─────────────────────────────────────────────
       IR = Implied Risk, scale ±99
       Zones 1–6 (Zone 1=extreme oversold, Zone 6=extreme overbought)
-      Phase Chart = SPX on 0–120 scale (separate from Zone system)
+      Phase Chart = proprietary 90-day market indicator, 0–120 scale (separate from Zone system)
       Toggle 2-Way = sort/display toggle between 90-day and 10-day IR
     -->
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -598,7 +598,7 @@
              Pulls from Personal Portfolio page (ElementPP6.6) in production.
              Comment line below baseline: "[Moniker] is in Zone X with a reading of ±YY"
              ───────────────────────────────────── -->
-        <div class="card portfolio-section">
+        <div class="card portfolio-section" data-help="histogram">
             <div class="portfolio-title" id="portfolioTitle">OEX Portfolio · Histogram</div>
             <svg id="portfolioHistogram" viewBox="0 0 680 155" width="100%" height="155" style="display:block;"></svg>
             <div class="portfolio-comment" id="portfolioComment">OEX is in Zone 3 with a reading of +18</div>
@@ -614,7 +614,7 @@
         <div class="two-col">
 
             <!-- 2.4: S&P 100 (OEX) -->
-            <div class="toggle-wrap">
+            <div class="toggle-wrap" data-help="oex">
                 <div class="toggle-header">
                     <span class="toggle-title">S&amp;P 100 (OEX)</span>
                     <div class="toggle-btns">
@@ -631,7 +631,7 @@
             </div>
 
             <!-- 2.5: Nasdaq 100 (NDX) -->
-            <div class="toggle-wrap">
+            <div class="toggle-wrap" data-help="ndx">
                 <div class="toggle-header">
                     <span class="toggle-title">Nasdaq 100 (NDX)</span>
                     <div class="toggle-btns">
@@ -661,7 +661,7 @@
         <div class="two-col">
 
             <!-- 2.6: OEX Chart -->
-            <div class="card">
+            <div class="card" data-help="oex-history">
                 <div class="card-title">S&amp;P 100 (OEX) — 90-Day IR History</div>
                 <svg id="oexChart" viewBox="0 0 330 175" width="100%" height="175" style="display:block;"></svg>
                 <div class="chart-key">
@@ -671,7 +671,7 @@
             </div>
 
             <!-- 2.7: NDX Chart -->
-            <div class="card">
+            <div class="card" data-help="ndx-history">
                 <div class="card-title">Nasdaq 100 (NDX) — 90-Day IR History</div>
                 <svg id="ndxChart" viewBox="0 0 330 175" width="100%" height="175" style="display:block;"></svg>
                 <div class="chart-key">
@@ -689,7 +689,7 @@
         <div class="two-col">
 
             <!-- 2.8: Broadbased Russell ETFs — small set, no scroll needed -->
-            <div class="toggle-wrap">
+            <div class="toggle-wrap" data-help="russell">
                 <div class="toggle-header">
                     <span class="toggle-title">Broadbased Russell ETFs</span>
                     <div class="toggle-btns">
@@ -707,7 +707,7 @@
             </div>
 
             <!-- 2.9: Major ETFs and Indexes (17 members) -->
-            <div class="toggle-wrap">
+            <div class="toggle-wrap" data-help="major">
                 <div class="toggle-header">
                     <span class="toggle-title">Major ETFs &amp; Indexes</span>
                     <div class="toggle-btns">
@@ -738,7 +738,7 @@
         <div class="two-col">
 
             <!-- 2.11: S&P Select Sector ETFs (13 members incl. GLD & SLV) -->
-            <div class="toggle-wrap">
+            <div class="toggle-wrap" data-help="select">
                 <div class="toggle-header">
                     <span class="toggle-title">S&amp;P Select Sector ETFs</span>
                     <div class="toggle-btns">
@@ -755,7 +755,7 @@
             </div>
 
             <!-- 2.12: S&P SPDR Sector ETFs (18 members) -->
-            <div class="toggle-wrap">
+            <div class="toggle-wrap" data-help="spdr">
                 <div class="toggle-header">
                     <span class="toggle-title">S&amp;P SPDR Sector ETFs</span>
                     <div class="toggle-btns">
@@ -785,9 +785,9 @@
              Mean line at 60 (center)
              Zone boundary lines at 20, 40, 60, 80, 100
              % of database stocks in each zone (90-day basis)
-             Cyan marker: current Phase Chart (SPX) reading
+             Cyan marker: current Phase Chart reading
              ───────────────────────────────────── -->
-        <div class="card">
+        <div class="card" data-help="zone-percentage">
             <div class="card-title">Stock Zone Percentage — 90-Day Basis &nbsp;|&nbsp; Phase Chart Scale (0–120)</div>
             <svg id="zoneHistogram" viewBox="0 0 680 185" width="100%" height="185" style="display:block;"></svg>
         </div>
@@ -801,7 +801,7 @@
         <div class="two-col">
 
             <!-- 2.15: Weakest by 90-day IR (highest values = Zone 1, most oversold) -->
-            <div class="stock-list">
+            <div class="stock-list" data-help="weakest-90">
                 <div class="stock-list-title">Weakest 90-day IR</div>
                 <div class="rank-pad">
                     <table class="ir-table">
@@ -812,7 +812,7 @@
             </div>
 
             <!-- 2.16: Weakest by 10-day IR -->
-            <div class="stock-list">
+            <div class="stock-list" data-help="weakest-10">
                 <div class="stock-list-title">Weakest 10-day IR</div>
                 <div class="rank-pad">
                     <table class="ir-table">
@@ -832,7 +832,7 @@
         <div class="two-col">
 
             <!-- 2.17: Strongest by 90-day IR -->
-            <div class="stock-list">
+            <div class="stock-list" data-help="strongest-90">
                 <div class="stock-list-title">Strongest 90-day IR</div>
                 <div class="rank-pad">
                     <table class="ir-table">
@@ -843,7 +843,7 @@
             </div>
 
             <!-- 2.18: Strongest by 10-day IR -->
-            <div class="stock-list">
+            <div class="stock-list" data-help="strongest-10">
                 <div class="stock-list-title">Strongest 10-day IR</div>
                 <div class="rank-pad">
                     <table class="ir-table">
@@ -1301,7 +1301,7 @@ function drawComboChart(svgId, variant) {
 // Mean at 60 (center of scale)
 // Zone boundary lines at 20, 40, 60, 80, 100
 // Bars: % of database stocks in each zone (90-day)
-// Cyan marker: current Phase Chart (SPX) reading
+// Cyan marker: current Phase Chart reading
 // ──────────────────────────────────────────────
 
 function drawZoneHistogram() {
@@ -1359,7 +1359,7 @@ function drawZoneHistogram() {
     });
 
     // Current Phase Chart reading marker (placeholder: 72)
-    // In production: pull SPX 90-day Phase Chart reading from DB
+    // In production: pull Phase Chart reading from DB
     const PC_TODAY = 72;
     const pcMx = pcX(PC_TODAY);
     h += `<line x1="${pcMx}" y1="${pT}" x2="${pcMx}" y2="${pT+cH}" stroke="#00c8e0" stroke-width="1.5"/>`;
@@ -1443,5 +1443,6 @@ document.addEventListener('DOMContentLoaded', () => {
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
 <script src="header.js"></script>
+<script src="help.js"></script>
 </body>
 </html>
