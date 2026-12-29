@@ -11,7 +11,7 @@
       Embedded CSS + JS | Ready to open in browser
       ─────────────────────────────────────────────
       IR = Implied Risk, scale ±99
-      Zones 1–6 (Zone 1=extreme overbought, Zone 6=extreme oversold)
+      Zones 1–6 (Zone 1=extreme oversold, Zone 6=extreme overbought)
       Phase Chart = SPX on 0–120 scale (separate from Zone system)
       Toggle 2-Way = sort/display toggle between 90-day and 10-day IR
     -->
@@ -42,13 +42,13 @@
         --gold-text: #ffc85a;
         --cyan:      #00c8e0;
 
-        /* Zone colors (Z1=most overbought→red, Z6=most oversold→green) */
-        --z1: #ef4444;
-        --z2: #f97316;
-        --z3: #eab308;
-        --z4: #84cc16;
-        --z5: #22c55e;
-        --z6: #4ade80;
+        /* Zone colors (Z1=most oversold→green, Z6=most overbought→red) */
+        --z1: #4ade80;
+        --z2: #22c55e;
+        --z3: #84cc16;
+        --z4: #eab308;
+        --z5: #f97316;
+        --z6: #ef4444;
 
         /* IR value colors */
         --positive: #22c55e;
@@ -415,12 +415,12 @@
         font-weight: bold;
         font-family: 'Rajdhani', sans-serif;
     }
-    .z1b { background: rgba(239,68,68,0.15);  color: var(--z1); border: 1px solid var(--z1); }
-    .z2b { background: rgba(249,115,22,0.15); color: var(--z2); border: 1px solid var(--z2); }
-    .z3b { background: rgba(234,179,8,0.15);  color: var(--z3); border: 1px solid var(--z3); }
-    .z4b { background: rgba(132,204,22,0.15); color: var(--z4); border: 1px solid var(--z4); }
-    .z5b { background: rgba(34,197,94,0.15);  color: var(--z5); border: 1px solid var(--z5); }
-    .z6b { background: rgba(74,222,128,0.15); color: var(--z6); border: 1px solid var(--z6); }
+    .z1b { background: rgba(74,222,128,0.15);  color: var(--z1); border: 1px solid var(--z1); }
+    .z2b { background: rgba(34,197,94,0.15); color: var(--z2); border: 1px solid var(--z2); }
+    .z3b { background: rgba(132,204,22,0.15);  color: var(--z3); border: 1px solid var(--z3); }
+    .z4b { background: rgba(234,179,8,0.15); color: var(--z4); border: 1px solid var(--z4); }
+    .z5b { background: rgba(249,115,22,0.15);  color: var(--z5); border: 1px solid var(--z5); }
+    .z6b { background: rgba(239,68,68,0.15); color: var(--z6); border: 1px solid var(--z6); }
 
     /* ═══════════════════════════════════════════
        SCROLLABLE TABLE CONTAINERS
@@ -601,7 +601,7 @@
         <div class="card portfolio-section">
             <div class="portfolio-title" id="portfolioTitle">OEX Portfolio · Histogram</div>
             <svg id="portfolioHistogram" viewBox="0 0 680 155" width="100%" height="155" style="display:block;"></svg>
-            <div class="portfolio-comment" id="portfolioComment">OEX is in Zone 4 with a reading of +18</div>
+            <div class="portfolio-comment" id="portfolioComment">OEX is in Zone 3 with a reading of +18</div>
         </div>
 
         <!-- ─────────────────────────────────────
@@ -800,7 +800,7 @@
              ───────────────────────────────────── -->
         <div class="two-col">
 
-            <!-- 2.15: Weakest by 90-day IR (lowest values = Zone 1, most overbought) -->
+            <!-- 2.15: Weakest by 90-day IR (highest values = Zone 1, most oversold) -->
             <div class="stock-list">
                 <div class="stock-list-title">Weakest 90-day IR</div>
                 <div class="rank-pad">
@@ -827,7 +827,7 @@
         <!-- ─────────────────────────────────────
              ELEMENTS 2.17 & 2.18 — STRONGEST STOCKS
              Two across, half page each.
-             Highest IR values = Zone 6, most oversold (most implied retracement upside)
+             Lowest IR values = Zone 6, most overbought
              ───────────────────────────────────── -->
         <div class="two-col">
 
@@ -885,28 +885,31 @@
 
 /**
  * Returns zone number 1–6 from an IR value.
- * Zone 6 = extreme oversold (+66 to +99)
- * Zone 1 = extreme overbought (-66 to -99)
+ * Zone 1 = extreme oversold (+67 to +99)
+ * Zone 6 = extreme overbought (-67 to -99)
  */
 function getZone(ir) {
-    if (ir >= 66)  return 6;
-    if (ir >= 33)  return 5;
-    if (ir >= 0)   return 4;
-    if (ir >= -33) return 3;
-    if (ir >= -66) return 2;
-    return 1;
+    if (ir >= 67)  return 1;
+    if (ir >= 34)  return 2;
+    if (ir > 0)    return 3;
+    if (ir >= -33) return 4;
+    if (ir >= -66) return 5;
+    return 6;
 }
 
 // Zone display colors (borders, lines, badges)
 const ZC = {
-    1: '#ef4444', 2: '#f97316', 3: '#eab308',
-    4: '#84cc16', 5: '#22c55e', 6: '#4ade80'
+    1: '#4ade80', 2: '#22c55e', 3: '#84cc16',
+    4: '#eab308', 5: '#f97316', 6: '#ef4444'
 };
 // Zone translucent fill colors (chart bands, badge backgrounds)
 const ZBG = {
-    1: 'rgba(239,68,68,0.11)',  2: 'rgba(249,115,22,0.11)',
-    3: 'rgba(234,179,8,0.11)',  4: 'rgba(132,204,22,0.11)',
-    5: 'rgba(34,197,94,0.11)', 6: 'rgba(74,222,128,0.11)'
+    1: 'rgba(74,222,128,0.11)',
+    2: 'rgba(34,197,94,0.11)',
+    3: 'rgba(132,204,22,0.11)',
+    4: 'rgba(234,179,8,0.11)',
+    5: 'rgba(249,115,22,0.11)',
+    6: 'rgba(239,68,68,0.11)'
 };
 
 /** Format IR with sign: +18, -44, 0 */
@@ -1103,7 +1106,7 @@ NDX_DATA.forEach(s => {
  * Renders a ranked stock list (Weakest or Strongest).
  * @param {string}  tbodyId  - target <tbody> id
  * @param {string}  sortKey  - 'ir90' or 'ir10'
- * @param {boolean} asc      - true = ascending (weakest first), false = descending (strongest first)
+ * @param {boolean} asc      - true = ascending (strongest first), false = descending (weakest first)
  * @param {number}  limit    - number of rows to show (15)
  */
 function renderRankedList(tbodyId, sortKey, asc, limit) {
@@ -1127,7 +1130,7 @@ function renderRankedList(tbodyId, sortKey, asc, limit) {
 // ──────────────────────────────────────────────
 // 5. SVG: PORTFOLIO HISTOGRAM (Element 2.3)
 // ──────────────────────────────────────────────
-// X-axis: IR scale −99 to +99 (6 zone bands)
+// X-axis: IR scale +99 (left) to −99 (right), 6 zone bands
 // Bars: distribution of stocks/portfolio across IR values
 // Zone bands color-coded in background
 // Mean line at IR = 0; zone boundary dashed lines
@@ -1140,12 +1143,12 @@ function drawPortfolioHistogram() {
     const cW = W-pL-pR, cH = H-pT-pB;
 
     // IR → x pixel
-    const irX = ir => pL + ((ir + 99) / 198) * cW;
+    const irX = ir => pL + ((99 - ir) / 198) * cW;
 
     // Zone definitions on IR scale
     const ZONES = [
-        {from:-99,to:-66,z:1},{from:-66,to:-33,z:2},{from:-33,to:0,z:3},
-        {from:0,to:33,z:4},{from:33,to:66,z:5},{from:66,to:99,z:6}
+        {from:99,to:67,z:1},{from:67,to:34,z:2},{from:34,to:0,z:3},
+        {from:0,to:-34,z:4},{from:-34,to:-67,z:5},{from:-67,to:-99,z:6}
     ];
 
     // Placeholder distribution bars (count of stocks near each IR value)
@@ -1167,7 +1170,7 @@ function drawPortfolioHistogram() {
     });
 
     // Zone boundary dashed lines
-    [-66,-33,0,33,66].forEach(v => {
+    [67,34,0,-34,-67].forEach(v => {
         const x = irX(v);
         h += `<line x1="${x}" y1="${pT}" x2="${x}" y2="${pT+cH}" stroke="#243550" stroke-width="1" stroke-dasharray="3,3"/>`;
     });
@@ -1191,8 +1194,8 @@ function drawPortfolioHistogram() {
     h += `<line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT+cH}" stroke="#243550" stroke-width="1"/>`;
 
     // X-axis IR value labels
-    [-99,-66,-33,0,33,66,99].forEach(v => {
-        h += `<text x="${irX(v)}" y="${pT+cH+12}" text-anchor="middle" font-size="8" fill="#4a6a8a" font-family="Share Tech Mono,monospace">${v}</text>`;
+    [99,67,34,0,-34,-67,-99].forEach(v => {
+        h += `<text x="${irX(v)}" y="${pT+cH+12}" text-anchor="middle" font-size="8" fill="#4a6a8a" font-family="Share Tech Mono,monospace">${fmtIR(v)}</text>`;
     });
 
     // Zone labels on baseline
@@ -1208,7 +1211,7 @@ function drawPortfolioHistogram() {
 // ──────────────────────────────────────────────
 // 6. SVG: 90/10 COMBO CHART (Elements 2.6 & 2.7)
 // ──────────────────────────────────────────────
-// Vertical axis:   Zones / IR value (−99 to +99)
+// Vertical axis:   Zones / IR value (−99 at top, +99 at bottom, matching the Sector page)
 // Horizontal axis: Days (1–90)
 // Bars:  90-day IR per day, zone-colored
 // Line:  10-day IR overlay in cyan
@@ -1233,21 +1236,21 @@ function drawComboChart(svgId, variant) {
         ir10.push(Math.max(-99, Math.min(99, v10)));
     }
 
-    const irY  = v => pT + ((99 - v) / 198) * cH;
+    const irY  = v => pT + ((99 + v) / 198) * cH;
     const dayX = i => pL + (i / (days - 1)) * cW;
     const bW   = cW / days;
 
     let h = '';
 
     // Zone background bands
-    [{from:66,to:99,z:6},{from:33,to:66,z:5},{from:0,to:33,z:4},
-     {from:-33,to:0,z:3},{from:-66,to:-33,z:2},{from:-99,to:-66,z:1}].forEach(z => {
+    [{from:99,to:67,z:1},{from:67,to:34,z:2},{from:34,to:0,z:3},
+     {from:0,to:-34,z:4},{from:-34,to:-67,z:5},{from:-67,to:-99,z:6}].forEach(z => {
         const y1 = irY(z.to), y2 = irY(z.from);
         h += `<rect x="${pL}" y="${y1}" width="${cW}" height="${y2-y1}" fill="${ZBG[z.z]}"/>`;
     });
 
     // Zone boundary horizontal lines
-    [66,33,0,-33,-66].forEach(v => {
+    [67,34,0,-34,-67].forEach(v => {
         const y = irY(v);
         h += `<line x1="${pL}" y1="${y}" x2="${pL+cW}" y2="${y}" stroke="#1c2a45" stroke-width="0.5"/>`;
     });
@@ -1260,7 +1263,7 @@ function drawComboChart(svgId, variant) {
         const x = dayX(i);
         const y0 = irY(0);
         const bH = Math.abs(irY(v) - y0);
-        const y  = v >= 0 ? irY(v) : y0;
+        const y  = Math.min(irY(v), y0);
         h += `<rect x="${x-bW/2}" y="${y}" width="${bW-0.3}" height="${bH}" fill="${ZC[getZone(v)]}" opacity="0.65"/>`;
     });
 
@@ -1273,7 +1276,7 @@ function drawComboChart(svgId, variant) {
     h += `<line x1="${pL}" y1="${pT+cH}" x2="${pL+cW}" y2="${pT+cH}" stroke="#243550" stroke-width="1"/>`;
 
     // Y-axis labels (IR values)
-    [99,66,33,0,-33,-66,-99].forEach(v => {
+    [99,67,34,0,-34,-67,-99].forEach(v => {
         h += `<text x="${pL-3}" y="${irY(v)+3}" text-anchor="end" font-size="6" fill="#364d6b" font-family="Share Tech Mono,monospace">${v}</text>`;
     });
 
@@ -1283,7 +1286,7 @@ function drawComboChart(svgId, variant) {
     });
 
     // Zone labels on right side
-    [{z:6,v:82},{z:5,v:50},{z:4,v:16},{z:3,v:-16},{z:2,v:-50},{z:1,v:-82}].forEach(({z,v}) => {
+    [{z:1,v:82},{z:2,v:50},{z:3,v:16},{z:4,v:-16},{z:5,v:-50},{z:6,v:-82}].forEach(({z,v}) => {
         h += `<text x="${pL+cW+3}" y="${irY(v)+3}" font-size="6" fill="${ZC[z]}" font-family="Share Tech Mono,monospace">Z${z}</text>`;
     });
 
@@ -1309,18 +1312,18 @@ function drawZoneHistogram() {
 
     // Placeholder: % of stocks in each zone on 90-day basis (sums to 100)
     const ZONES_PCT = [
-        {z:1, from:0,  to:20,  pct: 8},   // extreme overbought
-        {z:2, from:20, to:40,  pct:14},   // overbought
-        {z:3, from:40, to:60,  pct:22},   // slightly overbought
-        {z:4, from:60, to:80,  pct:30},   // slightly oversold
-        {z:5, from:80, to:100, pct:18},   // oversold
-        {z:6, from:100,to:120, pct: 8}    // extreme oversold
+        {z:1, from:120,to:100, pct: 8},   // extreme oversold
+        {z:2, from:100,to:80,  pct:18},   // oversold
+        {z:3, from:80, to:60,  pct:30},   // slightly oversold
+        {z:4, from:60, to:40,  pct:22},   // slightly overbought
+        {z:5, from:40, to:20,  pct:14},   // overbought
+        {z:6, from:20, to:0,   pct: 8}    // extreme overbought
     ];
     const maxPct = 35;
     const zW = cW / 6;
 
     // Phase Chart scale value → x pixel
-    const pcX = v => pL + (v / 120) * cW;
+    const pcX = v => pL + ((120 - v) / 120) * cW;
 
     let h = '';
 
@@ -1423,10 +1426,10 @@ document.addEventListener('DOMContentLoaded', () => {
     ['oex','ndx','russell','major','select','spdr'].forEach(g => renderToggleTable(g, '90'));
 
     // Render ranked stock lists
-    renderRankedList('weak90-tbody',   'ir90', true,  15);  // Weakest by 90-day
-    renderRankedList('weak10-tbody',   'ir10', true,  15);  // Weakest by 10-day
-    renderRankedList('strong90-tbody', 'ir90', false, 15);  // Strongest by 90-day
-    renderRankedList('strong10-tbody', 'ir10', false, 15);  // Strongest by 10-day
+    renderRankedList('weak90-tbody',   'ir90', false, 15);  // Weakest by 90-day
+    renderRankedList('weak10-tbody',   'ir10', false, 15);  // Weakest by 10-day
+    renderRankedList('strong90-tbody', 'ir90', true,  15);  // Strongest by 90-day
+    renderRankedList('strong10-tbody', 'ir10', true,  15);  // Strongest by 10-day
 
     // Draw SVG charts
     drawPortfolioHistogram();

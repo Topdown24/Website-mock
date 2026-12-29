@@ -395,7 +395,7 @@ svg{display:block;width:100%;}
   <!-- 11.10 — VIX Daily Comment (middle 50%) -->
   <div class="vix-comment-outer">
     <div class="vix-comment-box" id="vixComment">
-      VIX is in Zone 4 at +18. At +24 over 10 days, short-term volatility is contracting.
+      VIX is in Zone 3 at +18. At +24 over 10 days, short-term volatility is contracting.
     </div>
   </div>
 
@@ -860,8 +860,8 @@ function goPage(p){console.log('Navigate to:',p);}
    ════════════════════════════════════════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded',()=>{
   // Phase Chart reading — updated daily by backend script
-  // +22 = slightly bullish / neutral (demo value)
-  buildSpectrum(22);
+  // -11 = Zone 4 on the 60-point scale (demo value; SPX -18 on the 99-point scale, as on market.html)
+  buildSpectrum(-11);
 
   // Toggle Regulars — default: 90 IR, sorted descending (weakest first)
   ['bc','bp','iv'].forEach(gid=>{
