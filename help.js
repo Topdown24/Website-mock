@@ -1,7 +1,7 @@
 /* Help: a small "?" in the top left corner of each data box, with a short description on rollover (tap on a phone).
    "Turn Off Help" removes every "?" across the site; the left-hand menu turns it back on. Text lives in HELP below. */
 (function(){
-  var GUIDE='coming_soon.html';           /* becomes the How to Use the Website page */
+  var GUIDE='about.html';                 /* About Us, What's on Each Page tab */
   var KEY='tdpHelpOff';
   var HELP={
     "histogram":{t:"Your histogram",x:"The issues in your portfolio, each standing on its own 90-day reading. Until you build a portfolio, you'll see the S&P 100 (OEX)."},
@@ -56,7 +56,7 @@
     clearTimeout(tClose);if(btn===b)return;hide();btn=b;b.classList.add('on');b.setAttribute('aria-expanded','true');
     var h=HELP[key]||{t:title,x:SOON};
     pop=mk('div','tdh-pop');pop.appendChild(mk('div','tdh-t',h.t));pop.appendChild(mk('div','tdh-x',h.x));
-    var f=mk('div','tdh-f'),a=mk('a','','Learn more \u2192');a.href=GUIDE+'#'+key;a.target='tdp_guide';
+    var f=mk('div','tdh-f'),a=mk('a','','Learn more \u2192');a.href=GUIDE+'#'+key;a.target='aboutPage';
     var o=mk('button','','Turn Off Help');o.type='button';o.onclick=function(){set(true)};
     f.appendChild(a);f.appendChild(o);pop.appendChild(f);
     pop.addEventListener('pointerenter',function(){clearTimeout(tClose)});
