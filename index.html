@@ -422,6 +422,11 @@ body {
   border-top: 1px solid var(--border);
 }
 
+.blog-latest{margin-top:11px}
+.blog-head{margin:0 0 6px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:.08em}
+.blog-head a,.blog-t a{color:var(--gold);text-decoration:none}
+.blog-head a:hover,.blog-t a:hover{text-decoration:underline}
+.blog-t{margin:0 0 6px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:.03em}
 .quote-text {
   font-family: 'IM Fell English', serif;
   font-style: italic;
@@ -677,6 +682,7 @@ body {
     <button class="h-btn" onclick="navTo('zone_system.html','zone_systemPage')">The Zone System</button>
     <button class="h-btn" onclick="navTo('coming_soon.html','stockAnalysisPage')">Stock Analysis</button>
     <button class="h-btn" onclick="navTo('coming_soon.html','optionsPage')">Options Strategies</button>
+    <button class="h-btn" onclick="navTo('blog.html','blogPage')">Blog</button>
     <button class="h-btn" onclick="navTo('resources.html','resourcesPage')">Resources</button>
     <button class="h-btn" onclick="navTo('coming_soon.html','contactPage')">Contact</button>
   </div>
@@ -758,6 +764,25 @@ body {
       </div>
 
     </div><!-- end data-pair -->
+
+    <!-- LATEST FROM THE BLOG -->
+    <div class="blog-latest">
+      <h2 class="blog-head"><a href="blog.html" onclick="navTo('blog.html','blogPage');return false">Latest from the Blog</a></h2>
+      <div class="commentary-wrap">
+        <div class="comm-section">
+          <h3 class="blog-t"><a href="blog/what-is-implied-risk.html" onclick="navTo('blog/what-is-implied-risk.html','blogPage');return false">What Is Implied Risk?</a></h3>
+          <p class="comm-text">Nvidia fell 22 percent and a real estate fund rose 5. Which one had really gone further?</p>
+        </div>
+        <div class="comm-section">
+          <h3 class="blog-t"><a href="blog/sector-rotation-you-can-see.html" onclick="navTo('blog/sector-rotation-you-can-see.html','blogPage');return false">Sector Rotation You Can See</a></h3>
+          <p class="comm-text">In the fall of 2026, technology and utilities changed seats. You could follow it on the chart.</p>
+        </div>
+        <div class="comm-section">
+          <h3 class="blog-t"><a href="blog/the-man-who-priced-options-in-1900.html" onclick="navTo('blog/the-man-who-priced-options-in-1900.html','blogPage');return false">The Man Who Priced Options in 1900</a></h3>
+          <p class="comm-text">A student in Paris worked out how far prices are likely to move, and then almost everyone forgot him.</p>
+        </div>
+      </div>
+    </div>
 
     <!-- DAILY QUOTE -->
     <div class="daily-quote">

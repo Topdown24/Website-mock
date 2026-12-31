@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>What Option Prices Know | Top Down Trading</title>
+<meta name="description" content="You don’t have to trade options to learn from them. Implied volatility, explained in plain English.">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#06080f;color:#c8d8f0;font-family:'Rajdhani',system-ui,sans-serif;font-size:18px;line-height:1.5;min-height:100vh}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 24px;border-bottom:1px solid #1c2a45;background:#0b0f1e}
+.top a,.top button{padding:7px 18px;border:1px solid #243550;border-radius:6px;background:#111a30;color:#c8d8f0;font:600 14px 'Rajdhani',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.top a:hover,.top button:hover{border-color:#6b85ab}
+main{max-width:900px;margin:0 auto;padding:34px 24px 60px}
+:focus-visible{outline:2px solid #7cc4ff;outline-offset:2px}
+article{max-width:700px;margin:0 auto}
+h1{margin:0 0 8px;font-size:2.2rem;line-height:1.15;color:#fff;text-wrap:balance}
+.meta{margin:0 0 26px;color:#8fa6c2}
+article p{margin:0 0 16px}
+article h2{margin:32px 0 8px;font-size:1.35rem;line-height:1.25;color:#ffc85a}
+article a{color:#7cc4ff}
+article li{margin:0 0 8px}
+article ul,article ol{margin:0 0 16px;padding-left:24px}
+article strong{color:#fff}
+.tw{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #243550;vertical-align:top}
+th{color:#8fa6c2;font-weight:600}
+.pn{display:flex;justify-content:space-between;gap:20px;max-width:700px;margin:40px auto 0;padding-top:18px;border-top:1px solid #243550}
+.pn a{flex:0 1 48%;color:#c8d8f0;text-decoration:none;line-height:1.3}
+.pn a:hover b{text-decoration:underline}
+.pn span{display:block;color:#8fa6c2;font-size:.95rem}
+.pn b{color:#ffc85a}
+.pn .nx{margin-left:auto;text-align:right}
+@media(max-width:700px){main{padding:26px 16px 50px}.top{padding:12px 16px}h1{font-size:1.8rem}th,td{padding:8px 6px}}
+</style></head><body>
+<div class="top"><button onclick="history.length>1?history.back():(location.href='../blog.html')">&larr; Back</button><a href="../blog.html">Blog</a><a href="../index.html">Home</a></div>
+<main><article>
+<h1>What Option Prices Know</h1>
+<p class="meta">The Basics &middot; December 29, 2026</p>
+<p>You don't have to trade options to learn from them. The people who do trade them are making a careful bet, all day long, about how far every stock is likely to move. Their opinion is there for anyone who knows where to look.</p>
+<h2>Six ingredients</h2>
+<p>An option's price depends on six things, and each of them stands for something every investor has to deal with.</p>
+<ul>
+<li><strong>The strike price.</strong> Set a goal.</li>
+<li><strong>The stock price.</strong> Know where you're starting from.</li>
+<li><strong>The days left.</strong> Give yourself a time frame.</li>
+<li><strong>The interest rate.</strong> Watch the cost of money.</li>
+<li><strong>The dividend.</strong> Count what you'll be paid along the way.</li>
+<li><strong>The volatility.</strong> Know your risk.</li>
+</ul>
+<p>You can look up the first five. The strike and the expiration date are written into the contract. The stock price and the interest rate are on the screen, and the dividend is usually known well enough.</p>
+<p>Nobody can look up the sixth. Volatility here means how much the stock is going to move from now until the option expires, and that hasn't happened yet.</p>
+<h2>Working backward</h2>
+<p>But the option does have a price. Buyers and sellers have agreed on it. So we can take that price, put in the five things we know, and solve for the one we don't. What comes out is the volatility the market must be expecting. It is implied by the price, which is how it got its name.</p>
+<p>There you have implied volatility explained in a paragraph. It's a forecast, and people have put money behind it.</p>
+<h2>What the number means</h2>
+<p>Implied volatility is quoted as a yearly percentage. To use it, you have to fit it to your own time frame. The rule is that the range grows with the square root of time, which Louis Bachelier worked out in Paris in 1900. Ninety days is about a quarter of a year, so you take about half of the yearly figure.</p>
+<p>Here is how that worked on December 28, 2026.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Implied volatility</th>
+<th>One standard deviation, 90 days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S&amp;P 500 fund (SPY)</td>
+<td>13%</td>
+<td>About 6½%</td>
+</tr>
+<tr>
+<td>Nvidia (NVDA)</td>
+<td>48%</td>
+<td>About 24%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The market was saying that SPY would probably stay within 6½ percent of its average, up or down, about two times out of three. For Nvidia it allowed 24 percent. A 10 percent move would be news for one of them and an ordinary month for the other.</p>
+<h2>Fear is expensive</h2>
+<p>Implied volatility isn't steady. It usually rises when prices fall, because frightened people buy options for protection and pay up for them. It usually sinks when prices rise and everyone relaxes.</p>
+<p>When the number is high, the market is worried, and the range is wide. When it's low, the market is comfortable, and sometimes too comfortable. The best-known gauge is the VIX, which does this for the S&amp;P 500. We give it an <a href="what-is-implied-risk.html">Implied Risk</a> reading and a <a href="the-six-zones.html">Zone</a>, just like a stock, so you can see whether fear itself is high or low.</p>
+<h2>Why we build on it</h2>
+<p>You could measure risk by how much a stock moved last year. But last year is over, and the market knows about things that haven't happened yet, such as next week's earnings.</p>
+<p>Implied Risk uses the forecast, so our ranges change when the market's mind does. The forecast isn't always right. It is simply the best-informed guess we know of, since the people making it lose money when they're wrong. And because every sector has its own forecast, it lets us do options-based <a href="sector-rotation-you-can-see.html">sector rotation</a>, comparing each group with what was expected of it.</p>
+</article>
+<nav class="pn" aria-label="More articles"><a href="how-to-read-a-stock-page.html"><span>Previous</span><b>How to Read a Stock Page</b></a><a class="nx" href="buy-writes-getting-paid-to-wait.html"><span>Next</span><b>Buy/Writes: Getting Paid to Wait</b></a></nav>
+</main></body></html>
