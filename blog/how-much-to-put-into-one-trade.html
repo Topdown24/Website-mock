@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>How Much to Put Into One Trade | Top Down Trading</title>
+<meta name="description" content="Two people make the same bad trade. One shrugs. The other is finished.">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#06080f;color:#c8d8f0;font-family:'Rajdhani',system-ui,sans-serif;font-size:18px;line-height:1.5;min-height:100vh}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 24px;border-bottom:1px solid #1c2a45;background:#0b0f1e}
+.top a,.top button{padding:7px 18px;border:1px solid #243550;border-radius:6px;background:#111a30;color:#c8d8f0;font:600 14px 'Rajdhani',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.top a:hover,.top button:hover{border-color:#6b85ab}
+main{max-width:900px;margin:0 auto;padding:34px 24px 60px}
+:focus-visible{outline:2px solid #7cc4ff;outline-offset:2px}
+article{max-width:700px;margin:0 auto}
+h1{margin:0 0 8px;font-size:2.2rem;line-height:1.15;color:#fff;text-wrap:balance}
+.meta{margin:0 0 26px;color:#8fa6c2}
+article p{margin:0 0 16px}
+article h2{margin:32px 0 8px;font-size:1.35rem;line-height:1.25;color:#ffc85a}
+article a{color:#7cc4ff}
+article li{margin:0 0 8px}
+article ul,article ol{margin:0 0 16px;padding-left:24px}
+article strong{color:#fff}
+.tw{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #243550;vertical-align:top}
+th{color:#8fa6c2;font-weight:600}
+.n{white-space:nowrap}
+.pn{display:flex;justify-content:space-between;gap:20px;max-width:700px;margin:40px auto 0;padding-top:18px;border-top:1px solid #243550}
+.pn a{flex:0 1 48%;color:#c8d8f0;text-decoration:none;line-height:1.3}
+.pn a:hover b{text-decoration:underline}
+.pn span{display:block;color:#8fa6c2;font-size:.95rem}
+.pn b{color:#ffc85a}
+.pn .nx{margin-left:auto;text-align:right}
+@media(max-width:700px){main{padding:26px 16px 50px}.top{padding:12px 16px}h1{font-size:1.8rem}th,td{padding:8px 4px}table{font-size:.92rem}}
+</style></head><body>
+<div class="top"><button onclick="history.length>1?history.back():(location.href='../blog.html')">&larr; Back</button><a href="../blog.html">Blog</a><a href="../index.html">Home</a></div>
+<main><article>
+<h1>How Much to Put Into One Trade</h1>
+<p class="meta">Options Trading &middot; December 31, 2026</p>
+<p>Two people make the same trade on the same day. It goes wrong. One shrugs and looks for the next one. The other is finished.</p>
+<p>They had the same opinion and the same option. The only difference was how much they put in.</p>
+<h2>The trap</h2>
+<p>Suppose you have $5,800. Our made-up stock is at $58, so you could buy 100 shares. Or you could buy a three-month call with a $60 strike for $4, which is $400 for one contract.</p>
+<p><strong>The careful way</strong> is to buy one call and leave $5,400 in Treasury bills. If the stock collapses, you've lost $400.</p>
+<p><strong>The careless way</strong> is to buy fourteen calls, because you can. Now you control 1,400 shares. If the stock is still at $58 in three months, you've lost $5,600 on a stock that didn't move.</p>
+<p>Both people bought calls. One was being cautious and the other was gambling, and you couldn't tell from the strategy.</p>
+<h2>The math: count the shares</h2>
+<p>Before you buy, work out how many shares your options really stand for. Multiply the contracts by 100, and then by the delta.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Cost</th>
+<th>Acts like</th>
+<th>If the stock sits still</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 shares</td>
+<td class="n">$5,800</td>
+<td>100 shares</td>
+<td class="n">$0</td>
+</tr>
+<tr>
+<td>1 call</td>
+<td class="n">$400</td>
+<td>About 49 shares</td>
+<td class="n">−$400</td>
+</tr>
+<tr>
+<td>2 calls</td>
+<td class="n">$800</td>
+<td>About 98 shares</td>
+<td class="n">−$800</td>
+</tr>
+<tr>
+<td>14 calls</td>
+<td class="n">$5,600</td>
+<td>About 685 shares</td>
+<td class="n">−$5,600</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two calls give you about the same ride as the stock at first, for $800. If you'd have bought 100 shares, two contracts is your number. Put the rest somewhere safe.</p>
+<h2>The math: plan for a bad streak</h2>
+<p>Everybody has one. Here is what ten losing trades in a row would do to an account, if you lose everything you put into each.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Put into each trade</th>
+<th>Account is down</th>
+<th>Gain needed to get even</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">2%</td>
+<td class="n">18%</td>
+<td class="n">22%</td>
+</tr>
+<tr>
+<td class="n">5%</td>
+<td class="n">40%</td>
+<td class="n">67%</td>
+</tr>
+<tr>
+<td class="n">10%</td>
+<td class="n">65%</td>
+<td class="n">187%</td>
+</tr>
+<tr>
+<td class="n">20%</td>
+<td class="n">89%</td>
+<td class="n">831%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ten losses in a row sounds unlikely. But if your trades have a 35 percent chance of a profit, a run of five losers is ordinary, and longer ones do come along.</p>
+<p>The person at 2 percent is annoyed. The person at 20 percent is looking for a job.</p>
+<h2>If you're the seller</h2>
+<p>Sellers don't get a neat number on the ticket, so they have to supply their own.</p>
+<ul>
+<li><strong>Underwrite:</strong> set aside the full cost of the stock. One $55 put means $5,500.</li>
+<li><strong>Buy/Write:</strong> count it as owning the stock, because you do.</li>
+<li><strong>Straddles and Combinations:</strong> your broker will tell you the minimum deposit. Treat it as a minimum. It's there to protect the broker.</li>
+</ul>
+<p>A good test is to ask what happens if every one of your positions goes against you in the same week. In a bad market, that's how it happens. If the answer frightens you, you have too much on.</p>
+<h2>Spread it around</h2>
+<p>Five trades in five technology stocks is really one trade. Look at the sectors before you add another. <a href="sector-rotation-you-can-see.html">Sector rotation</a> is only a help to you if you aren't sitting entirely in the group the money is leaving.</p>
+<h2>One thing to avoid</h2>
+<p>Don't double up to get back what you lost. Decide the size of a trade before you make it, and let the last one go.</p>
+</article>
+<nav class="pn" aria-label="More articles"><a href="better-odds-or-a-bigger-payoff.html"><span>Previous</span><b>Better Odds or a Bigger Payoff?</b></a><a class="nx" href="when-to-get-out.html"><span>Next</span><b>When to Get Out</b></a></nav>
+</main></body></html>

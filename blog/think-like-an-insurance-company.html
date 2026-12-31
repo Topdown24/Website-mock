@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Think Like an Insurance Company | Top Down Trading</title>
+<meta name="description" content="An option is a policy. Once you see it that way, you know why some people collect and others pay.">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#06080f;color:#c8d8f0;font-family:'Rajdhani',system-ui,sans-serif;font-size:18px;line-height:1.5;min-height:100vh}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 24px;border-bottom:1px solid #1c2a45;background:#0b0f1e}
+.top a,.top button{padding:7px 18px;border:1px solid #243550;border-radius:6px;background:#111a30;color:#c8d8f0;font:600 14px 'Rajdhani',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.top a:hover,.top button:hover{border-color:#6b85ab}
+main{max-width:900px;margin:0 auto;padding:34px 24px 60px}
+:focus-visible{outline:2px solid #7cc4ff;outline-offset:2px}
+article{max-width:700px;margin:0 auto}
+h1{margin:0 0 8px;font-size:2.2rem;line-height:1.15;color:#fff;text-wrap:balance}
+.meta{margin:0 0 26px;color:#8fa6c2}
+article p{margin:0 0 16px}
+article h2{margin:32px 0 8px;font-size:1.35rem;line-height:1.25;color:#ffc85a}
+article a{color:#7cc4ff}
+article li{margin:0 0 8px}
+article ul,article ol{margin:0 0 16px;padding-left:24px}
+article strong{color:#fff}
+.tw{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #243550;vertical-align:top}
+th{color:#8fa6c2;font-weight:600}
+.n{white-space:nowrap}
+.pn{display:flex;justify-content:space-between;gap:20px;max-width:700px;margin:40px auto 0;padding-top:18px;border-top:1px solid #243550}
+.pn a{flex:0 1 48%;color:#c8d8f0;text-decoration:none;line-height:1.3}
+.pn a:hover b{text-decoration:underline}
+.pn span{display:block;color:#8fa6c2;font-size:.95rem}
+.pn b{color:#ffc85a}
+.pn .nx{margin-left:auto;text-align:right}
+@media(max-width:700px){main{padding:26px 16px 50px}.top{padding:12px 16px}h1{font-size:1.8rem}th,td{padding:8px 4px}table{font-size:.92rem}}
+</style></head><body>
+<div class="top"><button onclick="history.length>1?history.back():(location.href='../blog.html')">&larr; Back</button><a href="../blog.html">Blog</a><a href="../index.html">Home</a></div>
+<main><article>
+<h1>Think Like an Insurance Company</h1>
+<p class="meta">Options Trading &middot; December 31, 2026</p>
+<p>An insurance company doesn't know whose house will burn down this year. It doesn't lose any sleep over it. It knows about how many will burn, it charges a little more than that will cost, and it sells a great many policies.</p>
+<p>That's a business. Most option trading isn't, because most people are betting on one house.</p>
+<h2>An option is a policy</h2>
+<p>When you buy a put, you're insuring a stock against a fall. When you buy a call, you're insuring yourself against missing a rise. Either way you pay a premium, and most of the time the policy runs out with no claim.</p>
+<p>The person who sells the option collects that premium. He is the insurance company.</p>
+<h2>What the insurance company knows</h2>
+<ul>
+<li><strong>It knows its odds.</strong> Nothing is priced on a hunch.</li>
+<li><strong>It gets paid for time.</strong> Every quiet day is a good day.</li>
+<li><strong>It charges more when people are frightened.</strong> Try buying hurricane insurance the week after a hurricane.</li>
+<li><strong>It never bets the company.</strong> No single claim can put it out of business.</li>
+</ul>
+<p>You can borrow all four. <a href="what-is-implied-risk.html">Implied Risk</a> gives you the first one, because it shows where the stock stands in the range the market expects.</p>
+<h2>The math: what time is worth</h2>
+<p>Take a stock at $58 with an implied volatility of 40 percent. Here is what a call with a $60 strike is worth as the days go by, if the stock never moves.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Days left</th>
+<th>Value of the call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">90</td>
+<td class="n">$3.94</td>
+</tr>
+<tr>
+<td class="n">60</td>
+<td class="n">$3.03</td>
+</tr>
+<tr>
+<td class="n">30</td>
+<td class="n">$1.88</td>
+</tr>
+<tr>
+<td class="n">14</td>
+<td class="n">$1.04</td>
+</tr>
+<tr>
+<td class="n">7</td>
+<td class="n">$0.55</td>
+</tr>
+</tbody>
+</table></div>
+<p>It loses about 3 cents a day at the start and about 6 cents a day with two weeks to go. The buyer pays that bill and the seller collects it. Traders call it time decay, or theta.</p>
+<p>The seller has a second edge. For the S&amp;P 500, implied volatility has usually run a few points higher than the movement that followed. The market tends to overpay for insurance, just as people do.</p>
+<h2>So should you only sell?</h2>
+<p>No. Insurance companies have terrible years, and a seller of options can too. The premium is limited, and the claim may not be.</p>
+<p>There's also a time to be the customer. When a price is stretched to the end of its range and premiums have come down, a policy can be cheap for what it covers. That doesn't happen often. On a bell curve, <a href="the-six-zones.html">Zones 1</a> and 6 together hold only about 5 percent of the readings.</p>
+<p>So we lean toward selling most of the time, and buying at the ends once the turn has started. The rest of this series shows you which is which.</p>
+<h2>One thing to avoid</h2>
+<p>Don't sell insurance you can't afford to pay on. If you sell a put, have the cash to buy the stock. If you sell a call, own the shares. The person who forgets that has stopped being an insurance company.</p>
+<p>(Option values in this series come from the standard Black-Scholes formula, with interest at 3.5 percent and no dividends.)</p>
+</article>
+<nav class="pn" aria-label="More articles"><a href="which-option-strategy-fits-which-zone.html"><span>Previous</span><b>Which Option Strategy Fits Which Zone</b></a><a class="nx" href="start-with-a-stock-you-would-own.html"><span>Next</span><b>Start With a Stock You’d Be Happy to Own</b></a></nav>
+</main></body></html>

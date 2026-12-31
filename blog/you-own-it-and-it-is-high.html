@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>You Own It and It’s in Zone 5 or 6 | Top Down Trading</title>
+<meta name="description" content="A nice problem to have. Three ways to protect the gain without selling the stock.">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#06080f;color:#c8d8f0;font-family:'Rajdhani',system-ui,sans-serif;font-size:18px;line-height:1.5;min-height:100vh}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 24px;border-bottom:1px solid #1c2a45;background:#0b0f1e}
+.top a,.top button{padding:7px 18px;border:1px solid #243550;border-radius:6px;background:#111a30;color:#c8d8f0;font:600 14px 'Rajdhani',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.top a:hover,.top button:hover{border-color:#6b85ab}
+main{max-width:900px;margin:0 auto;padding:34px 24px 60px}
+:focus-visible{outline:2px solid #7cc4ff;outline-offset:2px}
+article{max-width:700px;margin:0 auto}
+h1{margin:0 0 8px;font-size:2.2rem;line-height:1.15;color:#fff;text-wrap:balance}
+.meta{margin:0 0 26px;color:#8fa6c2}
+article p{margin:0 0 16px}
+article h2{margin:32px 0 8px;font-size:1.35rem;line-height:1.25;color:#ffc85a}
+article a{color:#7cc4ff}
+article li{margin:0 0 8px}
+article ul,article ol{margin:0 0 16px;padding-left:24px}
+article strong{color:#fff}
+.tw{overflow-x:auto;margin:0 0 18px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #243550;vertical-align:top}
+th{color:#8fa6c2;font-weight:600}
+.n{white-space:nowrap}
+.pn{display:flex;justify-content:space-between;gap:20px;max-width:700px;margin:40px auto 0;padding-top:18px;border-top:1px solid #243550}
+.pn a{flex:0 1 48%;color:#c8d8f0;text-decoration:none;line-height:1.3}
+.pn a:hover b{text-decoration:underline}
+.pn span{display:block;color:#8fa6c2;font-size:.95rem}
+.pn b{color:#ffc85a}
+.pn .nx{margin-left:auto;text-align:right}
+@media(max-width:700px){main{padding:26px 16px 50px}.top{padding:12px 16px}h1{font-size:1.8rem}th,td{padding:8px 4px}table{font-size:.92rem}}
+</style></head><body>
+<div class="top"><button onclick="history.length>1?history.back():(location.href='../blog.html')">&larr; Back</button><a href="../blog.html">Blog</a><a href="../index.html">Home</a></div>
+<main><article>
+<h1>You Own It and It’s in Zone 5 or 6</h1>
+<p class="meta">Options Trading &middot; December 31, 2026</p>
+<p>This is a nice problem to have. You bought it low, you were patient, and now it's up near the top of its range. Everybody loves it.</p>
+<p>You don't want to give the gain back. You're not sure you want to sell, either.</p>
+<h2>The situation</h2>
+<p>Our made-up stock is at $130, and its average is $100. The reading is −50, in the middle of <a href="the-six-zones.html">Zone 5</a>. Implied volatility is 40 percent.</p>
+<p><a href="reversion-to-the-mean.html">Reversion to the mean</a> is working against you now. If the price goes home to its average, you'll give back $30.</p>
+<h2>First, consider just selling</h2>
+<p>If you've reached the goal you set when you bought it, sell it. You never go broke taking profits. The strategies below are for people who have a reason to keep the shares.</p>
+<h2>Three ways to keep it</h2>
+<p>All of these have three months to run.</p>
+<ul>
+<li><strong>Overwrite.</strong> You sell a $140 call for $6.80. That gives you a cushion, and you agree to part with the stock at $140.</li>
+<li><strong>Buy a Protective Put.</strong> You pay $5.30 for a $120 put. Whatever happens, you can sell at $120.</li>
+<li><strong>Do both.</strong> The call pays for the put, with $1.50 left over. Traders call this a collar.</li>
+</ul>
+<h2>If it slips, and if it doesn't</h2>
+<p>Results are measured from today's price of $130.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stock in three months</th>
+<th>Just hold</th>
+<th>Overwrite</th>
+<th>Protective Put</th>
+<th>Both</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">$150</td>
+<td class="n">+$20</td>
+<td class="n">+$16.80</td>
+<td class="n">+$14.70</td>
+<td class="n">+$11.50</td>
+</tr>
+<tr>
+<td class="n">$140</td>
+<td class="n">+$10</td>
+<td class="n">+$16.80</td>
+<td class="n">+$4.70</td>
+<td class="n">+$11.50</td>
+</tr>
+<tr>
+<td class="n">$130</td>
+<td class="n">$0</td>
+<td class="n">+$6.80</td>
+<td class="n">−$5.30</td>
+<td class="n">+$1.50</td>
+</tr>
+<tr>
+<td class="n">$120</td>
+<td class="n">−$10</td>
+<td class="n">−$3.20</td>
+<td class="n">−$15.30</td>
+<td class="n">−$8.50</td>
+</tr>
+<tr>
+<td class="n">$100</td>
+<td class="n">−$30</td>
+<td class="n">−$23.20</td>
+<td class="n">−$15.30</td>
+<td class="n">−$8.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Per share. Dividends and commissions are left out.)</p>
+<p>The bottom row is the trip back to neutral. The Overwrite helps a little. The put cuts the damage in half. Doing both cuts it by more than two-thirds.</p>
+<p>Now look at the middle row. If the stock just sits there, the Overwrite is the only one that pays you well.</p>
+<h2>The math</h2>
+<p><strong>What the Overwrite gives you.</strong> The $6.80 lowers your breakeven to $123.20. That's 5 percent of cushion against a stock whose standard deviation from here is about $26. It helps with a slip, and not with a fall.</p>
+<p><strong>What the put costs you.</strong> $5.30 is about 4 percent of the stock's price for three months of insurance. Do that all year and you'd spend about 16 percent. Buy protection when you need it, and don't make a habit of it.</p>
+<p><strong>What you still own.</strong> The call's delta is about 0.41 and the put's is about −0.29. With both in place, your 100 shares behave like about 30. You've taken most of the risk off without selling a share.</p>
+<h2>Which one, and when</h2>
+<ul>
+<li><strong>Zone 5, still climbing slowly:</strong> Overwrite. You don't mind selling at $140.</li>
+<li><strong>Zone 6, or the 10-day reading has turned:</strong> Protective Put, or both. The trip back may have started.</li>
+<li><strong>You've lost confidence in the company:</strong> sell it. No option fixes that.</li>
+</ul>
+<h2>One thing to avoid</h2>
+<p>Don't wait until it's falling to buy the put. By then everyone wants one, and the price of insurance goes up with the wind.</p>
+</article>
+<nav class="pn" aria-label="More articles"><a href="stuck-in-the-middle.html"><span>Previous</span><b>It’s Stuck in the Middle</b></a><a class="nx" href="it-has-gone-too-far.html"><span>Next</span><b>You Think It Has Gone Too Far</b></a></nav>
+</main></body></html>
