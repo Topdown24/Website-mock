@@ -7,6 +7,7 @@
 <title>Sector | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="zonechart.js"></script>
 <style>
 /* ── VARIABLES ── */
 :root{
@@ -189,14 +190,6 @@ a:hover{color:var(--text);text-decoration:underline}
 <div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
 <div id="tdpMenu">
   <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
-  <div class="tdp-msec">Information</div>
-  <a href="about.html" class="tdp-mbtn">About Us</a>
-  <a href="zone_system.html" class="tdp-mbtn">The Zone System</a>
-  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
-  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
-  <a href="resources.html" class="tdp-mbtn">Resources</a>
-  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
-  <hr>
   <div class="tdp-msec">Pages</div>
   <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
   <a href="front.html" class="tdp-mbtn">Front Page</a>
@@ -204,7 +197,15 @@ a:hover{color:var(--text);text-decoration:underline}
   <a href="sector.html" class="tdp-mbtn cur">Sector</a>
   <a href="stock.html" class="tdp-mbtn">Stock</a>
   <a href="options.html" class="tdp-mbtn">Options</a>
-  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Option Strategy Game</a>
+  <hr>
+  <div class="tdp-msec">Information</div>
+  <a href="about.html" class="tdp-mbtn">About Us</a>
+  <a href="zone_system.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contact</a>
 </div>
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
@@ -721,5 +722,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
 <script src="header.js"></script>
+<script src="help.js"></script>
 </body>
 </html>

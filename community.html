@@ -7,6 +7,7 @@
 <title>Community Portfolios — Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="zonechart.js"></script>
 <style>
 :root {
   --bg:          #08111e;
@@ -292,14 +293,6 @@ body {
   <div id="tdpOverlay" onclick="tdpCloseMenu()"></div>
 <div id="tdpMenu">
   <button class="tdp-mclose" onclick="tdpCloseMenu()">✕</button>
-  <div class="tdp-msec">Information</div>
-  <a href="about.html" class="tdp-mbtn">About Us</a>
-  <a href="zone_system.html" class="tdp-mbtn">The Zone System</a>
-  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
-  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
-  <a href="resources.html" class="tdp-mbtn">Resources</a>
-  <a href="coming_soon.html" class="tdp-mbtn">Contacts</a>
-  <hr>
   <div class="tdp-msec">Pages</div>
   <a href="portfolio.html" class="tdp-mbtn">My Portfolio</a>
   <a href="front.html" class="tdp-mbtn">Front Page</a>
@@ -307,7 +300,15 @@ body {
   <a href="sector.html" class="tdp-mbtn">Sector</a>
   <a href="stock.html" class="tdp-mbtn">Stock</a>
   <a href="options.html" class="tdp-mbtn">Options</a>
-  <a href="coming_soon.html" class="tdp-mbtn">Options Strategy Game</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Option Strategy Game</a>
+  <hr>
+  <div class="tdp-msec">Information</div>
+  <a href="about.html" class="tdp-mbtn">About Us</a>
+  <a href="zone_system.html" class="tdp-mbtn">The Zone System</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Stock Analysis</a>
+  <a href="options.html" class="tdp-mbtn">Options Strategies</a>
+  <a href="resources.html" class="tdp-mbtn">Resources</a>
+  <a href="coming_soon.html" class="tdp-mbtn">Contact</a>
 </div>
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
@@ -875,5 +876,6 @@ if (checkAccess()) {
 <script src="popout.js"></script>
 <script src="quotes.js"></script>
 <script src="header.js"></script>
+<script src="help.js"></script>
 </body>
 </html>
