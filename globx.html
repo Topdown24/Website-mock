@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlobalX ETFs — Sponsor Page</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Global X ETFs Implied Risk | Top Down Trading</title>
 <style>
 :root {
   --bg:#08111e; --panel:#0d1829; --panel-alt:#0a1420;
@@ -20,7 +21,7 @@
 body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:13px;min-height:100vh}
 
 .header-bar{background:var(--panel);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:10px}
-.btn-nav{background:#1a2d44;color:var(--text-bright);border:1px solid var(--border-lite);padding:5px 14px;font-family:var(--font-ui);font-size:12px;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:background .15s,border-color .15s}
+.btn-nav{background:#1a2d44;color:var(--text-bright);border:1px solid var(--border-lite);padding:5px 14px;font-family:var(--font-ui);font-size:12px;cursor:pointer;letter-spacing:.05em;text-transform:none;transition:background .15s,border-color .15s}
 .btn-nav:hover{background:#243c58;border-color:var(--accent);color:#fff}
 .search-box{background:#060f1a;border:1px solid var(--border-lite);color:var(--text-bright);padding:5px 10px;font-family:var(--font-mono);font-size:12px;width:180px;outline:none}
 .search-box:focus{border-color:var(--accent)}
@@ -32,7 +33,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 .sponsor-nav a.active{color:#fff;font-weight:bold}
 
 .page-title-block{padding:14px 16px 0;text-align:center}
-.page-title{font-size:20px;font-weight:bold;color:var(--text-bright);letter-spacing:.04em;text-transform:uppercase}
+.page-title{font-size:20px;font-weight:bold;color:var(--text-bright);letter-spacing:.04em;text-transform:none}
 
 .desc-block{margin:10px 16px 6px;background:var(--panel);border:1px solid var(--border);padding:10px 14px}
 .desc-text{color:var(--text);line-height:1.55;font-size:12px}
@@ -60,7 +61,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 .right-content::-webkit-scrollbar-thumb{background:var(--border-lite)}
 
 .ir-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:11px}
-.ir-table th{background:#0d1829;color:var(--text-dim);padding:4px 6px;text-align:left;border-bottom:1px solid var(--border);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.ir-table th{background:#0d1829;color:var(--text-dim);padding:4px 6px;text-align:left;border-bottom:1px solid var(--border);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:none}
 .ir-table td{padding:3px 6px;border-bottom:1px solid #0e1a28;white-space:nowrap}
 .ir-table tr:hover td{background:#111e30}
 .col-symbol{color:var(--text-bright);font-weight:bold}
@@ -116,14 +117,14 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('sector.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeydown="if(event.key==='Enter'){var q=this.value.trim().toUpperCase();if(q)alert('Search: '+q);}"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="Ticker or Name" autocomplete="off" onkeydown="if(event.key==='Enter'){var q=this.value.trim().toUpperCase();if(q)alert('Search: '+q);}"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('statestreet.html')">State Street</button>
     <button class="tdp-tab" onclick="tdpGo('invesco.html')">Invesco</button>
     <span class="tdp-tab cur">Global X</span>
     <button class="tdp-tab" onclick="tdpGo('firsttrust.html')">First Trust</button>
     <button class="tdp-tab" onclick="tdpGo('vanguard.html')">Vanguard</button>
-    <button class="tdp-tab" onclick="tdpGo('vaneck.html')">Van Eck</button>
+    <button class="tdp-tab" onclick="tdpGo('vaneck.html')">VanEck</button>
     <button class="tdp-tab" onclick="tdpGo('proshares.html')">ProShares</button>
     <button class="tdp-tab" onclick="tdpGo('others.html')">Others</button>
     <button class="tdp-tab" onclick="tdpGo('ishares.html')">iShares</button>
@@ -134,7 +135,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 
 <!-- PAGE TITLE + DESCRIPTION GX.3 -->
 <div class="page-title-block">
-  <div class="page-title">GlobalX ETFs</div>
+  <h1 class="page-title">Global X ETFs</h1>
 </div>
 <div class="desc-block">
   <div class="desc-text collapsed" id="descText">
@@ -149,15 +150,15 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
   <!-- SIDEBAR GX.4 -->
   <div class="sidebar">
     <div class="sidebar-header">
-      <span class="sidebar-title">GlobalX ETFs</span>
+      <span class="sidebar-title">Global X ETFs</span>
       <div class="toggle-btns">
-        <button class="toggle-btn active" data-group="all" data-period="90" onclick="handleToggle(this)">90 IR</button>
-        <button class="toggle-btn"        data-group="all" data-period="10" onclick="handleToggle(this)">10 IR</button>
+        <button class="toggle-btn active" data-group="all" data-period="90" onclick="handleToggle(this)">90-Day</button>
+        <button class="toggle-btn"        data-group="all" data-period="10" onclick="handleToggle(this)">10-Day</button>
       </div>
     </div>
     <div class="sidebar-scroll">
       <table class="ir-table">
-        <thead><tr><th>Tick</th><th>Name</th><th>IR</th><th>Zn</th></tr></thead>
+        <thead><tr><th>Ticker</th><th>Name</th><th>IR</th><th>Zn</th></tr></thead>
         <tbody id="all-tbody"></tbody>
       </table>
     </div>
@@ -168,7 +169,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 
     <!-- GX.5 HISTOGRAM -->
     <div class="histo-wrap">
-      <div class="section-title">GlobalX ETFs — 90-day Implied Risk Histogram</div>
+      <h2 class="section-title tdp-h">Global X ETFs — 90-Day Implied Risk Histogram</h2>
       <div class="histo-svg-box">
         <svg id="mainHisto" viewBox="0 0 1060 345" width="100%"
              preserveAspectRatio="xMidYMid meet" style="display:block;"></svg>
@@ -176,16 +177,16 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
     </div>
 
     <!-- GX.6 BOXED TITLE -->
-    <div class="boxed-title">GlobalX ETFs With Members and Without Members</div>
+    <div class="boxed-title">Global X ETFs With Members and Without Members</div>
 
     <!-- GX.7 & GX.8 -->
     <div class="two-col">
       <div class="toggle-wrap">
         <div class="toggle-header">
-          <span class="toggle-title">GlobalX ETFs With Members</span>
+          <span class="toggle-title">Global X ETFs With Members</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="with" data-period="90" onclick="handleToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="with" data-period="10" onclick="handleToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="with" data-period="90" onclick="handleToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="with" data-period="10" onclick="handleToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -197,10 +198,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
       </div>
       <div class="toggle-wrap">
         <div class="toggle-header">
-          <span class="toggle-title">GlobalX ETFs Without Members</span>
+          <span class="toggle-title">Global X ETFs Without Members</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="without" data-period="90" onclick="handleToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="without" data-period="10" onclick="handleToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="without" data-period="90" onclick="handleToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="without" data-period="10" onclick="handleToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -495,7 +496,7 @@ function buildHistogram(){
       sorted.forEach((sym,i)=>{
         const sy=(BY-(n-i)*SH+SH*0.78).toFixed(1);
         const sign=sym.ir90>0?'+':'';
-        const tip=`${sym.full} — ${sym.name}  |  90-IR: ${sign}${sym.ir90}  |  ${zone.label}`;
+        const tip=`${sym.full} — ${sym.name}  |  90-Day Implied Risk: ${sign}${sym.ir90}  |  ${zone.label}`;
         s+=`<text x="${scx}" y="${sy}"
           text-anchor="middle"
           font-family="'Courier New',monospace"

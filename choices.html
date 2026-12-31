@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio Choices — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Portfolio Choices | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -34,7 +35,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   background: var(--panel); border: 1px solid var(--border-lite);
   color: var(--dim); font-family: 'Rajdhani', sans-serif;
   font-size: 12px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; padding: 5px 14px;
+  text-transform:none; padding: 5px 14px;
   cursor: pointer; transition: all .15s;
 }
 .nav-back:hover { border-color: var(--accent); color: var(--text); }
@@ -45,7 +46,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 }
 .page-title-text {
   font-size: 15px; font-weight: 700; color: var(--text);
-  letter-spacing: .06em; text-transform: uppercase;
+  letter-spacing: .06em; text-transform:none;
 }
 
 /* ══ SHELL ══ */
@@ -100,7 +101,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 }
 .step-title {
   font-size: 15px; font-weight: 700; color: var(--text);
-  letter-spacing: .04em; text-transform: uppercase; text-align: center;
+  letter-spacing: .04em; text-transform:none; text-align: center;
 }
 .step-title small {
   display: block; font-size: 12px; font-weight: 600; color: var(--dim);
@@ -136,7 +137,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   background: var(--panel-alt); border: 1px solid var(--border-lite);
   color: var(--dim); font-family: 'Rajdhani', sans-serif;
   font-size: 12px; font-weight: 700; letter-spacing: .05em;
-  text-align: center; cursor: pointer; transition: all .2s; text-transform: uppercase;
+  text-align: center; cursor: pointer; transition: all .2s; text-transform:none;
   line-height: 1.5;
 }
 .chooser-btn:hover { border-color: var(--accent); color: var(--text); }
@@ -149,7 +150,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 
 .word-section-label {
   font-size: 10px; font-weight: 700; color: var(--accent);
-  letter-spacing: .10em; text-transform: uppercase;
+  letter-spacing: .10em; text-transform:none;
   margin-bottom: 10px; text-align: center;
 }
 .word-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
@@ -184,14 +185,14 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   padding: 8px 28px; background: rgba(0,204,85,0.10);
   border: 1px solid var(--z1); color: var(--z1);
   font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .15s;
+  letter-spacing: .06em; text-transform:none; cursor: pointer; transition: all .15s;
 }
 .lock-btn:hover { background: rgba(0,204,85,0.22); }
 .retry-btn {
   padding: 8px 28px; background: transparent;
   border: 1px solid var(--border-lite); color: var(--dim);
   font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .15s;
+  letter-spacing: .06em; text-transform:none; cursor: pointer; transition: all .15s;
 }
 .retry-btn:hover { border-color: var(--accent); color: var(--text); }
 .taken-msg {
@@ -212,7 +213,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   padding: 5px 12px; background: transparent;
   border: 1px solid var(--border-lite); color: var(--dim);
   font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .15s;
+  letter-spacing: .06em; text-transform:none; cursor: pointer; transition: all .15s;
 }
 .change-btn:hover { border-color: var(--accent); color: var(--text); }
 
@@ -233,7 +234,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 }
 .bg-btn small {
   display: block; font-size: 11px; font-weight: 600; color: var(--dim);
-  margin-top: 5px; letter-spacing: .04em; text-transform: uppercase;
+  margin-top: 5px; letter-spacing: .04em; text-transform:none;
 }
 .bg-btn.active small { color: var(--dim); }
 
@@ -253,7 +254,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   padding: 8px 20px; background: rgba(48,144,216,0.12);
   border: 1px solid var(--accent); color: var(--accent);
   font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .15s;
+  letter-spacing: .06em; text-transform:none; cursor: pointer; transition: all .15s;
 }
 .add-btn:hover { background: rgba(48,144,216,0.24); color: var(--text); }
 .input-error {
@@ -292,7 +293,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   border-top: 1px solid var(--border);
   font-family: 'Courier New', monospace; font-size: 11px; color: var(--dim);
 }
-.ref-label { font-size: 9px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px; }
+.ref-label { font-size: 9px; letter-spacing: .08em; text-transform:none; margin-bottom: 5px; }
 .ref-syms { display: flex; flex-wrap: wrap; gap: 10px; }
 .ref-sym { color: var(--text); font-weight: bold; }
 
@@ -303,7 +304,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   background: var(--panel-alt); border: 1px solid var(--border-lite);
   color: var(--dim); font-family: 'Rajdhani', sans-serif;
   font-size: 16px; font-weight: 700; letter-spacing: .06em;
-  text-align: center; cursor: pointer; transition: all .2s; text-transform: uppercase;
+  text-align: center; cursor: pointer; transition: all .2s; text-transform:none;
 }
 .share-btn:first-child { border-right: none; }
 .share-btn small { display: block; font-size: 11px; font-weight: 600; margin-top: 5px; text-transform: none; letter-spacing: .02em; opacity: 0.75; }
@@ -329,7 +330,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   padding: 10px 32px; background: rgba(201,162,39,0.10);
   border: 1px solid var(--gold); color: var(--gold);
   font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: all .15s;
+  letter-spacing: .06em; text-transform:none; cursor: pointer; transition: all .15s;
 }
 .congrats-btn:hover { background: rgba(201,162,39,0.22); }
 /* Congrats dims until all 5 steps are done */
@@ -369,12 +370,12 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('portfolio.html','go')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
   </div>
 </div>
   <div class="page-title-bar">
-    <span class="page-title-text">Personal Portfolio Choices</span>
+    <h1 class="page-title-text">Personal Portfolio Choices</h1>
   </div>
 </div>
 
@@ -411,14 +412,14 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
         Choose Your Personal Portfolio Moniker
         <small>Pick a style, then choose one word from each category</small>
       </div>
-      <span class="step-check" id="check-moniker">✓ SAVED</span>
+      <span class="step-check" id="check-moniker">✓ Saved</span>
     </div>
 
     <div class="choice-box" id="moniker-picker">
 
       <!-- Chooser type buttons -->
       <div id="chooser-select">
-        <div class="word-section-label">Which style fits you?</div>
+        <div class="word-section-label">Which Style Fits You?</div>
         <div class="chooser-row">
           <button class="chooser-btn" data-chooser="1" onclick="selectChooser(1)">
             Colors<br>Animals<br>Stones
@@ -434,19 +435,19 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 
       <!-- Word 1 (revealed after chooser selected) -->
       <div class="word-section" id="word-sec-0">
-        <div class="word-section-label" id="word-label-0">Choose your first word</div>
+        <div class="word-section-label" id="word-label-0">Choose Your First Word</div>
         <div class="word-row" id="word-row-0"></div>
       </div>
 
       <!-- Word 2 (revealed after Word 1 selected) -->
       <div class="word-section" id="word-sec-1">
-        <div class="word-section-label" id="word-label-1">Choose your second word</div>
+        <div class="word-section-label" id="word-label-1">Choose Your Second Word</div>
         <div class="word-row" id="word-row-1"></div>
       </div>
 
       <!-- Word 3 (revealed after Word 2 selected) -->
       <div class="word-section" id="word-sec-2">
-        <div class="word-section-label" id="word-label-2">Choose your third word</div>
+        <div class="word-section-label" id="word-label-2">Choose Your Third Word</div>
         <div class="word-row" id="word-row-2"></div>
       </div>
 
@@ -483,13 +484,13 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
     <!-- PPC.3: Explanation -->
     <div class="step-explain">
       <span class="step-line1">Step 2. Select the background index for your Personal Portfolio Histogram.</span>
-      <span class="step-line2">The background fills your histogram with 100 member stocks behind your personal selections, giving your portfolio context against a real market index. OEX is the S&amp;P 100. NDX is the NASDAQ 100.</span>
+      <span class="step-line2">The background fills your histogram with 100 member stocks behind your personal selections, giving your portfolio context against a real market index. OEX is the S&amp;P 100. NDX is the Nasdaq 100.</span>
     </div>
 
     <!-- PPC.4: Selector -->
     <div class="step-head">
       <div class="step-title">Choose Your Personal Portfolio Histogram Background</div>
-      <span class="step-check" id="check-bg">✓ SAVED</span>
+      <span class="step-check" id="check-bg">✓ Saved</span>
     </div>
 
     <div class="choice-box">
@@ -500,7 +501,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
         </button>
         <button class="bg-btn" id="bg-ndx" onclick="selectBg('NDX')">
           NDX
-          <small>NASDAQ 100 · 100 Members</small>
+          <small>Nasdaq 100 · 100 Members</small>
         </button>
       </div>
     </div>
@@ -523,7 +524,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
         Choose Your Personal Portfolio ETFs and Indexes
         <small>Sector research section of your My Portfolio page</small>
       </div>
-      <span class="step-check" id="check-idx">✓ SAVED</span>
+      <span class="step-check" id="check-idx">✓ Saved</span>
     </div>
 
     <div class="choice-box">
@@ -552,7 +553,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
     <!-- PPC.9: Explanation -->
     <div class="step-explain">
       <span class="step-line1">Step 4. Select as many as 10 equities, ETFs or indexes to appear on your Personal Portfolio page for research.</span>
-      <span class="step-line2">Your choices appear immediately as research — you can study the 90/10 chart and IR readings before committing. Nothing enters your Portfolio Tracker until you click Buy on your My Portfolio page. At that point the position opens at that day's closing price and your Buy IR is recorded. Your research choices remain visible after you Buy or Sell, so you can keep watching the IR cycle and decide when to re-enter.</span>
+      <span class="step-line2">Your choices appear immediately as research — you can study the 90/10 chart and Implied Risk readings before committing. Nothing enters your Portfolio Tracker until you click Buy on your My Portfolio page. At that point the position opens at that day's closing price and your Buy IR is recorded. Your research choices remain visible after you Buy or Sell, so you can keep watching the IR cycle and decide when to re-enter.</span>
     </div>
 
     <!-- PPC.10: Issue input -->
@@ -561,7 +562,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
         Choose Your Personal Portfolio Issues
         <small>Stock research section of your My Portfolio page</small>
       </div>
-      <span class="step-check" id="check-iss">✓ SAVED</span>
+      <span class="step-check" id="check-iss">✓ Saved</span>
     </div>
 
     <div class="choice-box">
@@ -578,7 +579,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 
       <!-- Reference: current research indexes shown for context (read-only) -->
       <div class="ref-row" id="iss-ref-row">
-        <div class="ref-label">Your research indexes (for reference)</div>
+        <div class="ref-label">Your Research Indexes (for Reference)</div>
         <div class="ref-syms" id="iss-ref-syms"></div>
       </div>
     </div>
@@ -604,7 +605,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
     <!-- PPT.12: Share toggle -->
     <div class="step-head">
       <div class="step-title">Portfolio Community Page</div>
-      <span class="step-check" id="check-share">✓ SAVED</span>
+      <span class="step-check" id="check-share">✓ Saved</span>
     </div>
 
     <div class="choice-box" style="padding:0">

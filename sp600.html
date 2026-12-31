@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S&P SmallCap 600 (SML) — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>S&amp;P SmallCap 600 (SML) Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -32,7 +33,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
 /* ── PAGE TITLE ── */
 #page-title{text-align:center;padding:18px 14px 12px;flex-shrink:0;border-bottom:1px solid var(--border)}
 #page-title .pt-main{font-size:24px;font-weight:700;color:var(--text);letter-spacing:.04em}
-#page-title .pt-sub{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+#page-title .pt-sub{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.14em;text-transform:none;margin-top:3px}
 #page-title .pt-exp{font-size:13px;color:var(--dim);font-style:italic;margin-top:7px}
 
 /* ── OUTER SHELL ── */
@@ -63,7 +64,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
 .lh-table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:11px}
 .lh-table th{background:var(--panel-alt);color:var(--dim);padding:4px 6px;
   border-bottom:1px solid var(--border);position:sticky;top:0;
-  font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap}
 .lh-table th.sortable{cursor:pointer;user-select:none}
 .lh-table th.sortable:hover{color:var(--text)}
 .lh-table th.sort-active{color:var(--accent)}
@@ -125,7 +126,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
 .ir-table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:11px}
 .ir-table th{background:var(--panel);color:var(--dim);padding:4px 6px;text-align:left;
   border-bottom:1px solid var(--border);position:sticky;top:0;
-  font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap}
 .ir-table th.sortable{cursor:pointer;user-select:none}
 .ir-table th.sortable:hover{color:var(--text)}
 .ir-table th.sort-active{color:var(--accent)}
@@ -196,10 +197,10 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('market.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('sp500.html')">S&amp;P 500<span class="tdp-t2">(SPX)</span></button>
-    <button class="tdp-tab" onclick="tdpGo('sp400.html')">S&amp;P Mid Cap 400<span class="tdp-t2">(MID)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp400.html')">S&amp;P MidCap 400<span class="tdp-t2">(MID)</span></button>
     <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">SML Index<span class="tdp-t2">with Members</span></button>
   </div>
 </div>
@@ -207,7 +208,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
 <div id="shell">
   <!-- PAGE TITLE -->
   <div id="page-title">
-    <div class="pt-main">S&amp;P Small Cap 600 (SML)</div>
+    <h1 class="pt-main">S&amp;P SmallCap 600 (SML)</h1>
     <div class="pt-sub">Market &nbsp;·&nbsp; Sector &nbsp;·&nbsp; Stock</div>
     <div class="pt-exp">Watch the SML and its components rotate through the six Zones.</div>
   </div>
@@ -224,14 +225,14 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
         <div class="lh-header">
           <div class="lh-title">Market Indexes</div>
           <div class="lh-period-btns">
-            <button class="lh-period-btn active" data-sid="mkt" data-period="90" onclick="lhPeriod(this)">90 IR</button>
-            <button class="lh-period-btn" data-sid="mkt" data-period="10" onclick="lhPeriod(this)">10 IR</button>
+            <button class="lh-period-btn active" data-sid="mkt" data-period="90" onclick="lhPeriod(this)">90-Day</button>
+            <button class="lh-period-btn" data-sid="mkt" data-period="10" onclick="lhPeriod(this)">10-Day</button>
           </div>
         </div>
         <div class="lh-scroll">
           <table class="lh-table">
             <thead><tr>
-              <th style="text-align:left">Tick</th>
+              <th style="text-align:left">Ticker</th>
               <th style="text-align:left">Name</th>
               <th class="sortable sort-active" id="mkt-th-ir" onclick="lhSort('mkt')" style="text-align:center">IR <span class="sort-arrow active" id="mkt-arr">↓</span></th>
               <th style="text-align:center">Zn</th>
@@ -245,13 +246,13 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
       <div class="right-content">
         <div class="sec-title-box">
           <div class="sec-title-inner">
-            <div class="sec-title-main">S&amp;P Small Cap 600 (SML) Market Analysis</div>
+            <div class="sec-title-main">S&amp;P SmallCap 600 (SML) Market Analysis</div>
             <div class="sec-title-exp">Follow market action by comparing the Implied Risk ratings of the major S&amp;P indexes and their Growth and Value factor indexes</div>
           </div>
         </div>
 
         <div class="histo-wrap">
-          <div class="histo-section-title">Market Indexes — 90-day Implied Risk Histogram</div>
+          <div class="histo-section-title">Market Indexes — 90-Day Implied Risk Histogram</div>
           <div class="histo-svg-box">
             <svg id="histo-mkt" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
           </div>
@@ -284,14 +285,14 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
         <div class="lh-header">
           <div class="lh-title">SML ETFs</div>
           <div class="lh-period-btns">
-            <button class="lh-period-btn active" data-sid="sec" data-period="90" onclick="lhPeriod(this)">90 IR</button>
-            <button class="lh-period-btn" data-sid="sec" data-period="10" onclick="lhPeriod(this)">10 IR</button>
+            <button class="lh-period-btn active" data-sid="sec" data-period="90" onclick="lhPeriod(this)">90-Day</button>
+            <button class="lh-period-btn" data-sid="sec" data-period="10" onclick="lhPeriod(this)">10-Day</button>
           </div>
         </div>
         <div class="lh-scroll">
           <table class="lh-table">
             <thead><tr>
-              <th style="text-align:left">Tick</th>
+              <th style="text-align:left">Ticker</th>
               <th style="text-align:left">Name</th>
               <th class="sortable sort-active" id="sec-th-ir" onclick="lhSort('sec')" style="text-align:center">IR <span class="sort-arrow active" id="sec-arr">↓</span></th>
               <th style="text-align:center">Zn</th>
@@ -305,13 +306,13 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
       <div class="right-content">
         <div class="sec-title-box">
           <div class="sec-title-inner">
-            <div class="sec-title-main">S&amp;P Small Cap 600 (SML) ETF Analysis</div>
+            <div class="sec-title-main">S&amp;P SmallCap 600 (SML) ETF Analysis</div>
             <div class="sec-title-exp">Follow SML ETF action by comparing the Implied Risk rating of the SML to the action of the SML sector ETFs and SML factor ETFs</div>
           </div>
         </div>
 
         <div class="histo-wrap">
-          <div class="histo-section-title">SML ETFs — 90-day Implied Risk Histogram</div>
+          <div class="histo-section-title">SML ETFs — 90-Day Implied Risk Histogram</div>
           <div class="histo-svg-box">
             <svg id="histo-sec" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
           </div>
@@ -322,8 +323,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
             <div class="toggle-header">
               <span class="toggle-title">SML Select Sector ETFs</span>
               <div class="toggle-btns">
-                <button class="toggle-btn active" data-group="selsec" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-                <button class="toggle-btn" data-group="selsec" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+                <button class="toggle-btn active" data-group="selsec" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+                <button class="toggle-btn" data-group="selsec" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
               </div>
             </div>
             <div class="scroll-table">
@@ -344,8 +345,8 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
             <div class="toggle-header">
               <span class="toggle-title">SML Factor ETFs</span>
               <div class="toggle-btns">
-                <button class="toggle-btn active" data-group="factorsec" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-                <button class="toggle-btn" data-group="factorsec" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+                <button class="toggle-btn active" data-group="factorsec" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+                <button class="toggle-btn" data-group="factorsec" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
               </div>
             </div>
             <div class="scroll-table">
@@ -375,22 +376,22 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
       <!-- LH TOGGLE — STOCK (Weakest/Strongest) -->
       <div class="lh-sidebar" id="lh-stock-wrap">
         <div class="lh-header">
-          <div class="lh-title">S&amp;P Small Cap 600 (SML)</div>
+          <div class="lh-title">S&amp;P SmallCap 600 (SML)</div>
           <div style="display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:4px">
             <div class="ws-btn-grp">
               <button class="ws-btn active" data-id="sml-stock" data-mode="weakest" onclick="handleWkStr(this)">Weakest</button>
               <button class="ws-btn" data-id="sml-stock" data-mode="strongest" onclick="handleWkStr(this)">Strongest</button>
             </div>
             <div class="t1w-period-btns">
-              <button class="t1w-period-btn active" data-id="sml-stock" data-period="90" onclick="handleStockPeriod(this)">90 IR</button>
-              <button class="t1w-period-btn" data-id="sml-stock" data-period="10" onclick="handleStockPeriod(this)">10 IR</button>
+              <button class="t1w-period-btn active" data-id="sml-stock" data-period="90" onclick="handleStockPeriod(this)">90-Day</button>
+              <button class="t1w-period-btn" data-id="sml-stock" data-period="10" onclick="handleStockPeriod(this)">10-Day</button>
             </div>
           </div>
         </div>
         <div class="lh-scroll">
           <table class="lh-table">
             <thead><tr>
-              <th style="text-align:left">Tick</th>
+              <th style="text-align:left">Ticker</th>
               <th style="text-align:left">Name</th>
               <th class="sortable sort-active" id="stk-th-ir" onclick="stkSort()" style="text-align:center">IR <span class="sort-arrow active" id="stk-arr">↓</span></th>
               <th style="text-align:center">Zn</th>
@@ -404,13 +405,13 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Rajdha
       <div class="right-content">
         <div class="sec-title-box">
           <div class="sec-title-inner">
-            <div class="sec-title-main">S&amp;P Small Cap 600 (SML) Stock Analysis</div>
+            <div class="sec-title-main">S&amp;P SmallCap 600 (SML) Stock Analysis</div>
             <div class="sec-title-exp">Follow SML issue movement by comparing the Implied Risk rating of the SML to the status of the 600 issues that compose the index</div>
           </div>
         </div>
 
         <div class="density-wrap">
-          <div class="histo-section-title">S&amp;P Small Cap 600 (SML) — 90-day Implied Risk Density Histogram</div>
+          <div class="histo-section-title">S&amp;P SmallCap 600 (SML) — 90-Day Implied Risk Density Histogram</div>
           <div class="density-svg-box">
             <svg id="histo-density" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
           </div>
@@ -488,16 +489,16 @@ const SEC_DATA=[
   {symbol:'IJR',  name:'S&P Small-Cap ETF',                        ir_90:30,  ir_10:12,  ir_90_3mo:36,  ir_10_3mo:16},
   {symbol:'IJT',  name:'Small-Cap 600 Growth ETF',                 ir_90:26,  ir_10:8,   ir_90_3mo:31,  ir_10_3mo:11},
   {symbol:'IJS',  name:'S&P Small-Cap 600 Value ETF',              ir_90:34,  ir_10:16,  ir_90_3mo:40,  ir_10_3mo:20},
-  {symbol:'SPSM', name:'S&P 600 Small Cap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
-  {symbol:'SLYV', name:'S&P Small Cap 600 Value ETF',              ir_90:35,  ir_10:17,  ir_90_3mo:41,  ir_10_3mo:21},
-  {symbol:'SLYG', name:'S&P Small Cap 600 Growth ETF',             ir_90:25,  ir_10:7,   ir_90_3mo:30,  ir_10_3mo:10},
+  {symbol:'SPSM', name:'S&P 600 SmallCap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
+  {symbol:'SLYV', name:'S&P SmallCap 600 Value ETF',              ir_90:35,  ir_10:17,  ir_90_3mo:41,  ir_10_3mo:21},
+  {symbol:'SLYG', name:'S&P SmallCap 600 Growth ETF',             ir_90:25,  ir_10:7,   ir_90_3mo:30,  ir_10_3mo:10},
   {symbol:'ISCV', name:'Small-Cap Value ETF',                      ir_90:38,  ir_10:19,  ir_90_3mo:44,  ir_10_3mo:23},
   {symbol:'ISCG', name:'Small-Cap Growth ETF',                     ir_90:22,  ir_10:4,   ir_90_3mo:27,  ir_10_3mo:7},
   {symbol:'PSCU', name:'SmallCap Utilities & Comm Services ETF',   ir_90:-6,  ir_10:-20, ir_90_3mo:4,   ir_10_3mo:-16},
   {symbol:'PSCF', name:'S&P SmallCap Financials ETF',              ir_90:18,  ir_10:1,   ir_90_3mo:24,  ir_10_3mo:4},
-  {symbol:'PSCC', name:'Small Cap Consumer Staples ETF',           ir_90:-12, ir_10:-25, ir_90_3mo:-2,  ir_10_3mo:-20},
-  {symbol:'PSCD', name:'Small Cap Consumer Discret ETF',           ir_90:8,   ir_10:-10, ir_90_3mo:14,  ir_10_3mo:-6},
-  {symbol:'PSCE', name:'Small Cap Energy ETF',                     ir_90:48,  ir_10:28,  ir_90_3mo:42,  ir_10_3mo:22},
+  {symbol:'PSCC', name:'SmallCap Consumer Staples ETF',           ir_90:-12, ir_10:-25, ir_90_3mo:-2,  ir_10_3mo:-20},
+  {symbol:'PSCD', name:'SmallCap Consumer Discret ETF',           ir_90:8,   ir_10:-10, ir_90_3mo:14,  ir_10_3mo:-6},
+  {symbol:'PSCE', name:'SmallCap Energy ETF',                     ir_90:48,  ir_10:28,  ir_90_3mo:42,  ir_10_3mo:22},
   {symbol:'PSCT', name:'SmallCap Information Technology ETF',      ir_90:15,  ir_10:-4,  ir_90_3mo:21,  ir_10_3mo:-1},
   {symbol:'PSCM', name:'S&P SmallCap Materials ETF',               ir_90:20,  ir_10:3,   ir_90_3mo:26,  ir_10_3mo:6},
   {symbol:'PSCH', name:'S&P SmallCap Health Care ETF',             ir_90:55,  ir_10:35,  ir_90_3mo:48,  ir_10_3mo:28},
@@ -511,15 +512,15 @@ const SEC_DATA=[
 const SELSEC_DATA=[
   {symbol:'PSCU', name:'SmallCap Utilities & Comm Services ETF',   ir_90:-6,  ir_10:-20, ir_90_3mo:4,   ir_10_3mo:-16},
   {symbol:'PSCF', name:'S&P SmallCap Financials ETF',              ir_90:18,  ir_10:1,   ir_90_3mo:24,  ir_10_3mo:4},
-  {symbol:'PSCC', name:'Small Cap Consumer Staples ETF',           ir_90:-12, ir_10:-25, ir_90_3mo:-2,  ir_10_3mo:-20},
-  {symbol:'PSCD', name:'Small Cap Consumer Discret ETF',           ir_90:8,   ir_10:-10, ir_90_3mo:14,  ir_10_3mo:-6},
-  {symbol:'PSCE', name:'Small Cap Energy ETF',                     ir_90:48,  ir_10:28,  ir_90_3mo:42,  ir_10_3mo:22},
+  {symbol:'PSCC', name:'SmallCap Consumer Staples ETF',           ir_90:-12, ir_10:-25, ir_90_3mo:-2,  ir_10_3mo:-20},
+  {symbol:'PSCD', name:'SmallCap Consumer Discret ETF',           ir_90:8,   ir_10:-10, ir_90_3mo:14,  ir_10_3mo:-6},
+  {symbol:'PSCE', name:'SmallCap Energy ETF',                     ir_90:48,  ir_10:28,  ir_90_3mo:42,  ir_10_3mo:22},
   {symbol:'PSCT', name:'SmallCap Information Technology ETF',      ir_90:15,  ir_10:-4,  ir_90_3mo:21,  ir_10_3mo:-1},
   {symbol:'PSCM', name:'S&P SmallCap Materials ETF',               ir_90:20,  ir_10:3,   ir_90_3mo:26,  ir_10_3mo:6},
   {symbol:'PSCH', name:'S&P SmallCap Health Care ETF',             ir_90:55,  ir_10:35,  ir_90_3mo:48,  ir_10_3mo:28},
   {symbol:'PSCI', name:'S&P SmallCap Industrials ETF',             ir_90:12,  ir_10:-8,  ir_90_3mo:18,  ir_10_3mo:-4},
   {symbol:'IJR',  name:'S&P Small-Cap ETF',                        ir_90:30,  ir_10:12,  ir_90_3mo:36,  ir_10_3mo:16},
-  {symbol:'SPSM', name:'S&P 600 Small Cap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
+  {symbol:'SPSM', name:'S&P 600 SmallCap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
 ];
 
 // ── FACTOR ETFs toggle (Element 15) ──
@@ -527,9 +528,9 @@ const FACTORSEC_DATA=[
   {symbol:'IJR',  name:'S&P Small-Cap ETF',                        ir_90:30,  ir_10:12,  ir_90_3mo:36,  ir_10_3mo:16},
   {symbol:'IJT',  name:'Small-Cap 600 Growth ETF',                 ir_90:26,  ir_10:8,   ir_90_3mo:31,  ir_10_3mo:11},
   {symbol:'IJS',  name:'S&P Small-Cap 600 Value ETF',              ir_90:34,  ir_10:16,  ir_90_3mo:40,  ir_10_3mo:20},
-  {symbol:'SPSM', name:'S&P 600 Small Cap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
-  {symbol:'SLYV', name:'S&P Small Cap 600 Value ETF',              ir_90:35,  ir_10:17,  ir_90_3mo:41,  ir_10_3mo:21},
-  {symbol:'SLYG', name:'S&P Small Cap 600 Growth ETF',             ir_90:25,  ir_10:7,   ir_90_3mo:30,  ir_10_3mo:10},
+  {symbol:'SPSM', name:'S&P 600 SmallCap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
+  {symbol:'SLYV', name:'S&P SmallCap 600 Value ETF',              ir_90:35,  ir_10:17,  ir_90_3mo:41,  ir_10_3mo:21},
+  {symbol:'SLYG', name:'S&P SmallCap 600 Growth ETF',             ir_90:25,  ir_10:7,   ir_90_3mo:30,  ir_10_3mo:10},
   {symbol:'ISCV', name:'Small-Cap Value ETF',                      ir_90:38,  ir_10:19,  ir_90_3mo:44,  ir_10_3mo:23},
   {symbol:'ISCG', name:'Small-Cap Growth ETF',                     ir_90:22,  ir_10:4,   ir_90_3mo:27,  ir_10_3mo:7},
   {symbol:'RZV',  name:'S&P SmallCap 600 Pure Value ETF',          ir_90:42,  ir_10:22,  ir_90_3mo:35,  ir_10_3mo:15},
@@ -825,7 +826,7 @@ function buildHistogram(svgId,data,northStar){
       syms.forEach((sym,idx)=>{
         const sy=BY-(idx+1)*SH+4;
         const d=data.find(d=>d.symbol===sym);
-        const tip=d?`${d.symbol} — ${d.name} | 90-IR: ${irFmt(d.ir_90)} | Zone ${irToZone(d.ir_90)}`:`${sym}`;
+        const tip=d?`${d.symbol} — ${d.name} | 90-Day Implied Risk: ${irFmt(d.ir_90)} | Zone ${irToZone(d.ir_90)}`:`${sym}`;
         const isNS=northStar&&sym===northStar;
         const col=isNS?'#ffffff':ZCL[z];
         const fw=isNS?'800':'bold';

@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Market | Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Market Implied Risk | Top Down Trading</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
 <style>
@@ -63,7 +64,7 @@ body{background:var(--bg);color:var(--text);font-family:'Courier New',monospace;
 .sm-item.lock{color:#263850;cursor:not-allowed;pointer-events:none;}
 .sm-item.lock::after{content:' ⬡';font-size:8px;opacity:.5;}
 .sm-div{height:1px;background:var(--border);margin:5px 14px;}
-.sm-sub{font-size:8.5px;color:var(--tdim);padding:5px 18px 1px;letter-spacing:.09em;text-transform:uppercase;}
+.sm-sub{font-size:8.5px;color:var(--tdim);padding:5px 18px 1px;letter-spacing:.09em;text-transform:none;}
 
 /* ── TOP NAV ── */
 #tnav{
@@ -215,12 +216,12 @@ table.tg tr:hover td{background:#111e30;}
 </div>
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('zone_sectors.html')">Six Zone Analysis</button>
     <button class="tdp-tab" onclick="tdpGo('sp500.html')">S&amp;P 500<span class="tdp-t2">(SPX)</span></button>
-    <button class="tdp-tab" onclick="tdpGo('sp400.html')">S&amp;P Mid Cap 400<span class="tdp-t2">(MID)</span></button>
-    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P Smallcap 600<span class="tdp-t2">(SML)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp400.html')">S&amp;P MidCap 400<span class="tdp-t2">(MID)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P SmallCap 600<span class="tdp-t2">(SML)</span></button>
     <button class="tdp-tab" onclick="tdpGo('world.html')">World<span class="tdp-t2">ETFs &amp; Indexes</span></button>
   </div>
 </div>
@@ -245,7 +246,7 @@ table.tg tr:hover td{background:#111e30;}
 
   <!-- 3.7  OEX HISTOGRAM -->
   <div class="histo-sec">
-    <div class="histo-ttl">S&amp;P 100 (OEX)</div>
+    <h1 class="histo-ttl">S&amp;P 100 (OEX)</h1>
     <div class="histo-wrap" id="histoWrap"></div>
     <div class="dc">
       <span class="dcl">Daily Comment —</span>
@@ -266,8 +267,8 @@ table.tg tr:hover td{background:#111e30;}
       <div class="tog-hdr">
         <span class="tog-lbl">World Markets</span>
         <div class="pbtns">
-          <button class="pbtn on" onclick="setPer('wld',90,this)">90 IR</button>
-          <button class="pbtn"    onclick="setPer('wld',10,this)">10 IR</button>
+          <button class="pbtn on" onclick="setPer('wld',90,this)">90-Day</button>
+          <button class="pbtn"    onclick="setPer('wld',10,this)">10-Day</button>
         </div>
       </div>
       <div class="tog-tbl">
@@ -291,8 +292,8 @@ table.tg tr:hover td{background:#111e30;}
       <div class="tog-hdr">
         <span class="tog-lbl">US Indexes</span>
         <div class="pbtns">
-          <button class="pbtn on" onclick="setPer('brd',90,this)">90 IR</button>
-          <button class="pbtn"    onclick="setPer('brd',10,this)">10 IR</button>
+          <button class="pbtn on" onclick="setPer('brd',90,this)">90-Day</button>
+          <button class="pbtn"    onclick="setPer('brd',10,this)">10-Day</button>
         </div>
       </div>
       <div class="tog-tbl">
@@ -342,13 +343,13 @@ table.tg tr:hover td{background:#111e30;}
     <div class="pbox">
       <div class="phdr">
         <div class="pt1">The Cost of Money</div>
-        <div class="pt2">Short-term and Long-term Interest Rates</div>
+        <div class="pt2">Short-Term and Long-Term Interest Rates</div>
       </div>
       <div class="pbdy">
         <div class="cwrap"><canvas id="cRates"></canvas></div>
         <div class="ckey">
-          <span class="ki"><span class="kb" style="background:var(--z3)"></span> TNX 90 IR (Long-term)</span>
-          <span class="ki"><span class="kl" style="border-color:var(--z5)"></span> IRX 90 IR (Short-term)</span>
+          <span class="ki"><span class="kb" style="background:var(--z3)"></span> TNX 90-Day Implied Risk (Long-Term)</span>
+          <span class="ki"><span class="kl" style="border-color:var(--z5)"></span> IRX 90-Day Implied Risk (Short-Term)</span>
         </div>
       </div>
     </div>
@@ -360,7 +361,7 @@ table.tg tr:hover td{background:#111e30;}
       <div class="pbdy">
         <div class="cwrap"><canvas id="cVIX"></canvas></div>
         <div class="ckey">
-          <span class="ki"><span class="kl" style="border-color:#ff6b9d"></span> VIX 90 IR</span>
+          <span class="ki"><span class="kl" style="border-color:#ff6b9d"></span> VIX 90-Day Implied Risk</span>
         </div>
       </div>
     </div>
@@ -375,8 +376,8 @@ table.tg tr:hover td{background:#111e30;}
       <div class="pbdy">
         <div class="cwrap"><canvas id="cDJX"></canvas></div>
         <div class="ckey">
-          <span class="ki"><span class="kb" style="background:var(--achi)"></span> 90-Day IR</span>
-          <span class="ki"><span class="kl" style="border-color:var(--z2)"></span> 10-Day IR</span>
+          <span class="ki"><span class="kb" style="background:var(--achi)"></span> 90-Day Implied Risk</span>
+          <span class="ki"><span class="kl" style="border-color:var(--z2)"></span> 10-Day Implied Risk</span>
         </div>
       </div>
     </div>
@@ -387,8 +388,8 @@ table.tg tr:hover td{background:#111e30;}
       <div class="pbdy">
         <div class="cwrap"><canvas id="cCBTX"></canvas></div>
         <div class="ckey">
-          <span class="ki"><span class="kb" style="background:var(--achi)"></span> 90-Day IR</span>
-          <span class="ki"><span class="kl" style="border-color:#f7931a"></span> 10-Day IR</span>
+          <span class="ki"><span class="kb" style="background:var(--achi)"></span> 90-Day Implied Risk</span>
+          <span class="ki"><span class="kl" style="border-color:#f7931a"></span> 10-Day Implied Risk</span>
         </div>
       </div>
     </div>
@@ -403,8 +404,8 @@ table.tg tr:hover td{background:#111e30;}
       <div class="pbdy">
         <div class="cwrap"><canvas id="cGLDSLV"></canvas></div>
         <div class="ckey">
-          <span class="ki"><span class="kb" style="background:#ffd700"></span> GLD 90 IR</span>
-          <span class="ki"><span class="kl" style="border-color:#c0c0c0"></span> SLV 90 IR</span>
+          <span class="ki"><span class="kb" style="background:#ffd700"></span> GLD 90-Day Implied Risk</span>
+          <span class="ki"><span class="kl" style="border-color:#c0c0c0"></span> SLV 90-Day Implied Risk</span>
         </div>
       </div>
     </div>
@@ -415,8 +416,8 @@ table.tg tr:hover td{background:#111e30;}
       <div class="pbdy">
         <div class="cwrap"><canvas id="cGLDBTC"></canvas></div>
         <div class="ckey">
-          <span class="ki"><span class="kb" style="background:#ffd700"></span> GLD 90 IR</span>
-          <span class="ki"><span class="kl" style="border-color:#f7931a"></span> CBTX 90 IR</span>
+          <span class="ki"><span class="kb" style="background:#ffd700"></span> GLD 90-Day Implied Risk</span>
+          <span class="ki"><span class="kl" style="border-color:#f7931a"></span> CBTX 90-Day Implied Risk</span>
         </div>
       </div>
     </div>
@@ -690,9 +691,9 @@ function makeCombo(id,s90,s10,barClr,lineClr,ez90=4,ez10=3,v90=0.4,v10=0.75){
   new Chart(document.getElementById(id),{
     type:'bar',
     data:{labels:DATES,datasets:[
-      {type:'bar', label:'90-Day IR', data:d90,
+      {type:'bar', label:'90-Day Implied Risk', data:d90,
        backgroundColor:barClr+'99',borderColor:barClr,borderWidth:0.4,borderRadius:1},
-      {type:'line',label:'10-Day IR', data:d10,
+      {type:'line',label:'10-Day Implied Risk', data:d10,
        borderColor:lineClr,borderWidth:1.6,pointRadius:0,fill:false,tension:0.35}
     ]},
     options:{
@@ -763,8 +764,8 @@ const TDATA = {
     sortF:'ir',sortD:1,
     rows:[
       {sym:'SPX', nm:'S&P 500',                       i90:-18,i10:+22,m90:-5, m10:+10},
-      {sym:'MID', nm:'S&P Midcap 400',                i90:+12,i10:+28,m90:+8, m10:+18},
-      {sym:'SML', nm:'S&P Smallcap 600',              i90:+25,i10:+35,m90:+15,m10:+22},
+      {sym:'MID', nm:'S&P MidCap 400',                i90:+12,i10:+28,m90:+8, m10:+18},
+      {sym:'SML', nm:'S&P SmallCap 600',              i90:+25,i10:+35,m90:+15,m10:+22},
       {sym:'CBTX',nm:'CBOE Bitcoin ETF Index',        i90:-55,i10:-38,m90:-42,m10:-30},
       {sym:'ZAX', nm:'ZAX Microcap Index',            i90:+18,i10:+22,m90:+10,m10:+15},
       {sym:'CZA', nm:'ZAX Mid-Cap ETF',               i90:+8, i10:+15,m90:+5, m10:+10},
@@ -1026,7 +1027,7 @@ renderTog('brd');
         const isIdx=st.isIdx||false;
         const fsize=isIdx?11:FS;
         const fw=isIdx?'bold':'normal';
-        const tip=`${st.s}  |  IR: ${st.ir>0?'+':''}${st.ir}  |  ${ZN[z]}${isIdx?' (INDEX)':''}`;
+        const tip=`${st.s}  |  Implied Risk: ${st.ir>0?'+':''}${st.ir}  |  ${ZN[z]}${isIdx?' (Index)':''}`;
         svg+=`<text x="${scx.toFixed(1)}" y="${sy.toFixed(1)}" text-anchor="middle" `+
           `font-family="'Courier New',monospace" font-size="${fsize}" font-weight="${fw}" `+
           `fill="${clr}" filter="url(#sg)" cursor="pointer" data-tip="${tip}">${lbl}</text>`;

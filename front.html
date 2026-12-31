@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Top Down Trading | Dashboard</title>
+    <title>Implied Risk Dashboard | Top Down Trading</title>
     <!--
       TOP DOWN TRADING — FRONT PAGE (pg. 2)
       18 Elements | Post-Login Dashboard
@@ -13,7 +13,7 @@
       IR = Implied Risk, scale ±99
       Zones 1–6 (Zone 1=extreme oversold, Zone 6=extreme overbought)
       Phase Chart = proprietary 90-day market indicator, 0–120 scale (separate from Zone system)
-      Toggle 2-Way = sort/display toggle between 90-day and 10-day IR
+      Toggle 2-Way = sort/display toggle between 90-day and 10-Day Implied Risk
     -->
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
@@ -84,7 +84,7 @@
     .search-label {
         font-size: 0.62rem;
         letter-spacing: 0.12em;
-        text-transform: uppercase;
+        text-transform:none;
         color: var(--text-muted);
     }
     .search-bar input {
@@ -131,7 +131,7 @@
         font-weight: 600;
         font-size: 0.78rem;
         letter-spacing: 0.06em;
-        text-transform: uppercase;
+        text-transform:none;
         text-decoration: none;
         border-radius: 3px;
         transition: all 0.15s;
@@ -189,7 +189,7 @@
         font-weight: 600;
         font-size: 0.72rem;
         letter-spacing: 0.05em;
-        text-transform: uppercase;
+        text-transform:none;
         text-decoration: none;
         border-radius: 3px;
         transition: all 0.15s;
@@ -247,7 +247,7 @@
         font-size: 0.65rem;
         letter-spacing: 0.2em;
         color: var(--text-muted);
-        text-transform: uppercase;
+        text-transform:none;
         margin-top: 5px;
     }
 
@@ -264,7 +264,7 @@
         font-size: 1.05rem;
         font-weight: 700;
         letter-spacing: 0.12em;
-        text-transform: uppercase;
+        text-transform:none;
         text-align: center;
         text-decoration: none;
         color: var(--gold-text);
@@ -294,7 +294,7 @@
         font-size: 0.68rem;
         font-weight: 600;
         letter-spacing: 0.15em;
-        text-transform: uppercase;
+        text-transform:none;
         color: var(--text-secondary);
         text-align: center;
         margin-bottom: 10px;
@@ -335,7 +335,7 @@
         font-size: 0.68rem;
         font-weight: 600;
         letter-spacing: 0.14em;
-        text-transform: uppercase;
+        text-transform:none;
         color: var(--text-secondary);
     }
     .toggle-btns {
@@ -383,7 +383,7 @@
         white-space: nowrap;
         font-family: 'Rajdhani', sans-serif;
         font-weight: 600;
-        text-transform: uppercase;
+        text-transform:none;
     }
     .ir-table th:first-child { text-align: left; }
     .ir-table td {
@@ -437,7 +437,7 @@
         font-size: 0.72rem;
         font-weight: 600;
         letter-spacing: 0.15em;
-        text-transform: uppercase;
+        text-transform:none;
         color: var(--text-secondary);
         text-align: center;
         margin-bottom: 6px;
@@ -480,7 +480,7 @@
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.12em;
-        text-transform: uppercase;
+        text-transform:none;
         text-align: center;
         color: var(--gold-text);
         background: var(--bg-card2);
@@ -536,7 +536,7 @@
 </div>
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeyup="handleSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="Ticker or Name" autocomplete="off" onkeyup="handleSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('about.html')">About Us</button>
     <button class="tdp-tab" onclick="tdpGo('zone_system.html')">The Zone System</button>
@@ -583,7 +583,7 @@
              ───────────────────────────────────── -->
         <div class="page-title">
             <h1>↓ Top Down Trading</h1>
-            <div class="subtitle" id="dashDate">Implied Risk Analytics Platform &nbsp;·&nbsp; Loading date…</div>
+            <h2 class="subtitle tdp-h" id="dashDate">Implied Risk Analytics Platform &nbsp;·&nbsp; Loading date…</h2>
         </div>
 
         <!-- ─────────────────────────────────────
@@ -618,8 +618,8 @@
                 <div class="toggle-header">
                     <span class="toggle-title">S&amp;P 100 (OEX)</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="oex" data-period="90" onclick="handleToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="oex" data-period="10" onclick="handleToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="oex" data-period="90" onclick="handleToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="oex" data-period="10" onclick="handleToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-lg">
@@ -635,8 +635,8 @@
                 <div class="toggle-header">
                     <span class="toggle-title">Nasdaq 100 (NDX)</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="ndx" data-period="90" onclick="handleToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="ndx" data-period="10" onclick="handleToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="ndx" data-period="90" onclick="handleToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="ndx" data-period="10" onclick="handleToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-lg">
@@ -655,28 +655,28 @@
              90-day combination bar+line chart.
              Vertical axis: Zones (IR value ±99)
              Horizontal axis: Days (1–90)
-             Bar = 90-day IR (zone-colored)
-             Line = 10-day IR (cyan)
+             Bar = 90-Day Implied Risk (zone-colored)
+             Line = 10-Day Implied Risk (cyan)
              ───────────────────────────────────── -->
         <div class="two-col">
 
             <!-- 2.6: OEX Chart -->
             <div class="card" data-help="oex-history">
-                <div class="card-title">S&amp;P 100 (OEX) — 90-Day IR History</div>
+                <div class="card-title">S&amp;P 100 (OEX) — 90-Day Implied Risk History</div>
                 <svg id="oexChart" viewBox="0 0 330 175" width="100%" height="175" style="display:block;"></svg>
                 <div class="chart-key">
-                    <span class="key-bar">▬ Bar = 90-day IR</span>
-                    <span class="key-line">― Line = 10-day IR</span>
+                    <span class="key-bar">▬ Bar = 90-Day Implied Risk</span>
+                    <span class="key-line">― Line = 10-Day Implied Risk</span>
                 </div>
             </div>
 
             <!-- 2.7: NDX Chart -->
             <div class="card" data-help="ndx-history">
-                <div class="card-title">Nasdaq 100 (NDX) — 90-Day IR History</div>
+                <div class="card-title">Nasdaq 100 (NDX) — 90-Day Implied Risk History</div>
                 <svg id="ndxChart" viewBox="0 0 330 175" width="100%" height="175" style="display:block;"></svg>
                 <div class="chart-key">
-                    <span class="key-bar">▬ Bar = 90-day IR</span>
-                    <span class="key-line">― Line = 10-day IR</span>
+                    <span class="key-bar">▬ Bar = 90-Day Implied Risk</span>
+                    <span class="key-line">― Line = 10-Day Implied Risk</span>
                 </div>
             </div>
 
@@ -693,8 +693,8 @@
                 <div class="toggle-header">
                     <span class="toggle-title">Broadbased Russell ETFs</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="russell" data-period="90" onclick="handleToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="russell" data-period="10" onclick="handleToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="russell" data-period="90" onclick="handleToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="russell" data-period="10" onclick="handleToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <!-- No scroll — only 5 members, window fits naturally -->
@@ -711,8 +711,8 @@
                 <div class="toggle-header">
                     <span class="toggle-title">Major ETFs &amp; Indexes</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="major" data-period="90" onclick="handleToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="major" data-period="10" onclick="handleToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="major" data-period="90" onclick="handleToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="major" data-period="10" onclick="handleToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-md">
@@ -742,8 +742,8 @@
                 <div class="toggle-header">
                     <span class="toggle-title">S&amp;P Select Sector ETFs</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="select" data-period="90" onclick="handleToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="select" data-period="10" onclick="handleToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="select" data-period="90" onclick="handleToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="select" data-period="10" onclick="handleToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-md">
@@ -759,8 +759,8 @@
                 <div class="toggle-header">
                     <span class="toggle-title">S&amp;P SPDR Sector ETFs</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="spdr" data-period="90" onclick="handleToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="spdr" data-period="10" onclick="handleToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="spdr" data-period="90" onclick="handleToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="spdr" data-period="10" onclick="handleToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-md">
@@ -800,9 +800,9 @@
              ───────────────────────────────────── -->
         <div class="two-col">
 
-            <!-- 2.15: Weakest by 90-day IR (highest values = Zone 1, most oversold) -->
+            <!-- 2.15: Weakest by 90-Day Implied Risk (highest values = Zone 1, most oversold) -->
             <div class="stock-list" data-help="weakest-90">
-                <div class="stock-list-title">Weakest 90-day IR</div>
+                <div class="stock-list-title">Weakest 90-Day Implied Risk</div>
                 <div class="rank-pad">
                     <table class="ir-table">
                         <thead><tr><th>#</th><th>Ticker</th><th>90 IR</th><th>10 IR</th><th>Zone</th></tr></thead>
@@ -811,9 +811,9 @@
                 </div>
             </div>
 
-            <!-- 2.16: Weakest by 10-day IR -->
+            <!-- 2.16: Weakest by 10-Day Implied Risk -->
             <div class="stock-list" data-help="weakest-10">
-                <div class="stock-list-title">Weakest 10-day IR</div>
+                <div class="stock-list-title">Weakest 10-Day Implied Risk</div>
                 <div class="rank-pad">
                     <table class="ir-table">
                         <thead><tr><th>#</th><th>Ticker</th><th>90 IR</th><th>10 IR</th><th>Zone</th></tr></thead>
@@ -831,9 +831,9 @@
              ───────────────────────────────────── -->
         <div class="two-col">
 
-            <!-- 2.17: Strongest by 90-day IR -->
+            <!-- 2.17: Strongest by 90-Day Implied Risk -->
             <div class="stock-list" data-help="strongest-90">
-                <div class="stock-list-title">Strongest 90-day IR</div>
+                <div class="stock-list-title">Strongest 90-Day Implied Risk</div>
                 <div class="rank-pad">
                     <table class="ir-table">
                         <thead><tr><th>#</th><th>Ticker</th><th>90 IR</th><th>10 IR</th><th>Zone</th></tr></thead>
@@ -842,9 +842,9 @@
                 </div>
             </div>
 
-            <!-- 2.18: Strongest by 10-day IR -->
+            <!-- 2.18: Strongest by 10-Day Implied Risk -->
             <div class="stock-list" data-help="strongest-10">
-                <div class="stock-list-title">Strongest 10-day IR</div>
+                <div class="stock-list-title">Strongest 10-Day Implied Risk</div>
                 <div class="rank-pad">
                     <table class="ir-table">
                         <thead><tr><th>#</th><th>Ticker</th><th>90 IR</th><th>10 IR</th><th>Zone</th></tr></thead>
@@ -1178,7 +1178,7 @@ function drawPortfolioHistogram() {
     // Mean line at IR = 0 (golden dashed)
     const mx = irX(0);
     h += `<line x1="${mx}" y1="${pT}" x2="${mx}" y2="${pT+cH}" stroke="#f0a823" stroke-width="1.5" stroke-dasharray="5,3"/>`;
-    h += `<text x="${mx}" y="${pT-3}" text-anchor="middle" font-size="8" fill="#f0a823" font-family="Share Tech Mono,monospace">MEAN</text>`;
+    h += `<text x="${mx}" y="${pT-3}" text-anchor="middle" font-size="8" fill="#f0a823" font-family="Share Tech Mono,monospace">Mean</text>`;
 
     // Distribution bars
     BARS.forEach(b => {
@@ -1213,8 +1213,8 @@ function drawPortfolioHistogram() {
 // ──────────────────────────────────────────────
 // Vertical axis:   Zones / IR value (−99 at top, +99 at bottom, matching the Sector page)
 // Horizontal axis: Days (1–90)
-// Bars:  90-day IR per day, zone-colored
-// Line:  10-day IR overlay in cyan
+// Bars:  90-Day Implied Risk per day, zone-colored
+// Line:  10-Day Implied Risk overlay in cyan
 // ──────────────────────────────────────────────
 
 function drawComboChart(svgId, variant) {
@@ -1225,7 +1225,7 @@ function drawComboChart(svgId, variant) {
     const days = 90;
 
     // Generate 90 days of placeholder IR data
-    // 90-day IR: slow oscillation; 10-day: more volatile overlay
+    // 90-Day Implied Risk: slow oscillation; 10-day: more volatile overlay
     const off = variant === 'ndx' ? 1.5 : 0;
     const ir90 = [], ir10 = [];
     for (let i = 0; i < days; i++) {
@@ -1258,7 +1258,7 @@ function drawComboChart(svgId, variant) {
     // Mean line
     h += `<line x1="${pL}" y1="${irY(0)}" x2="${pL+cW}" y2="${irY(0)}" stroke="#f0a823" stroke-width="0.8" stroke-dasharray="3,2" opacity="0.5"/>`;
 
-    // Bars: 90-day IR (zone-colored)
+    // Bars: 90-Day Implied Risk (zone-colored)
     ir90.forEach((v, i) => {
         const x = dayX(i);
         const y0 = irY(0);
@@ -1267,7 +1267,7 @@ function drawComboChart(svgId, variant) {
         h += `<rect x="${x-bW/2}" y="${y}" width="${bW-0.3}" height="${bH}" fill="${ZC[getZone(v)]}" opacity="0.65"/>`;
     });
 
-    // Line: 10-day IR (cyan)
+    // Line: 10-Day Implied Risk (cyan)
     const pts = ir10.map((v, i) => `${dayX(i)},${irY(v)}`).join(' ');
     h += `<polyline points="${pts}" fill="none" stroke="#00c8e0" stroke-width="1.2" stroke-linejoin="round" opacity="0.9"/>`;
 
@@ -1344,7 +1344,7 @@ function drawZoneHistogram() {
     // Mean line at Phase Chart 60
     const meanX = pcX(60);
     h += `<line x1="${meanX}" y1="${pT}" x2="${meanX}" y2="${pT+cH}" stroke="#f0a823" stroke-width="1.5" stroke-dasharray="4,2"/>`;
-    h += `<text x="${meanX}" y="${pT-4}" text-anchor="middle" font-size="8" fill="#f0a823" font-family="Share Tech Mono,monospace">MEAN (60)</text>`;
+    h += `<text x="${meanX}" y="${pT-4}" text-anchor="middle" font-size="8" fill="#f0a823" font-family="Share Tech Mono,monospace">Mean (60)</text>`;
 
     // Zone bars
     ZONES_PCT.forEach((z, i) => {
@@ -1376,7 +1376,7 @@ function drawZoneHistogram() {
     });
 
     // Phase Chart scale label + current reading callout
-    h += `<text x="${pL+cW/2}" y="${pT+cH+25}" text-anchor="middle" font-size="7" fill="#364d6b" font-family="Share Tech Mono,monospace">PHASE CHART SCALE (0–120) &nbsp;&nbsp; ▲ Phase Chart: ${PC_TODAY}</text>`;
+    h += `<text x="${pL+cW/2}" y="${pT+cH+25}" text-anchor="middle" font-size="7" fill="#364d6b" font-family="Share Tech Mono,monospace">Phase Chart Scale (0–120) &nbsp;&nbsp; ▲ Phase Chart: ${PC_TODAY}</text>`;
 
     // Zone labels bottom row
     ZONES_PCT.forEach((z, i) => {
@@ -1422,7 +1422,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const el  = document.getElementById('dashDate');
     if (el) el.textContent = `Implied Risk Analytics Platform  ·  ${ds}`;
 
-    // Render all toggle tables (default: sorted by 90-day IR)
+    // Render all toggle tables (default: sorted by 90-Day Implied Risk)
     ['oex','ndx','russell','major','select','spdr'].forEach(g => renderToggleTable(g, '90'));
 
     // Render ranked stock lists

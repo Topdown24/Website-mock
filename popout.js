@@ -1,6 +1,8 @@
 /* Pop-out: a small expand icon on each data box (chart, histogram, table). View-only enlargement. */
 (function(){
-  var SEL='.card,.pbox,.chart-box,.histo-svg-box,.chart-wrap,.toggle-wrap,.hsb,.risk-box.populated';
+  var SEL='.card,.pbox,.chart-box,.histo-svg-box,.chart-wrap,.toggle-wrap,.hsb,.risk-box.populated,'+
+    '.sidebar,.lh-sidebar,.sp-lh,.tdp-side';
+  var SIDE='.sidebar,.lh-sidebar,.sp-lh,.tdp-side';
   var css=''+
   '.tdp-btn{position:absolute;top:5px;right:5px;width:22px;height:22px;line-height:20px;text-align:center;font-size:14px;'+
   'color:#8fb4d8;background:rgba(10,16,30,.85);border:1px solid rgba(143,180,216,.45);border-radius:3px;cursor:pointer;z-index:20;padding:0;font-family:Arial,sans-serif}'+
@@ -33,6 +35,7 @@
     ov.addEventListener('click',close);
     document.body.appendChild(ov); document.body.appendChild(hint);
     var ph=document.createElement('div'); ph.style.height=el.offsetHeight+'px'; ph.style.width='100%'; ph.style.visibility='hidden';
+    if(el.matches(SIDE)){ ph.style.width=el.offsetWidth+'px'; ph.style.flex='none'; }  /* left-hand list: hold its column open */
     el.parentNode.insertBefore(ph,el);
     var saved=tallWraps(el).map(function(w){return [w,w.style.height];});
     saved.forEach(function(p){ if(p[0].offsetHeight>0) p[0].style.height=Math.max(p[0].offsetHeight*2,Math.round(window.innerHeight*0.5))+'px'; });
@@ -52,7 +55,7 @@
     el.classList.add('tdp-expanded'); if(isTable) el.classList.add('tdp-table');
     if(isTable){
       el.style.maxHeight=(window.innerHeight*0.88/Z)+'px';
-      var sc=[].filter.call(el.querySelectorAll('*'),function(x){var o=getComputedStyle(x).overflowY;return (o==='auto'||o==='scroll')&&x.scrollHeight>x.clientHeight+4;});
+      var sc=[].filter.call(el.querySelectorAll('*'),function(x){var o=getComputedStyle(x).overflowY;return (o==='auto'||o==='scroll')&&(x.scrollHeight>x.clientHeight+4||(el.matches(SIDE)&&x.querySelector('table')));});
       sc.forEach(function(x){
         scr.push([x,x.style.maxHeight,x.style.height,x.scrollTop]);
         var head=el.offsetHeight-x.offsetHeight;

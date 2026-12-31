@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CBOE Volatility Index (VIX)</title>
+  <style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>CBOE Volatility Index (VIX) Implied Risk | Top Down Trading</title>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -61,7 +62,7 @@
       font-size: 12px;
       font-weight: 700;
       letter-spacing: .06em;
-      text-transform: uppercase;
+      text-transform:none;
       padding: 5px 14px;
       cursor: pointer;
       transition: all .15s;
@@ -74,7 +75,7 @@
       font-size: 11px;
       font-weight: 700;
       letter-spacing: .1em;
-      text-transform: uppercase;
+      text-transform:none;
       padding: 3px 16px;
     }
     .nav-alert-box.dormant {
@@ -125,7 +126,7 @@
       text-align: center;
       padding: 7px 16px;
       margin-bottom: 14px;
-      text-transform: uppercase;
+      text-transform:none;
     }
     .alert-banner.active { display: block; }
 
@@ -173,7 +174,7 @@
       font-size: 10px;
       color: rgba(90,122,154,0.55);
       letter-spacing: .05em;
-      text-transform: uppercase;
+      text-transform:none;
       margin-bottom: 3px;
     }
     .exchange-name {
@@ -296,7 +297,7 @@
       font-size: 14px;
       font-weight: 700;
       letter-spacing: .07em;
-      text-transform: uppercase;
+      text-transform:none;
       padding: 6px 30px;
       margin-bottom: 7px;
     }
@@ -339,7 +340,7 @@
     <div class="companions" id="companions-div"></div>
 
     <div class="index-center">
-      <div class="index-title" id="index-title"></div>
+      <h1 class="index-title" id="index-title"></h1>
       <div class="index-desc"  id="index-desc"></div>
     </div>
 
@@ -352,14 +353,14 @@
   <!-- EMPTY HISTOGRAMS -->
   <div class="histo-pair">
     <div>
-      <div class="hist-title">Expected 90-day Trading Range</div>
+      <div class="hist-title">Expected 90-Day Trading Range</div>
       <div class="hist-range" id="range-90"></div>
       <div class="histo-svg-box">
         <svg id="histo-90" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
       </div>
     </div>
     <div>
-      <div class="hist-title">Expected 10-day Trading Range</div>
+      <div class="hist-title">Expected 10-Day Trading Range</div>
       <div class="hist-range" id="range-10"></div>
       <div class="histo-svg-box">
         <svg id="histo-10" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
@@ -737,7 +738,7 @@ function buildPage(d, cc) {
     ab.className = 'alert-banner active';
     const direction = d.ir_90 > 0 ? 'extreme oversold' : 'extreme overbought';
     document.getElementById('alert-text').textContent =
-      `${d.sym} 90-day IR reading of ${irFmt(d.ir_90)} has entered ${direction} territory`;
+      `${d.sym} 90-day Implied Risk reading of ${irFmt(d.ir_90)} has entered ${direction} territory`;
   }
 
   // ── Index name, description, exchange ─────────────────────────────────────

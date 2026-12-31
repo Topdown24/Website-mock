@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buy/Writes — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Buy/Write ETFs and Indexes Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -28,7 +29,7 @@ body { font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text
 
 /* ── Nav ── */
 .top-nav { height:44px; background:var(--panel-alt); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 14px; flex-shrink:0; }
-.back-btn { background:var(--panel); border:1px solid var(--border-lt); color:var(--text-dim); font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:600; letter-spacing:.06em; padding:5px 18px; cursor:pointer; border-radius:2px; transition:all .15s; text-transform:uppercase; }
+.back-btn { background:var(--panel); border:1px solid var(--border-lt); color:var(--text-dim); font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:600; letter-spacing:.06em; padding:5px 18px; cursor:pointer; border-radius:2px; transition:all .15s; text-transform:none; }
 .back-btn:hover { border-color:var(--accent); color:var(--text-hi); }
 .nav-spacer { flex:1; }
 .search-input { background:var(--panel); border:1px solid var(--border-lt); color:var(--text-hi); font-family:'Courier New',monospace; font-size:12px; padding:4px 10px; width:210px; border-radius:2px; outline:none; transition:border-color .15s; }
@@ -37,7 +38,7 @@ body { font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text
 
 /* ── Page title ── */
 .page-title-bar { height:40px; display:flex; align-items:center; justify-content:center; background:var(--bg); border-bottom:1px solid var(--border); flex-shrink:0; }
-.page-title { font-size:20px; font-weight:700; letter-spacing:.10em; color:var(--text-hi); text-transform:uppercase; }
+.page-title { font-size:20px; font-weight:700; letter-spacing:.10em; color:var(--text-hi); text-transform:none; }
 
 /* ── Layout ── */
 .main-body { display:flex; height:calc(100vh - 98px); overflow:hidden; }
@@ -57,7 +58,7 @@ body { font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text
 
 /* LH table */
 .lh-table { width:100%; border-collapse:collapse; font-family:'Courier New',monospace; font-size:11px; }
-.lh-table th { background:var(--panel-alt); color:var(--text-dim); padding:4px 6px; text-align:left; border-bottom:1px solid var(--border); position:sticky; top:0; font-size:10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+.lh-table th { background:var(--panel-alt); color:var(--text-dim); padding:4px 6px; text-align:left; border-bottom:1px solid var(--border); position:sticky; top:0; font-size:10px; letter-spacing:.04em; text-transform:none; white-space:nowrap; }
 .lh-table th.sortable { cursor:pointer; user-select:none; }
 .lh-table th.sortable:hover { color:var(--text-hi); }
 .lh-table th.sort-active { color:var(--accent); }
@@ -87,7 +88,7 @@ body { font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text
 
 /* ── Matchup section ── */
 .matchup-section-hdr { display:flex; align-items:center; gap:10px; margin:14px 0 8px; }
-.matchup-section-hdr span { font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); white-space:nowrap; }
+.matchup-section-hdr span { font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:none; color:var(--text-dim); white-space:nowrap; }
 .matchup-section-hdr::before,.matchup-section-hdr::after { content:''; flex:1; height:1px; background:var(--border); }
 
 .matchup-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
@@ -136,7 +137,7 @@ body { font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('options.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('options.html')">Options</button>
     <button class="tdp-tab" onclick="tdpGo('optstrat.html')">Option Strategy<span class="tdp-t2">Indexes</span></button>
@@ -145,7 +146,7 @@ body { font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text
 </div>
 
 <div class="page-title-bar">
-  <span class="page-title">Buy / Writes</span>
+  <h1 class="page-title">Buy/Writes</h1>
 </div>
 
 <div class="main-body">
@@ -155,14 +156,14 @@ body { font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text
     <div class="sidebar-header">
       <div class="sidebar-title">Buy/Write ETFs &amp; Indexes</div>
       <div class="period-btns">
-        <button class="period-btn active" data-group="bw" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-        <button class="period-btn"        data-group="bw" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+        <button class="period-btn active" data-group="bw" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+        <button class="period-btn"        data-group="bw" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
       </div>
     </div>
     <div class="sidebar-scroll">
       <table class="lh-table">
         <thead><tr>
-          <th style="text-align:left">Tick</th>
+          <th style="text-align:left">Ticker</th>
           <th style="text-align:left">Name</th>
           <th class="sortable sort-active" id="bw-th-ir" onclick="handleLHSort('bw')" style="text-align:center">IR <span class="sort-arrow active" id="bw-arr-ir">↓</span></th>
           <th style="text-align:center">Zn</th>
@@ -177,7 +178,7 @@ body { font-family:'Rajdhani',sans-serif; background:var(--bg); color:var(--text
 
     <!-- Histogram -->
     <div class="histo-wrap">
-      <div class="section-title">Buy/Write ETFs &amp; Indexes — 90-Day Implied Risk</div>
+      <h2 class="section-title tdp-h">Buy/Write ETFs &amp; Indexes — 90-Day Implied Risk</h2>
       <div class="histo-svg-box">
         <svg id="mainHisto" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
       </div>
@@ -297,12 +298,12 @@ const BW_DATA = [
   {symbol:'QYLD',name:'Nasdaq Covered Call ETF',                       ir_90:28, ir_10:22 },
   {symbol:'FTQI',name:'First Trust Nasdaq BuyWrite Income ETF',        ir_90:22, ir_10:15 },
   {symbol:'BUFQ',name:'FT Vest Laddered Nasdaq Buffer ETF',            ir_90:15, ir_10:10 },
-  {symbol:'DJIA',name:'GlobalX Dow 30 Covered Call ETF',               ir_90: 8, ir_10: 5 },
+  {symbol:'DJIA',name:'Global X Dow 30 Covered Call ETF',               ir_90: 8, ir_10: 5 },
   {symbol:'TLTW',name:'iShares 20+ Yr Treasury BuyWrite ETF',          ir_90:-5, ir_10:-8 },
   {symbol:'LQD', name:'LQD BuyWrite Index',                            ir_90:-12,ir_10:-18},
   {symbol:'BXHB',name:'HYG BuyWrite Index',                            ir_90:-18,ir_10:-22},
   {symbol:'HYGW',name:'iShares High Yield Corp BuyWrite ETF',          ir_90:-24,ir_10:-28},
-  {symbol:'BCCC',name:'GlobalX Bitcoin Covered Call ETF',              ir_90:-38,ir_10:-42},
+  {symbol:'BCCC',name:'Global X Bitcoin Covered Call ETF',              ir_90:-38,ir_10:-42},
   {symbol:'IGLD',name:'FT Vest Gold Strategy Target Income ETF',       ir_90:-45,ir_10:-48},
   {symbol:'XLCI',name:'State Street Comm Services SPDR Prem Inc ETF',  ir_90:-52,ir_10:-55},
   {symbol:'XLYI',name:'State Street Cons Discr SPDR Prem Inc ETF',     ir_90:-58,ir_10:-62},
@@ -532,7 +533,7 @@ function buildHistogram() {
       sl.forEach((sym,idx)=>{
         const y=BY-(idx+1)*SH+SH*0.75,tr=sym.slice(0,3);
         const d=BW_DATA.find(x=>x.symbol===sym);
-        const tip=`${sym} — ${d.name}  |  90-IR: ${d.ir_90>0?'+':''}${d.ir_90}  |  Zone ${irToZone(d.ir_90)}`;
+        const tip=`${sym} — ${d.name}  |  90-Day Implied Risk: ${d.ir_90>0?'+':''}${d.ir_90}  |  Zone ${irToZone(d.ir_90)}`;
         s+=`<text x="${scx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" font-weight="bold" fill="${clr}" filter="url(#sg)" cursor="pointer" data-tip="${tip}">${tr}</text>`;
       });
     });

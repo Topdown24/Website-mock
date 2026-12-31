@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Top Down Trading — New Wave ETFs (pg. 20)</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>New Wave ETFs Implied Risk | Top Down Trading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
@@ -123,7 +124,7 @@ body {
   border-bottom: 1px solid var(--border);
   font-size: 10px;
   letter-spacing: .04em;
-  text-transform: uppercase;
+  text-transform:none;
   white-space: nowrap;
   font-family: var(--font-mono);
 }
@@ -300,7 +301,7 @@ body {
   top: 0;
   font-size: 10px;
   letter-spacing: .04em;
-  text-transform: uppercase;
+  text-transform:none;
   white-space: nowrap;
   font-family: var(--font-mono);
 }
@@ -413,7 +414,7 @@ body {
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('sector.html','go')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchIn" placeholder="TICKER OR NAME" autocomplete="off" onkeydown="if(event.key==='Enter'){doSearch()}"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchIn" placeholder="Ticker or Name" autocomplete="off" onkeydown="if(event.key==='Enter'){doSearch()}"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
   </div>
 </div>
@@ -426,14 +427,14 @@ body {
   <div class="sb-hdr">
     <div class="sb-title">New Wave ETFs</div>
     <div class="sb-btns">
-      <button class="sb-btn active" onclick="setSbPeriod('90',this)">90 IR</button>
-      <button class="sb-btn"        onclick="setSbPeriod('10',this)">10 IR</button>
+      <button class="sb-btn active" onclick="setSbPeriod('90',this)">90-Day</button>
+      <button class="sb-btn"        onclick="setSbPeriod('10',this)">10-Day</button>
     </div>
   </div>
   <div class="sb-scroll">
     <table class="sb-table">
       <thead><tr>
-        <th style="text-align:left">Tick</th>
+        <th style="text-align:left">Ticker</th>
         <th style="text-align:left">Name</th>
         <th class="sortable sort-active" id="sb-th-ir" onclick="sbSortClick()"
             style="text-align:center">IR&nbsp;<span class="sb-sort-arrow active" id="sb-arr">↓</span></th>
@@ -452,11 +453,11 @@ body {
   <!-- NW.1 — TOP BAR: BACK + SEARCH -->
   
   <!-- NW.2 — PAGE TITLE -->
-  <div class="page-title">New Wave ETFs</div>
+  <h1 class="page-title">New Wave ETFs</h1>
 
   <!-- NW.3 — MAIN HISTOGRAM -->
   <div class="histo-wrap">
-    <div class="section-title">New Wave ETFs — 90-Day Implied Risk Distribution</div>
+    <h2 class="section-title tdp-h">New Wave ETFs — 90-Day Implied Risk Distribution</h2>
     <div class="histo-svg-box">
       <svg id="mainHisto" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
     </div>
@@ -472,8 +473,8 @@ body {
         <div class="toggle-header">
           <span class="toggle-title">Robotics ETFs</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="rob" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="rob" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="rob" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="rob" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -498,8 +499,8 @@ body {
         <div class="toggle-header">
           <span class="toggle-title">Digital Economy ETFs</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="dig" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="dig" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="dig" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="dig" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -529,8 +530,8 @@ body {
         <div class="toggle-header">
           <span class="toggle-title">Sustainability ETFs</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="sus" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="sus" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="sus" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="sus" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -555,8 +556,8 @@ body {
         <div class="toggle-header">
           <span class="toggle-title">Future Living ETFs</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="fut" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="fut" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="fut" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="fut" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -582,11 +583,11 @@ body {
   <!-- NW.10 + NW.11 — FINX vs HEAL -->
   <div class="two-col">
     <div class="chart-wrap">
-      <div class="chart-title">FINX vs. HEAL — 90-Day IR</div>
+      <div class="chart-title">FINX vs. HEAL — 90-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-finx-heal-90"></canvas></div>
     </div>
     <div class="chart-wrap">
-      <div class="chart-title">FINX vs. HEAL — 10-Day IR</div>
+      <div class="chart-title">FINX vs. HEAL — 10-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-finx-heal-10"></canvas></div>
     </div>
   </div>
@@ -597,11 +598,11 @@ body {
   <!-- NW.13 + NW.14 — CTEC vs AQWA -->
   <div class="two-col">
     <div class="chart-wrap">
-      <div class="chart-title">CTEC vs. AQWA — 90-Day IR</div>
+      <div class="chart-title">CTEC vs. AQWA — 90-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-ctec-aqwa-90"></canvas></div>
     </div>
     <div class="chart-wrap">
-      <div class="chart-title">CTEC vs. AQWA — 10-Day IR</div>
+      <div class="chart-title">CTEC vs. AQWA — 10-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-ctec-aqwa-10"></canvas></div>
     </div>
   </div>
@@ -612,11 +613,11 @@ body {
   <!-- NW.16 + NW.17 — MLN vs AGNG -->
   <div class="two-col">
     <div class="chart-wrap">
-      <div class="chart-title">MLN vs. AGNG — 90-Day IR</div>
+      <div class="chart-title">MLN vs. AGNG — 90-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-mln-agng-90"></canvas></div>
     </div>
     <div class="chart-wrap">
-      <div class="chart-title">MLN vs. AGNG — 10-Day IR</div>
+      <div class="chart-title">MLN vs. AGNG — 10-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-mln-agng-10"></canvas></div>
     </div>
   </div>
@@ -627,11 +628,11 @@ body {
   <!-- NW.19 + NW.20 — KRMA vs SHE -->
   <div class="two-col">
     <div class="chart-wrap">
-      <div class="chart-title">KRMA vs. SHE — 90-Day IR</div>
+      <div class="chart-title">KRMA vs. SHE — 90-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-krma-she-90"></canvas></div>
     </div>
     <div class="chart-wrap">
-      <div class="chart-title">KRMA vs. SHE — 10-Day IR</div>
+      <div class="chart-title">KRMA vs. SHE — 10-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-krma-she-10"></canvas></div>
     </div>
   </div>
@@ -1126,7 +1127,7 @@ function buildHistogram() {
       slots[z][sl].forEach((sym, idx) => {
         const sy  = BY - (idx + 1) * SH + 2;
         const d   = ETF_MAP[sym];
-        const tip = `${sym} \u2014 ${ETF_NAMES[sym]||sym}  |  90-IR: ${irFmt(d?.ir_90||0)}  |  Zone ${z+1}`;
+        const tip = `${sym} \u2014 ${ETF_NAMES[sym]||sym}  |  90-Day Implied Risk: ${irFmt(d?.ir_90||0)}  |  Zone ${z+1}`;
         s += `<text x="${scx}" y="${sy}" text-anchor="middle" fill="${ZCL[z]}"
           font-family="Courier New,monospace" font-size="9" font-weight="bold"
           filter="url(#softglow)" cursor="pointer" data-tip="${tip}">${sym.slice(0,3)}</text>`;

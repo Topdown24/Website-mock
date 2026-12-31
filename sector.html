@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sector | Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Sector Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -37,7 +38,7 @@ a:hover{color:var(--text);text-decoration:underline}
 #slide-menu.open{left:0}
 .menu-close{position:absolute;top:12px;right:12px;background:none;border:none;color:var(--text-dim);font-size:20px;cursor:pointer}
 .menu-close:hover{color:var(--text)}
-.menu-section{font-size:9px;color:var(--text-dim);letter-spacing:.18em;text-transform:uppercase;margin:16px 0 7px}
+.menu-section{font-size:9px;color:var(--text-dim);letter-spacing:.18em;text-transform:none;margin:16px 0 7px}
 .menu-btn{display:block;width:100%;text-align:left;padding:8px 12px;margin-bottom:4px;border-radius:3px;border:1px solid var(--border);background:var(--panel-alt);color:var(--text);font-family:var(--font-ui);font-size:12px;cursor:pointer;text-decoration:none;transition:background .15s}
 .menu-btn:hover:not(.cur):not(.lock){background:var(--border-li);color:var(--text)}
 .menu-btn.cur{background:#040c15;color:var(--text-dim);border-color:var(--border);cursor:default}
@@ -55,7 +56,7 @@ a:hover{color:var(--text);text-decoration:underline}
 .t-search-wrap input::placeholder{color:var(--text-dim);font-size:11px;font-family:var(--font-ui)}
 .t-search-sub{font-size:9px;color:var(--text-dim);letter-spacing:.08em;font-family:var(--font-ui)}
 .t-boxes{display:flex;align-items:stretch;flex:1}
-.t-btn{flex:1;background:var(--panel);border:none;border-right:1px solid var(--border);color:var(--text);font-family:var(--font-head);font-size:15px;font-weight:700;letter-spacing:.05em;cursor:pointer;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;transition:background .15s,color .15s;text-transform:uppercase}
+.t-btn{flex:1;background:var(--panel);border:none;border-right:1px solid var(--border);color:var(--text);font-family:var(--font-head);font-size:15px;font-weight:700;letter-spacing:.05em;cursor:pointer;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;transition:background .15s,color .15s;text-transform:none}
 .t-btn:last-child{border-right:none}
 .t-btn:hover{background:var(--border-li);color:#fff}
 .t-btn .t2{font-family:var(--font-ui);font-size:9px;font-weight:400;color:var(--text-dim);letter-spacing:.08em;text-transform:none;margin-top:3px}
@@ -89,7 +90,7 @@ a:hover{color:var(--text);text-decoration:underline}
   border-bottom:1px solid var(--border);
   position:sticky;top:0;z-index:2;
   font-size:10px;font-family:var(--font-mono);
-  letter-spacing:.04em;text-transform:uppercase;
+  letter-spacing:.04em;text-transform:none;
   white-space:nowrap
 }
 .ir-table th.sortable{cursor:pointer;user-select:none}
@@ -209,7 +210,7 @@ a:hover{color:var(--text);text-decoration:underline}
 </div>
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="srch" placeholder="TICKER OR NAME" autocomplete="off" oninput="handleSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="srch" placeholder="Ticker or Name" autocomplete="off" oninput="handleSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('index_groups.html')">Index Groups<span class="tdp-t2">ETFs &amp; Indexes</span></button>
     <button class="tdp-tab" onclick="tdpGo('fin.html')">Finance ETFs<span class="tdp-t2">Financial Sector</span></button>
@@ -225,18 +226,18 @@ a:hover{color:var(--text);text-decoration:underline}
 
 <div id="pg">
   <!-- ── 4.7 LEFT SIDEBAR — LH Toggle ── -->
-  <aside id="sidebar">
+  <aside id="sidebar" class="tdp-side">
     <div class="sidebar-header">
       <span class="sidebar-title">Listed ETFs &amp; Indexes</span>
       <div class="sb-btn-row">
-        <button class="toggle-btn active" data-period="90" onclick="handleSB(this)">90 IR</button>
-        <button class="toggle-btn"        data-period="10" onclick="handleSB(this)">10 IR</button>
+        <button class="toggle-btn active" data-period="90" onclick="handleSB(this)">90-Day</button>
+        <button class="toggle-btn"        data-period="10" onclick="handleSB(this)">10-Day</button>
       </div>
     </div>
     <div class="sidebar-scroll">
       <table class="ir-table">
         <thead><tr>
-          <th style="text-align:left">Tick</th>
+          <th style="text-align:left">Ticker</th>
           <th style="text-align:left">Name</th>
           <th class="sortable sort-active col-ir" id="sb-hdr" onclick="sbFlip()">IR ↓</th>
           <th style="text-align:center">Zn</th>
@@ -258,7 +259,7 @@ a:hover{color:var(--text);text-decoration:underline}
 
     <!-- 4.8 Histogram — SVG width="100%", no wrapper, no slider -->
     <div class="histo-wrap">
-      <div class="section-title">Listed ETFs &amp; Indexes — 90-day Implied Risk Histogram</div>
+      <h1 class="section-title">Listed ETFs &amp; Indexes — 90-Day Implied Risk Histogram</h1>
       <div class="histo-svg-box">
         <svg id="mainHisto" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
       </div>
@@ -273,8 +274,8 @@ a:hover{color:var(--text);text-decoration:underline}
         <div class="toggle-header">
           <span class="toggle-title">S&amp;P Indexes and ETFs</span>
           <div class="toggle-btn-row">
-            <button class="toggle-btn active" data-group="sp" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="sp" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="sp" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="sp" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table"><table class="ir-table"><thead><tr>
@@ -290,8 +291,8 @@ a:hover{color:var(--text);text-decoration:underline}
         <div class="toggle-header">
           <span class="toggle-title">Nasdaq ETFs and Indexes</span>
           <div class="toggle-btn-row">
-            <button class="toggle-btn active" data-group="ndq" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="ndq" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="ndq" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="ndq" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table"><table class="ir-table"><thead><tr>
@@ -310,8 +311,8 @@ a:hover{color:var(--text);text-decoration:underline}
         <div class="toggle-header">
           <span class="toggle-title">NYSE Arca Indexes</span>
           <div class="toggle-btn-row">
-            <button class="toggle-btn active" data-group="nysa" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="nysa" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="nysa" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="nysa" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table"><table class="ir-table"><thead><tr>
@@ -327,8 +328,8 @@ a:hover{color:var(--text);text-decoration:underline}
         <div class="toggle-header">
           <span class="toggle-title">NYSE Intellidex ETFs</span>
           <div class="toggle-btn-row">
-            <button class="toggle-btn active" data-group="iidx" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="iidx" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="iidx" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="iidx" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table"><table class="ir-table"><thead><tr>
@@ -347,8 +348,8 @@ a:hover{color:var(--text);text-decoration:underline}
         <div class="toggle-header">
           <span class="toggle-title">Interest Rate ETFs and Indexes</span>
           <div class="toggle-btn-row">
-            <button class="toggle-btn active" data-group="irt" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="irt" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="irt" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="irt" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table"><table class="ir-table"><thead><tr>
@@ -364,8 +365,8 @@ a:hover{color:var(--text);text-decoration:underline}
         <div class="toggle-header">
           <span class="toggle-title">Commodity ETFs</span>
           <div class="toggle-btn-row">
-            <button class="toggle-btn active" data-group="cmd" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="cmd" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="cmd" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="cmd" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table"><table class="ir-table"><thead><tr>
@@ -412,7 +413,7 @@ a:hover{color:var(--text);text-decoration:underline}
     <!-- Row 6: 4.21 TNX vs IRX + 4.22 TLT vs SHV -->
     <div class="chart-row">
       <div class="chart-box">
-        <div class="chart-title">Long-term Interest Rates (TNX) vs. Short-term (IRX)</div>
+        <div class="chart-title">Long-Term Interest Rates (TNX) vs. Short-Term (IRX)</div>
         <div class="chart-key"><span class="key-bar">■ TNX (bar)</span><span class="key-line">— IRX (line)</span></div>
         <div class="chart-canvas-wrap"><canvas id="c421"></canvas></div>
       </div>
@@ -443,7 +444,7 @@ const RAW=[
   ['SPGM','MSCI Global Stock Market ETF'],['MXACW','MSCI ACWI Index'],
   ['VEA','FTSE Developed Markets ETF'],['VWO','FTSE Emerging Markets ETF'],
   ['VGK','FTSE Europe ETF'],['VPL','FTSE Pacific ETF'],['FLLA','FTSE Latin America ETF'],
-  ['SPX','S&P 500'],['MID','S&P Midcap 400'],['SML','S&P Smallcap 600'],
+  ['SPX','S&P 500'],['MID','S&P MidCap 400'],['SML','S&P SmallCap 600'],
   ['CBTX','CBOE Bitcoin US ETF Index'],['ZAX','ZAX Microcap'],
   ['CZA','ZAX Mid-Cap ETF'],['IWC','Micro Cap ETF'],['MGC','Mega Cap ETF'],
   ['SPTM','S&P Composite ETF'],['XOEF','S&P 500 ex-S&P 100 ETF'],
@@ -631,7 +632,7 @@ function buildHisto(){
     const gi=z*4+sl,scx=(BX+(gi+0.5)*SP).toFixed(1);
     [...slot].sort().forEach((sym,idx)=>{
       const d=DM[sym],ir=d?d.ir_90:0;
-      s+=`<text x="${scx}" y="${(BY-(idx+1)*SH+4).toFixed(1)}" text-anchor="middle" font-family="'Courier New',monospace" font-size="${SFS}" font-weight="bold" fill="${ZCL[z]}" filter="url(#sg)" cursor="pointer" data-tip="${sym} — ${d?d.name:''} | 90-IR: ${irs(ir)} | Zone ${z+1}" class="hst">${sym.slice(0,3)}</text>`;
+      s+=`<text x="${scx}" y="${(BY-(idx+1)*SH+4).toFixed(1)}" text-anchor="middle" font-family="'Courier New',monospace" font-size="${SFS}" font-weight="bold" fill="${ZCL[z]}" filter="url(#sg)" cursor="pointer" data-tip="${sym} — ${d?d.name:''} | 90-Day Implied Risk: ${irs(ir)} | Zone ${z+1}" class="hst">${sym.slice(0,3)}</text>`;
     });
   }));
   oobL.forEach((sym,i)=>s+=`<text x="${(OW/2).toFixed(1)}" y="${(BY-(i+1)*SH+4).toFixed(1)}" text-anchor="middle" font-family="'Courier New',monospace" font-size="${SFS}" font-weight="bold" fill="${ZCL[0]}">${sym.slice(0,3)}</text>`);

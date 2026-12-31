@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IV Indexes — Top Down Trading (pg. 40)</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Implied Volatility Indexes Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -98,7 +99,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
   font-weight: 700;
   color: var(--txt);
   letter-spacing: .07em;
-  text-transform: uppercase;
+  text-transform:none;
 }
 .page-tag { color: var(--accent); margin-right: 10px; font-size: 13px; opacity: .7; }
 
@@ -158,7 +159,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
   top: 0;
   font-size: 10px;
   letter-spacing: .04em;
-  text-transform: uppercase;
+  text-transform:none;
   white-space: nowrap;
   z-index: 1;
 }
@@ -228,7 +229,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
   font-weight: 700;
   color: var(--txt);
   letter-spacing: .06em;
-  text-transform: uppercase;
+  text-transform:none;
   background: var(--panel-alt);
 }
 
@@ -271,7 +272,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('options.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('options.html')">Options</button>
     <button class="tdp-tab" onclick="tdpGo('buywrites.html')">Buy/Writes</button>
@@ -281,9 +282,9 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
 
 <!-- PAGE TITLE -->
 <div class="page-title-bar">
-  <div class="page-title">
+  <h1 class="page-title">
 Implied Volatility Indexes
-  </div>
+  </h1>
 </div>
 
 <!-- MAIN BODY -->
@@ -294,14 +295,14 @@ Implied Volatility Indexes
     <div class="lh-hdr">
       <div class="lh-title">IV Indexes</div>
       <div class="lh-btns">
-        <button class="lh-btn active" data-period="90" onclick="lhPeriod(this)">90 IR</button>
-        <button class="lh-btn"        data-period="10" onclick="lhPeriod(this)">10 IR</button>
+        <button class="lh-btn active" data-period="90" onclick="lhPeriod(this)">90-Day</button>
+        <button class="lh-btn"        data-period="10" onclick="lhPeriod(this)">10-Day</button>
       </div>
     </div>
     <div class="lh-scroll">
       <table class="lh-table">
         <thead><tr>
-          <th>Tick</th>
+          <th>Ticker</th>
           <th>Name</th>
           <th class="sortable sort-active" id="lh-th-ir" onclick="lhSort()" style="text-align:center">
             IR <span class="sort-arrow active" id="lh-arr">↓</span>
@@ -334,14 +335,14 @@ Implied Volatility Indexes
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">GOOG vs GOOG VIX</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-goog-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">GOOG vs GOOG VIX</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-goog-10"></canvas></div></div>
       </div>
@@ -352,14 +353,14 @@ Implied Volatility Indexes
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">GS vs GS VIX</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-gs-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">GS vs GS VIX</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-gs-10"></canvas></div></div>
       </div>
@@ -370,14 +371,14 @@ Implied Volatility Indexes
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">AAPL vs AAPL VIX</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-aapl-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">AAPL vs AAPL VIX</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-aapl-10"></canvas></div></div>
       </div>
@@ -388,14 +389,14 @@ Implied Volatility Indexes
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">AMZN vs AMZN VIX</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-amzn-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">AMZN vs AMZN VIX</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-amzn-10"></canvas></div></div>
       </div>
@@ -406,14 +407,14 @@ Implied Volatility Indexes
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">IBM vs IBM VIX</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-ibm-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">IBM vs IBM VIX</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-ibm-10"></canvas></div></div>
       </div>
@@ -449,7 +450,7 @@ const LH_DATA = [
   { symbol:'VXAP', name:'Apple VIX',                    ir_90:-33,  ir_10:-28  },
   { symbol:'VXAZ', name:'Amazon VIX',                   ir_90:-55,  ir_10:-62  },
   { symbol:'VXIB', name:'IBM VIX',                      ir_90:  5,  ir_10: 11  },
-  { symbol:'VXN',  name:'NASDAQ 100 Volatility (30d)',  ir_90: 32,  ir_10: 28  },
+  { symbol:'VXN',  name:'Nasdaq 100 Volatility (30d)',  ir_90: 32,  ir_10: 28  },
   { symbol:'LTV',  name:'S&P 500 Left Tail Vol (10d)', ir_90:-80,  ir_10:-75  },
 ];
 
@@ -539,7 +540,7 @@ function buildHistogram(){
   LH_DATA.forEach(d=>{
     const ir  = d.ir_90;
     const sym3 = d.symbol.slice(0,3);
-    const tip  = `${d.symbol} — ${d.name}  |  90-IR: ${irFmt(ir)}  |  Zone ${irToZone(ir)}`;
+    const tip  = `${d.symbol} — ${d.name}  |  90-Day Implied Risk: ${irFmt(ir)}  |  Zone ${irToZone(ir)}`;
     if(ir>=99){ oobL.push({sym3, tip}); return; }
     if(ir<=-99){ oobR.push({sym3, tip}); return; }
     const si = getSlotIdx(ir);
@@ -879,20 +880,20 @@ window.addEventListener('DOMContentLoaded', () => {
   buildHistogram();
 
   // GOOG / VXGO
-  makeCombo('c-goog-90', GOOG_90_bar,  VXGO_90_line, 'GOOG 90 IR', 'VXGO 90 IR');
-  makeCombo('c-goog-10', GOOG_10_bar,  VXGO_10_line, 'GOOG 10 IR', 'VXGO 10 IR');
+  makeCombo('c-goog-90', GOOG_90_bar,  VXGO_90_line, 'GOOG 90-Day Implied Risk', 'VXGO 90-Day Implied Risk');
+  makeCombo('c-goog-10', GOOG_10_bar,  VXGO_10_line, 'GOOG 10-Day Implied Risk', 'VXGO 10-Day Implied Risk');
   // GS / VXGS
-  makeCombo('c-gs-90',   GS_90_bar,    VXGS_90_line, 'GS 90 IR',   'VXGS 90 IR');
-  makeCombo('c-gs-10',   GS_10_bar,    VXGS_10_line, 'GS 10 IR',   'VXGS 10 IR');
+  makeCombo('c-gs-90',   GS_90_bar,    VXGS_90_line, 'GS 90-Day Implied Risk',   'VXGS 90-Day Implied Risk');
+  makeCombo('c-gs-10',   GS_10_bar,    VXGS_10_line, 'GS 10-Day Implied Risk',   'VXGS 10-Day Implied Risk');
   // AAPL / VXAP
-  makeCombo('c-aapl-90', AAPL_90_bar,  VXAP_90_line, 'AAPL 90 IR', 'VXAP 90 IR');
-  makeCombo('c-aapl-10', AAPL_10_bar,  VXAP_10_line, 'AAPL 10 IR', 'VXAP 10 IR');
+  makeCombo('c-aapl-90', AAPL_90_bar,  VXAP_90_line, 'AAPL 90-Day Implied Risk', 'VXAP 90-Day Implied Risk');
+  makeCombo('c-aapl-10', AAPL_10_bar,  VXAP_10_line, 'AAPL 10-Day Implied Risk', 'VXAP 10-Day Implied Risk');
   // AMZN / VXAZ
-  makeCombo('c-amzn-90', AMZN_90_bar,  VXAZ_90_line, 'AMZN 90 IR', 'VXAZ 90 IR');
-  makeCombo('c-amzn-10', AMZN_10_bar,  VXAZ_10_line, 'AMZN 10 IR', 'VXAZ 10 IR');
+  makeCombo('c-amzn-90', AMZN_90_bar,  VXAZ_90_line, 'AMZN 90-Day Implied Risk', 'VXAZ 90-Day Implied Risk');
+  makeCombo('c-amzn-10', AMZN_10_bar,  VXAZ_10_line, 'AMZN 10-Day Implied Risk', 'VXAZ 10-Day Implied Risk');
   // IBM / VXIB  (Vol.15 typo corrected: VXIB 10 IR for both)
-  makeCombo('c-ibm-90',  IBM_90_bar,   VXIB_90_line, 'IBM 90 IR',  'VXIB 90 IR');
-  makeCombo('c-ibm-10',  IBM_10_bar,   VXIB_10_line, 'IBM 10 IR',  'VXIB 10 IR');
+  makeCombo('c-ibm-90',  IBM_90_bar,   VXIB_90_line, 'IBM 90-Day Implied Risk',  'VXIB 90-Day Implied Risk');
+  makeCombo('c-ibm-10',  IBM_10_bar,   VXIB_10_line, 'IBM 10-Day Implied Risk',  'VXIB 10-Day Implied Risk');
 });
 </script>
 <script src="demo-search.js"></script>

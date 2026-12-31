@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Financial Instrument ETFs — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Financial Instrument ETFs Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -56,7 +57,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
   font-family:'Courier New',monospace;font-size:11px}
 .lh-table th{background:#0a1420;color:#5a7a9a;padding:4px 6px;
   text-align:left;border-bottom:1px solid #1a2d44;position:sticky;top:0;
-  font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap}
 .lh-table th.sortable{cursor:pointer;user-select:none}
 .lh-table th.sortable:hover{color:#ddeeff}
 .lh-table th.sort-active{color:#3090d8}
@@ -131,7 +132,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
   font-family:'Courier New',monospace;font-size:11px}
 .ir-table th{background:#0d1829;color:#5a7a9a;padding:4px 6px;text-align:left;
   border-bottom:1px solid #1a2d44;position:sticky;top:0;
-  font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap}
 .ir-table th.sortable{cursor:pointer;user-select:none}
 .ir-table th.sortable:hover{color:#ddeeff}
 .ir-table th.sort-active{color:#3090d8}
@@ -170,7 +171,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('market.html','go')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
   </div>
 </div>
@@ -183,14 +184,14 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
     <div class="sb-head">
       <div class="sb-title">Financial Instrument ETFs</div>
       <div class="sb-btns">
-        <button class="per-btn active" data-group="lh" data-period="90" onclick="handleLHPeriod(this)">90 IR</button>
-        <button class="per-btn"        data-group="lh" data-period="10" onclick="handleLHPeriod(this)">10 IR</button>
+        <button class="per-btn active" data-group="lh" data-period="90" onclick="handleLHPeriod(this)">90-Day</button>
+        <button class="per-btn"        data-group="lh" data-period="10" onclick="handleLHPeriod(this)">10-Day</button>
       </div>
     </div>
     <div class="sb-scroll">
       <table class="lh-table">
         <thead><tr>
-          <th style="text-align:left">Tick</th>
+          <th style="text-align:left">Ticker</th>
           <th style="text-align:left">Name</th>
           <th class="sortable sort-active" id="lh-th-ir" onclick="handleLHSort()" style="text-align:center">IR <span class="sort-arrow active" id="lh-arr-ir">↓</span></th>
           <th style="text-align:center">Zn</th>
@@ -205,7 +206,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
 
     <!-- FIN.2 PAGE TITLE -->
     <div class="page-title-block">
-      <div class="page-title">Financial Instrument ETFs</div>
+      <h1 class="page-title">Financial Instrument ETFs</h1>
       <div class="page-sub">ETFs that feature financial instruments, such as bonds, currencies and cryptos</div>
     </div>
 
@@ -248,8 +249,8 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
           <div class="toggle-header">
             <span class="toggle-title">Gov't Bond ETFs</span>
             <div class="toggle-btns">
-              <button class="toggle-btn active" data-group="govb" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-              <button class="toggle-btn"        data-group="govb" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+              <button class="toggle-btn active" data-group="govb" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+              <button class="toggle-btn"        data-group="govb" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
             </div>
           </div>
           <div class="scroll-table">
@@ -273,8 +274,8 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
           <div class="toggle-header">
             <span class="toggle-title">Corp / Muni Bond ETFs</span>
             <div class="toggle-btns">
-              <button class="toggle-btn active" data-group="corp" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-              <button class="toggle-btn"        data-group="corp" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+              <button class="toggle-btn active" data-group="corp" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+              <button class="toggle-btn"        data-group="corp" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
             </div>
           </div>
           <div class="scroll-table">
@@ -310,8 +311,8 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
           <div class="toggle-header">
             <span class="toggle-title">Crypto ETFs</span>
             <div class="toggle-btns">
-              <button class="toggle-btn active" data-group="cryp" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-              <button class="toggle-btn"        data-group="cryp" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+              <button class="toggle-btn active" data-group="cryp" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+              <button class="toggle-btn"        data-group="cryp" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
             </div>
           </div>
           <div class="scroll-table">
@@ -335,8 +336,8 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow
           <div class="toggle-header">
             <span class="toggle-title">Currency ETFs</span>
             <div class="toggle-btns">
-              <button class="toggle-btn active" data-group="curr" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-              <button class="toggle-btn"        data-group="curr" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+              <button class="toggle-btn active" data-group="curr" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+              <button class="toggle-btn"        data-group="curr" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
             </div>
           </div>
           <div class="scroll-table">
@@ -720,7 +721,7 @@ function buildHistogram(svgId, data){
         const sy=BY-((idx+1)*SH)+(SH*0.75);
         const abbr=sym.slice(0,3);
         const d=DM[sym];
-        const tip=d?`${sym} — ${d.name} | 90-IR: ${irFmt(d.ir90)} | Zone ${irToZone(d.ir90)}`:'';
+        const tip=d?`${sym} — ${d.name} | 90-Day Implied Risk: ${irFmt(d.ir90)} | Zone ${irToZone(d.ir90)}`:'';
         s+=`<text x="${scx}" y="${sy}" text-anchor="middle" font-family="'Courier New',monospace" font-size="${SFS}" font-weight="700" fill="${ZCL[zi]}" filter="url(#softglow)" cursor="pointer" data-tip="${tip}">${abbr}</text>`;
       });
     });

@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Portfolio — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>My Portfolio Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -39,7 +40,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
   background: var(--panel); border: 1px solid var(--border-lite);
   color: var(--dim); font-family: 'Rajdhani', sans-serif;
   font-size: 12px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; cursor: pointer; transition: all .15s;
+  text-transform:none; cursor: pointer; transition: all .15s;
   white-space: nowrap; display: inline-flex; align-items: center;
 }
 .nav-btn:hover { border-color: var(--accent); color: var(--text); }
@@ -63,12 +64,12 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 
 /* Portfolio Name */
 .pf-name-bar { text-align: center; padding: 11px 16px 8px; background: var(--panel-alt); border-bottom: 1px solid var(--border); }
-.pf-name-text { font-size: 20px; font-weight: 700; color: var(--gold); letter-spacing: .08em; text-transform: uppercase; }
+.pf-name-text { font-size: 20px; font-weight: 700; color: var(--gold); letter-spacing: .08em; text-transform:none; }
 
 /* Section bars */
 .section-bar { padding: 8px 16px 7px; border-top: 1px solid var(--border-lite); border-bottom: 1px solid var(--border-lite); background: var(--panel-alt); margin-top: 12px; }
 .section-bar.first { margin-top: 0; }
-.section-heading-text { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; text-decoration-color: var(--border-lite); text-underline-offset: 4px; }
+.section-heading-text { font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: .06em; text-transform:none; text-decoration: underline; text-decoration-color: var(--border-lite); text-underline-offset: 4px; }
 
 /* ══ MARKET SECTION ══ */
 .market-section { padding: 10px 16px 0; }
@@ -87,7 +88,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 .pt-scroll::-webkit-scrollbar-track { background: #08111e; }
 .pt-scroll::-webkit-scrollbar-thumb { background: #243c58; border-radius: 2px; }
 .pt-table { width: 100%; border-collapse: collapse; font-family: 'Courier New', monospace; font-size: 11px; }
-.pt-table th { background: var(--panel-alt); color: var(--dim); padding: 3px 5px; border-bottom: 1px solid var(--border); position: sticky; top: 0; font-size: 9px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.pt-table th { background: var(--panel-alt); color: var(--dim); padding: 3px 5px; border-bottom: 1px solid var(--border); position: sticky; top: 0; font-size: 9px; letter-spacing: .04em; text-transform:none; white-space: nowrap; }
 .pt-table th.sortable { cursor: pointer; user-select: none; }
 .pt-table th.sortable:hover { color: var(--text); }
 .pt-table th.sort-active { color: var(--accent); }
@@ -145,7 +146,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 .buy-btn, .sell-btn {
   flex: 1; padding: 6px 0;
   font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700;
-  letter-spacing: .06em; text-transform: uppercase; cursor: pointer; border: none;
+  letter-spacing: .06em; text-transform:none; cursor: pointer; border: none;
   transition: all .15s; text-align: center;
 }
 /* Research state: Buy green, Sell dim */
@@ -203,7 +204,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
 </div>
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off" oninput="handleSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off" oninput="handleSearch(this.value)"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('tracker.html')">Portfolio Tracker</button>
     <button class="tdp-tab" onclick="tdpGo('choices.html')">Portfolio Choices</button>
@@ -227,16 +228,16 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
       <!-- Personal Toggle -->
       <div class="personal-toggle">
         <div class="pt-head">
-          <div class="pt-title">Personal Portfolio Rankings</div>
+          <h1 class="pt-title">Personal Portfolio Rankings</h1>
           <div class="pt-btns">
-            <button class="pt-btn active" data-period="90" onclick="handlePtToggle(this)">90 IR</button>
-            <button class="pt-btn"        data-period="10" onclick="handlePtToggle(this)">10 IR</button>
+            <button class="pt-btn active" data-period="90" onclick="handlePtToggle(this)">90-Day</button>
+            <button class="pt-btn"        data-period="10" onclick="handlePtToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="pt-scroll">
           <table class="pt-table">
             <thead><tr>
-              <th style="text-align:left">Tick</th>
+              <th style="text-align:left">Ticker</th>
               <th class="sortable sort-active" id="pt-th-ir" onclick="handlePtSort()" style="text-align:center">
                 IR <span class="sort-arrow active" id="pt-arr">↓</span>
               </th>
@@ -257,7 +258,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
         </div>
         <div class="comment-quote-box">
           <div class="comment-text">
-            Your portfolio is showing an average IR of +14, placing the aggregate in Zone 3 — slightly oversold territory.
+            Your portfolio is showing an average Implied Risk of +14, placing the aggregate in Zone 3 — slightly oversold territory.
             The bond position (TLT) remains the strongest contributor at +71, while energy (XOM) continues to weigh at −42.
             Watch for reversion candidates as TSLA and AAPL press deeper into Zone 2 and begin to cycle back toward the mean.
           </div>
@@ -580,7 +581,7 @@ function buildHistogram() {
       const fill   = isStockIssue?'#ffffff':ZCL[z];
       const filter = isStockIssue?'url(#hW)':'url(#hS)';
       const fw     = d.bold?'bold':'normal';
-      const tip    = `${d.sym}  |  90-IR: ${irFmt(d.ir)}  |  Zone ${irToZone(d.ir)}`;
+      const tip    = `${d.sym}  |  90-Day Implied Risk: ${irFmt(d.ir)}  |  Zone ${irToZone(d.ir)}`;
       mk+=`<text x="${scx}" y="${sy}" text-anchor="middle" font-family="'Courier New',monospace" font-size="${SFS}" font-weight="${fw}" fill="${fill}" filter="${filter}" cursor="pointer" data-tip="${tip}">${d.sym.slice(0,3)}</text>`;
     });
   }
@@ -696,10 +697,10 @@ function buildSectorCards() {
         <div class="cc-head">${symName(sym)} (${sym})</div>
         <div class="cc-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
         <div class="cc-cv"><canvas id="${cid}"></canvas></div>
-        <div class="cc-key">Key: bar — 90-day IR &nbsp;·&nbsp; line — 10-day IR</div>
+        <div class="cc-key">Key: bar — 90-Day Implied Risk &nbsp;·&nbsp; line — 10-Day Implied Risk</div>
         <div class="cc-ir">
-          <span><span class="ir-lbl">90-day IR:</span> <span class="${ir90cls}">${irFmt(ir.r90)}</span></span>
-          <span><span class="ir-lbl">10-day IR:</span> <span class="${ir10cls}">${irFmt(ir.r10)}</span></span>
+          <span><span class="ir-lbl">90-Day Implied Risk:</span> <span class="${ir90cls}">${irFmt(ir.r90)}</span></span>
+          <span><span class="ir-lbl">10-Day Implied Risk:</span> <span class="${ir10cls}">${irFmt(ir.r10)}</span></span>
         </div>
       </div>`;
     });
@@ -770,10 +771,10 @@ function buildStockCards() {
           <div class="cc-head">${symName(sym)} (${sym})</div>
           <div class="cc-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
           <div class="cc-cv"><canvas id="${cid}"></canvas></div>
-          <div class="cc-key">Key: bar — 90-day IR &nbsp;·&nbsp; line — 10-day IR</div>
+          <div class="cc-key">Key: bar — 90-Day Implied Risk &nbsp;·&nbsp; line — 10-Day Implied Risk</div>
           <div class="cc-ir">
-            <span><span class="ir-lbl">90-day IR:</span> <span class="${ir90cls}">${irFmt(ir.r90)}</span></span>
-            <span><span class="ir-lbl">10-day IR:</span> <span class="${ir10cls}">${irFmt(ir.r10)}</span></span>
+            <span><span class="ir-lbl">90-Day Implied Risk:</span> <span class="${ir90cls}">${irFmt(ir.r90)}</span></span>
+            <span><span class="ir-lbl">10-Day Implied Risk:</span> <span class="${ir10cls}">${irFmt(ir.r10)}</span></span>
           </div>
           ${priceRow}
           <div class="cc-btns">
@@ -852,7 +853,7 @@ function buyIssue(sym) {
   saveTracker(TRACKER);
 
   updateCardState(sym, 'tracking');
-  alert(`${sym} added to your Portfolio Tracker.\n\nBuy price and IR data will be recorded at today's closing price after 4:30 PM EST.`);
+  alert(`${sym} added to your Portfolio Tracker.\n\nBuy price and Implied Risk data will be recorded at today's closing price after 4:30 PM EST.`);
 }
 
 /* ════════════════════════════════════════════════════════════
@@ -885,7 +886,7 @@ function sellIssue(sym) {
     ``,
     `Entry date:  ${buyDateFmt}`,
     `Days held:   ${days}`,
-    `Buy 90 IR:   ${irFmt(position.buyIr90)}  →  Current: ${irFmt(currIr90)}`,
+    `Buy 90-Day Implied Risk:   ${irFmt(position.buyIr90)}  →  Current: ${irFmt(currIr90)}`,
     ``,
     `Confirm Sell?`,
     ``,

@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Top Down Trading | World ETFs & Indexes (pg. 33)</title>
+<title>World ETFs and Indexes Implied Risk | Top Down Trading</title>
 <!--
 ════════════════════════════════════════════════════════════════
 WORLD ETFs & INDEXES — pg. 33  |  Static Page: World
@@ -131,7 +131,7 @@ body {
 .lh-table th {
     background: var(--panel-alt); color: var(--muted); padding: 4px 6px;
     text-align: left; border-bottom: 1px solid var(--border);
-    font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+    font-size: 10px; letter-spacing: .04em; text-transform:none;
     white-space: nowrap; position: sticky; top: 0; z-index: 2;
 }
 .lh-table th.sortable { cursor: pointer; user-select: none; }
@@ -188,7 +188,7 @@ body {
 .ir-table th {
     background: var(--panel); color: var(--muted); padding: 4px 6px; text-align: left;
     border-bottom: 1px solid var(--border); position: sticky; top: 0;
-    font-size: 10px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+    font-size: 10px; letter-spacing: .04em; text-transform:none; white-space: nowrap;
 }
 .ir-table th.sortable { cursor: pointer; user-select: none; }
 .ir-table th.sortable:hover { color: var(--text); }
@@ -256,7 +256,7 @@ body {
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('market.html','go')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeydown="if(event.key==='Enter'){handleSearch()}"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="Ticker or Name" autocomplete="off" onkeydown="if(event.key==='Enter'){handleSearch()}"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
   </div>
 </div>
@@ -283,14 +283,14 @@ body {
         <div class="sb-header">
             <div class="sb-title">World ETFs &amp; Indexes</div>
             <div class="sb-period-btns">
-                <button class="toggle-btn active" data-period="90" onclick="handleLHPeriod(this)">90 IR</button>
-                <button class="toggle-btn"        data-period="10" onclick="handleLHPeriod(this)">10 IR</button>
+                <button class="toggle-btn active" data-period="90" onclick="handleLHPeriod(this)">90-Day</button>
+                <button class="toggle-btn"        data-period="10" onclick="handleLHPeriod(this)">10-Day</button>
             </div>
         </div>
         <div class="sidebar-scroll">
             <table class="lh-table">
                 <thead><tr>
-                    <th style="text-align:left">Tick</th>
+                    <th style="text-align:left">Ticker</th>
                     <th class="sortable sort-active" id="lh-th-ir" onclick="handleLHSort()" style="text-align:center">IR <span class="sort-arrow active" id="lh-arr">↓</span></th>
                     <th style="text-align:center">Zn</th>
                 </tr></thead>
@@ -306,7 +306,7 @@ body {
 
         <!-- WLD.4: HISTOGRAM -->
         <div class="histo-wrap">
-            <div class="section-title">World ETFs and Indexes — 90-day Implied Risk Histogram</div>
+            <div class="section-title">World ETFs and Indexes — 90-Day Implied Risk Histogram</div>
             <div class="histo-svg-box">
                 <!-- NEVER set height attr — viewBox + width=100% only -->
                 <svg id="mainHisto" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
@@ -315,7 +315,7 @@ body {
                 World ETFs Daily Comment: Asian and emerging-market ETFs are broadly clustered
                 in Zones 2–3, reflecting recent price weakness relative to 90-day trend lines.
                 European ETFs show wider dispersion, with select country ETFs extending into
-                Zone 1 oversold territory. Latin American names lead in positive IR readings,
+                Zone 1 oversold territory. Latin American names lead in positive Implied Risk readings,
                 suggesting the deepest mean-reversion potential among world equity categories.
             </div>
         </div>
@@ -326,8 +326,8 @@ body {
                 <div class="toggle-header">
                     <span class="toggle-title">China / India</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="chinaindia" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="chinaindia" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="chinaindia" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="chinaindia" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-table"><table class="ir-table">
@@ -344,8 +344,8 @@ body {
                 <div class="toggle-header">
                     <span class="toggle-title">Asia</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="asia" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="asia" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="asia" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="asia" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-table"><table class="ir-table">
@@ -366,8 +366,8 @@ body {
                 <div class="toggle-header">
                     <span class="toggle-title">US Allies</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="usallies" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="usallies" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="usallies" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="usallies" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-table"><table class="ir-table">
@@ -384,8 +384,8 @@ body {
                 <div class="toggle-header">
                     <span class="toggle-title">Europe</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="europe" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="europe" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="europe" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="europe" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-table"><table class="ir-table">
@@ -406,8 +406,8 @@ body {
                 <div class="toggle-header">
                     <span class="toggle-title">Latin America</span>
                     <div class="toggle-btns">
-                        <button class="toggle-btn active" data-group="latam" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-                        <button class="toggle-btn"        data-group="latam" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+                        <button class="toggle-btn active" data-group="latam" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+                        <button class="toggle-btn"        data-group="latam" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
                     </div>
                 </div>
                 <div class="scroll-table"><table class="ir-table">
@@ -706,7 +706,7 @@ function buildHistogram() {
     const oobL=[], oobR=[];
     DATA.world.forEach(r => {
         const sl=irToSlot(r.ir_90), z=irToZone(r.ir_90);
-        const tip=`${r.symbol} \u2014 ${r.name}  |  90-IR: ${irFmt(r.ir_90)}  |  Zone ${z}`;
+        const tip=`${r.symbol} \u2014 ${r.name}  |  90-Day Implied Risk: ${irFmt(r.ir_90)}  |  Zone ${z}`;
         const e={sym:r.symbol, tip};
         if (sl==='L') oobL.push(e);
         else if (sl==='R') oobR.push(e);

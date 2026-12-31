@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Options — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Options Strategies by Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -59,7 +60,7 @@ body{
   font-size:13px;
   font-weight:600;
   letter-spacing:.05em;
-  text-transform:uppercase;
+  text-transform:none;
   cursor:pointer;
   transition:all .15s;
   line-height:1.2;
@@ -138,13 +139,13 @@ body{
   display:flex;align-items:center;justify-content:space-between;
   flex-shrink:0;
 }
-.menu-hdr span{font-weight:700;font-size:12px;color:var(--text);letter-spacing:.08em;text-transform:uppercase;}
+.menu-hdr span{font-weight:700;font-size:12px;color:var(--text);letter-spacing:.08em;text-transform:none;}
 .menu-close{background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer;padding:0 2px;line-height:1;}
 .menu-close:hover{color:var(--text);}
 
 .menu-sec{padding:8px 12px 4px;}
 .menu-sec-title{
-  font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;
+  font-size:8.5px;letter-spacing:.12em;text-transform:none;
   color:var(--dim);margin-bottom:5px;
   border-bottom:1px solid var(--border);padding-bottom:3px;
 }
@@ -158,7 +159,7 @@ body{
 .menu-badge{
   font-size:8px;padding:1px 5px;border-radius:2px;
   background:rgba(240,165,0,0.15);color:var(--gold);
-  letter-spacing:.05em;text-transform:uppercase;
+  letter-spacing:.05em;text-transform:none;
 }
 
 /* ── Main Body ──────────────────────────────────────────────────────────────── */
@@ -177,7 +178,7 @@ body{
   font-family:'Rajdhani',sans-serif;
   font-size:17px;font-weight:700;
   color:var(--text);
-  letter-spacing:.07em;text-transform:uppercase;
+  letter-spacing:.07em;text-transform:none;
   margin:10px 0 10px;
   border-bottom:1px solid var(--border);
   padding-bottom:7px;
@@ -235,7 +236,7 @@ svg{display:block;width:100%;}
 .ir-table th{
   background:var(--panel);color:var(--dim);padding:4px 6px;text-align:left;
   border-bottom:1px solid var(--border);position:sticky;top:0;
-  font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+  font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap;
 }
 .ir-table th.sortable{cursor:pointer;user-select:none;}
 .ir-table th.sortable:hover{color:var(--text);}
@@ -302,7 +303,7 @@ svg{display:block;width:100%;}
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('front.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('buywrites.html')">Buy/Writes</button>
     <button class="tdp-tab" onclick="tdpGo('optstrat.html')">Option Strategy<span class="tdp-t2">Indexes</span></button>
@@ -316,7 +317,7 @@ svg{display:block;width:100%;}
 <div class="main-body">
 
   <!-- ─── SECTION 1: OPTIONS STRATEGIES AND TIPS ─────────────────────────── -->
-  <div class="page-section-title">Options Strategies and Tips</div><!-- 11.4 -->
+  <h1 class="page-section-title">Options Strategies and Tips</h1><!-- 11.4 -->
 
   <!-- 11.5 — Option Strategy Spectrum -->
   <div class="histo-wrap">
@@ -345,8 +346,8 @@ svg{display:block;width:100%;}
           <span class="sub-line">Buy Call</span>
         </div>
         <div class="toggle-btns">
-          <button class="toggle-btn active" data-group="bc" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-          <button class="toggle-btn"        data-group="bc" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+          <button class="toggle-btn active" data-group="bc" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+          <button class="toggle-btn"        data-group="bc" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
         </div>
       </div>
       <div class="scroll-table">
@@ -370,8 +371,8 @@ svg{display:block;width:100%;}
           <span class="sub-line">Buy Put</span>
         </div>
         <div class="toggle-btns">
-          <button class="toggle-btn active" data-group="bp" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-          <button class="toggle-btn"        data-group="bp" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+          <button class="toggle-btn active" data-group="bp" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+          <button class="toggle-btn"        data-group="bp" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
         </div>
       </div>
       <div class="scroll-table">
@@ -407,8 +408,8 @@ svg{display:block;width:100%;}
       <div class="toggle-header">
         <div class="toggle-title">Implied Volatility Indexes</div>
         <div class="toggle-btns">
-          <button class="toggle-btn active" data-group="iv" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-          <button class="toggle-btn"        data-group="iv" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+          <button class="toggle-btn active" data-group="iv" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+          <button class="toggle-btn"        data-group="iv" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
         </div>
       </div>
       <div class="scroll-table">
@@ -507,9 +508,9 @@ function buildSpectrum(pcValue) {
   s+=`<rect x="${xColR}" y="0" width="${COL_W}" height="${H}" fill="rgba(232,53,53,0.055)"/>`;
 
   // Column header labels
-  s+=lbl(BX+COL_W/2,34,['BULLISH'],BULL,15,'Trebuchet MS,sans-serif');
-  s+=lbl(BCX,        34,['NEUTRAL'],NEUT,15,'Trebuchet MS,sans-serif');
-  s+=lbl(xColR+COL_W/2,34,['BEARISH'],BEAR,15,'Trebuchet MS,sans-serif');
+  s+=lbl(BX+COL_W/2,34,['Bullish'],BULL,15,'Trebuchet MS,sans-serif');
+  s+=lbl(BCX,        34,['Neutral'],NEUT,15,'Trebuchet MS,sans-serif');
+  s+=lbl(xColR+COL_W/2,34,['Bearish'],BEAR,15,'Trebuchet MS,sans-serif');
 
   // Outer frame
   s+=`<rect x="${BX}" y="${TM}" width="${BW}" height="${BY-TM}"
@@ -531,7 +532,7 @@ function buildSpectrum(pcValue) {
       stroke="rgba(255,255,255,0.18)" stroke-width="1"/>`;
   });
 
-  // Neutral center split (BULL/BEAR SPREADS row only)
+  // Neutral center split (BULL/BEAR Spreads row only)
   s+=`<line x1="${BCX}" y1="${YD[0]}" x2="${BCX}" y2="${YD[1]}"
     stroke="rgba(255,255,255,0.18)" stroke-width="1"/>`;
 
@@ -548,38 +549,38 @@ function buildSpectrum(pcValue) {
     stroke="rgba(255,255,255,0.35)" stroke-width="1"/>`;
 
   // ── Strategy labels ─────────────────────────────────────────────────────
-  // Row 0: WRITE STRADDLES OR COMBINATIONS (peak → YD[0])
-  s+=lbl(BCX,rowMid(0),['WRITE','STRADDLES','OR','COMBINATIONS'],NEUT,11);
+  // Row 0: WRITE Straddles OR Combinations (peak → YD[0])
+  s+=lbl(BCX,rowMid(0),['Write','Straddles','or','Combinations'],NEUT,11);
 
-  // Row 1: BULL SPREADS | BEAR SPREADS
+  // Row 1: BULL Spreads | BEAR Spreads
   // Bull = Zone 2 sage green (#88cc44), Bear = Zone 5 amber yellow (#ddcc00)
   const[xl1,xr1]=XB[0];
-  s+=lbl((xl1+BCX)/2, rowMid(1),['BULL','SPREADS'],'#88cc44',11);
-  s+=lbl((BCX+xr1)/2, rowMid(1),['BEAR','SPREADS'],'#ddcc00',11);
+  s+=lbl((xl1+BCX)/2, rowMid(1),['Bull','Spreads'],'#88cc44',11);
+  s+=lbl((BCX+xr1)/2, rowMid(1),['Bear','Spreads'],'#ddcc00',11);
 
-  // Row 2: BUY STOCK, SELL CALL (BUY-WRITE) | OVERWRITE
+  // Row 2: Buy Stock, Sell Call (Buy/Write) | Overwrite
   // White — income strategy, applicable throughout the spectrum.
   // Buy-Write and Underwrite share identical P&L profiles (put-call parity);
   // both income rows use the same white color to signal their paired nature.
-  // Split at xColR (NEUTRAL/BEARISH column boundary).
+  // Split at xColR (Neutral/Bearish column boundary).
   const[xl2,xr2]=XB[1];
-  s+=lbl((xl2+xColR)/2, rowMid(2),['BUY STOCK, SELL CALL','(BUY-WRITE)'],SOFT,9);
-  s+=lbl((xColR+xr2)/2, rowMid(2),['OVERWRITE'],BEAR,10);
+  s+=lbl((xl2+xColR)/2, rowMid(2),['Buy Stock, Sell Call','(Buy/Write)'],SOFT,9);
+  s+=lbl((xColR+xr2)/2, rowMid(2),['Overwrite'],BEAR,10);
 
-  // Row 3: BUY T-BILLS, SELL PUTS (UNDERWRITE) | BUY PROTECTIVE PUTS
+  // Row 3: Buy T-Bills, Sell Puts (Underwrite) | Buy Protective Puts
   // White — synthetic twin of Buy-Write (same P&L, different construction)
   const[xl3,xr3]=XB[2];
-  s+=lbl((xl3+xColR)/2, rowMid(3),['BUY T-BILLS, SELL PUTS (UNDERWRITE)'],SOFT,8.5);
-  s+=lbl((xColR+xr3)/2, rowMid(3),['BUY PROTECTIVE PUTS'],BEAR,9);
+  s+=lbl((xl3+xColR)/2, rowMid(3),['Buy T-Bills, Sell Puts (Underwrite)'],SOFT,8.5);
+  s+=lbl((xColR+xr3)/2, rowMid(3),['Buy Protective Puts'],BEAR,9);
 
-  // Row 4: BUY CALLS | BUY PUTS corner boxes
+  // Row 4: Buy Calls | Buy Puts corner boxes
   const boxH=BY-YD[3],boxW=154;
   s+=`<rect x="${BX}" y="${YD[3]}" width="${boxW}" height="${boxH}"
     fill="rgba(0,204,85,0.16)" stroke="${BULL}" stroke-width="0.8"/>`;
-  s+=lbl(BX+boxW/2,(YD[3]+BY)/2,['BUY CALLS'],BULL,11);
+  s+=lbl(BX+boxW/2,(YD[3]+BY)/2,['Buy Calls'],BULL,11);
   s+=`<rect x="${BX+BW-boxW}" y="${YD[3]}" width="${boxW}" height="${boxH}"
     fill="rgba(232,53,53,0.16)" stroke="${BEAR}" stroke-width="0.8"/>`;
-  s+=lbl(BX+BW-boxW/2,(YD[3]+BY)/2,['BUY PUTS'],BEAR,11);
+  s+=lbl(BX+BW-boxW/2,(YD[3]+BY)/2,['Buy Puts'],BEAR,11);
 
   // ── Phase dot ────────────────────────────────────────────────────────────
   const px=phX.toFixed(1),sign=pcValue>0?'+':'';
@@ -668,7 +669,7 @@ function renderToggle(gid){
    ════════════════════════════════════════════════════════════════════════════ */
 const DATA = {
 
-  /* 11.7 — Buy Call: Zone 1 extremes (90-day IR ≥ +83, most oversold)
+  /* 11.7 — Buy Call: Zone 1 extremes (90-Day Implied Risk ≥ +83, most oversold)
      Source: Zone 1 column of DYR. 3Mo Ago reflects opposite direction —
      these stocks were deep in Zone 6 (overbought) three months prior.       */
   bc:[
@@ -689,7 +690,7 @@ const DATA = {
     {symbol:'SNAP',name:'Snap Inc',               ir_90:83,ir_10:68,ir_90_3mo:-73,ir_10_3mo:-61},
   ],
 
-  /* 11.8 — Buy Put: Zone 6 extremes (90-day IR ≤ −83, most overbought)
+  /* 11.8 — Buy Put: Zone 6 extremes (90-Day Implied Risk ≤ −83, most overbought)
      Source: Zone 6 column of DYR. 3Mo Ago is green — these stocks were
      deep in Zone 1 (oversold) three months prior.                           */
   bp:[
@@ -731,14 +732,14 @@ const DATA = {
     {symbol:'VXAP',name:'Apple VIX',              ir_90:25, ir_10:31, ir_90_3mo:-38,ir_10_3mo:-32},
     {symbol:'VXAZ',name:'Amazon VIX',             ir_90:18, ir_10:22, ir_90_3mo:-44,ir_10_3mo:-37},
     {symbol:'VXIB',name:'IBM VIX',                ir_90:-18,ir_10:-12,ir_90_3mo:35, ir_10_3mo:28},
-    {symbol:'VXN', name:'NASDAQ 100 Volatility',  ir_90:32, ir_10:39, ir_90_3mo:-25,ir_10_3mo:-19},
+    {symbol:'VXN', name:'Nasdaq 100 Volatility',  ir_90:32, ir_10:39, ir_90_3mo:-25,ir_10_3mo:-19},
   ],
 };
 
 /* ════════════════════════════════════════════════════════════════════════════
    ELEMENT 11.12 — VIX 90/10 ZONE COMBINATION CHART
-   Bars = zone derived from VIX 90-day IR, colored by zone
-   Line = zone derived from VIX 10-day IR, gold
+   Bars = zone derived from VIX 90-Day Implied Risk, colored by zone
+   Line = zone derived from VIX 10-Day Implied Risk, gold
    Y-axis: Zone 1 (bottom) through Zone 6 (top), 198-point scale
    ════════════════════════════════════════════════════════════════════════════ */
 function buildVixChart(){

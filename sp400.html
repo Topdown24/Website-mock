@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S&P MidCap 400 (MID) — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>S&amp;P MidCap 400 (MID) Implied Risk | Top Down Trading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
@@ -28,7 +29,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
 .page-title-block{text-align:center;padding:18px 14px 12px;
   border-bottom:1px solid #1a2d44}
 .page-title-main{font-size:24px;font-weight:700;color:#ddeeff;letter-spacing:.04em}
-.page-title-sub{font-size:16px;font-weight:700;color:#c9a227;letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.page-title-sub{font-size:16px;font-weight:700;color:#c9a227;letter-spacing:.14em;text-transform:none;margin-top:3px}
 .page-title-desc{font-size:13px;color:#5a7a9a;font-style:italic;margin-top:7px}
 
 /* ── SECTION ─────────────────────────────────────────────── */
@@ -58,7 +59,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
 .lh-table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:11px}
 .lh-table th{background:#0a1420;color:#5a7a9a;padding:4px 5px;text-align:left;
   border-bottom:1px solid #1a2d44;position:sticky;top:0;
-  font-size:9px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  font-size:9px;letter-spacing:.04em;text-transform:none;white-space:nowrap}
 .lh-table th.sortable{cursor:pointer;user-select:none}
 .lh-table th.sortable:hover{color:#ddeeff}
 .lh-table th.sort-active{color:#3090d8}
@@ -123,17 +124,17 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('market.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('sp500.html')">S&amp;P 500<span class="tdp-t2">(SPX)</span></button>
-    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P Smallcap 600<span class="tdp-t2">(SML)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P SmallCap 600<span class="tdp-t2">(SML)</span></button>
     <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">MID Index<span class="tdp-t2">with Members</span></button>
   </div>
 </div>
 
 <!-- PAGE TITLE -->
 <div class="page-title-block">
-  <div class="page-title-main">S&amp;P MidCap 400 (MID)</div>
+  <h1 class="page-title-main">S&amp;P MidCap 400 (MID)</h1>
   <div class="page-title-sub">Market · Sector · Stock</div>
   <div class="page-title-desc">Watch the MID and its components rotate through the six Zones.</div>
 </div>
@@ -155,14 +156,14 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
       <div class="lh-hdr">
         <div class="lh-title">Market Indexes</div>
         <div class="lh-btns">
-          <button class="lh-btn active" data-group="mkt" data-period="90" onclick="handleLHPeriod(this)">90 IR</button>
-          <button class="lh-btn" data-group="mkt" data-period="10" onclick="handleLHPeriod(this)">10 IR</button>
+          <button class="lh-btn active" data-group="mkt" data-period="90" onclick="handleLHPeriod(this)">90-Day</button>
+          <button class="lh-btn" data-group="mkt" data-period="10" onclick="handleLHPeriod(this)">10-Day</button>
         </div>
       </div>
       <div class="lh-scroll">
         <table class="lh-table">
           <thead><tr>
-            <th style="text-align:left">Tick</th>
+            <th style="text-align:left">Ticker</th>
             <th style="text-align:left">Name</th>
             <th class="sortable sort-active" id="mkt-th-ir" onclick="handleLHSort('mkt')" style="text-align:center">IR <span class="sort-arrow active" id="mkt-arr">↓</span></th>
             <th style="text-align:center">Zn</th>
@@ -209,14 +210,14 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
       <div class="lh-hdr">
         <div class="lh-title">MID Sector Indexes</div>
         <div class="lh-btns">
-          <button class="lh-btn active" data-group="sec" data-period="90" onclick="handleLHPeriod(this)">90 IR</button>
-          <button class="lh-btn" data-group="sec" data-period="10" onclick="handleLHPeriod(this)">10 IR</button>
+          <button class="lh-btn active" data-group="sec" data-period="90" onclick="handleLHPeriod(this)">90-Day</button>
+          <button class="lh-btn" data-group="sec" data-period="10" onclick="handleLHPeriod(this)">10-Day</button>
         </div>
       </div>
       <div class="lh-scroll">
         <table class="lh-table">
           <thead><tr>
-            <th style="text-align:left">Tick</th>
+            <th style="text-align:left">Ticker</th>
             <th style="text-align:left">Name</th>
             <th class="sortable sort-active" id="sec-th-ir" onclick="handleLHSort('sec')" style="text-align:center">IR <span class="sort-arrow active" id="sec-arr">↓</span></th>
             <th style="text-align:center">Zn</th>
@@ -234,12 +235,12 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
       </div>
       <div class="chart-pair">
         <div class="chart-wrap">
-          <div class="chart-head">S&amp;P Midcap Momentum ETF (XMMO)</div>
+          <div class="chart-head">S&amp;P MidCap Momentum ETF (XMMO)</div>
           <div class="chart-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
           <div class="chart-cv"><canvas id="chart-xmmo"></canvas></div>
         </div>
         <div class="chart-wrap">
-          <div class="chart-head">S&amp;P Midcap Quality ETF (XMHQ)</div>
+          <div class="chart-head">S&amp;P MidCap Quality ETF (XMHQ)</div>
           <div class="chart-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
           <div class="chart-cv"><canvas id="chart-xmhq"></canvas></div>
         </div>
@@ -261,7 +262,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
   <div class="section-flex">
     <div class="lh-sidebar">
       <div class="lh-hdr">
-        <div class="lh-title">MID Issues — 90 IR</div>
+        <div class="lh-title">MID Issues — 90-Day Implied Risk</div>
         <div class="lh-btns">
           <button class="lh-btn active" data-mode="weakest" onclick="handleStkMode(this)">Weakest</button>
           <button class="lh-btn" data-mode="strongest" onclick="handleStkMode(this)">Strongest</button>
@@ -270,7 +271,7 @@ body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-siz
       <div class="lh-scroll">
         <table class="lh-table">
           <thead><tr>
-            <th style="text-align:left">Tick</th>
+            <th style="text-align:left">Ticker</th>
             <th style="text-align:left">Name</th>
             <th class="sortable sort-active" id="stk-th-ir" onclick="handleSTKSort()" style="text-align:center">IR <span class="sort-arrow active" id="stk-arr">↓</span></th>
             <th style="text-align:center">Zn</th>
@@ -331,8 +332,8 @@ const MKT_DATA=[
   {symbol:'SPX', name:'S&P 500',                          ir_90:-22,ir_10:-18},
   {symbol:'XOE', name:'S&P 500 Equal',                    ir_90:-18,ir_10:-24},
   {symbol:'OEX', name:'S&P 100',                          ir_90:-20,ir_10:-16},
-  {symbol:'MID', name:'S&P Midcap 400',                   ir_90:-15,ir_10:-11,northStar:true},
-  {symbol:'SML', name:'S&P Smallcap 600',                 ir_90:-8, ir_10:-14,smlSpecial:true},
+  {symbol:'MID', name:'S&P MidCap 400',                   ir_90:-15,ir_10:-11,northStar:true},
+  {symbol:'SML', name:'S&P SmallCap 600',                 ir_90:-8, ir_10:-14,smlSpecial:true},
   {symbol:'RPV', name:'S&P 500 Pure Value ETF',           ir_90:-35,ir_10:-28},
   {symbol:'RPG', name:'S&P 500 Pure Growth ETF',          ir_90:12, ir_10:8},
   {symbol:'XOEF',name:'S&P 500 ex S&P 100 ETF',          ir_90:-14,ir_10:-20},
@@ -344,37 +345,37 @@ const MKT_DATA=[
   {symbol:'SPHQ',name:'S&P 500 Quality ETF',              ir_90:-19,ir_10:-15},
   {symbol:'RWL', name:'S&P 500 Revenue ETF',              ir_90:-25,ir_10:-19},
   {symbol:'SPHD',name:'S&P 500 High Div/Low Vol ETF',     ir_90:5,  ir_10:2},
-  {symbol:'XMMO',name:'S&P Midcap Momentum ETF',          ir_90:-33,ir_10:-26},
-  {symbol:'XMHQ',name:'S&P Midcap Quality ETF',           ir_90:-21,ir_10:-17},
-  {symbol:'RWK', name:'S&P Midcap 400 Revenue ETF',       ir_90:-16,ir_10:-12},
-  {symbol:'XMLV',name:'S&P Midcap Low Volatility ETF',    ir_90:22, ir_10:18},
-  {symbol:'EWMC',name:'S&P Midcap 400 Equal Weight ETF',  ir_90:-12,ir_10:-8},
-  {symbol:'XSHD',name:'S&P Smallcap High Div/Low Vol ETF',ir_90:35, ir_10:28},
-  {symbol:'XSMO',name:'S&P Smallcap Momentum ETF',        ir_90:-30,ir_10:-24},
-  {symbol:'XSHQ',name:'S&P Smallcap Quality ETF',         ir_90:-10,ir_10:-6},
-  {symbol:'RWJ', name:'S&P Smallcap 600 Revenue ETF',     ir_90:-27,ir_10:-22},
+  {symbol:'XMMO',name:'S&P MidCap Momentum ETF',          ir_90:-33,ir_10:-26},
+  {symbol:'XMHQ',name:'S&P MidCap Quality ETF',           ir_90:-21,ir_10:-17},
+  {symbol:'RWK', name:'S&P MidCap 400 Revenue ETF',       ir_90:-16,ir_10:-12},
+  {symbol:'XMLV',name:'S&P MidCap Low Volatility ETF',    ir_90:22, ir_10:18},
+  {symbol:'EWMC',name:'S&P MidCap 400 Equal Weight ETF',  ir_90:-12,ir_10:-8},
+  {symbol:'XSHD',name:'S&P SmallCap High Div/Low Vol ETF',ir_90:35, ir_10:28},
+  {symbol:'XSMO',name:'S&P SmallCap Momentum ETF',        ir_90:-30,ir_10:-24},
+  {symbol:'XSHQ',name:'S&P SmallCap Quality ETF',         ir_90:-10,ir_10:-6},
+  {symbol:'RWJ', name:'S&P SmallCap 600 Revenue ETF',     ir_90:-27,ir_10:-22},
   {symbol:'EQWL',name:'S&P 100 Equal Weight ETF',         ir_90:-17,ir_10:-14},
-  {symbol:'EWSC',name:'S&P Smallcap 600 Equal Weight ETF',ir_90:-5, ir_10:-10},
+  {symbol:'EWSC',name:'S&P SmallCap 600 Equal Weight ETF',ir_90:-5, ir_10:-10},
 ];
 
 const SEC_DATA=[
-  {symbol:'MID', name:'S&P Midcap 400',                   ir_90:-15,ir_10:-11,northStar:true},
+  {symbol:'MID', name:'S&P MidCap 400',                   ir_90:-15,ir_10:-11,northStar:true},
   {symbol:'IJH', name:'S&P Mid-Cap ETF',                   ir_90:-22,ir_10:-18},
   {symbol:'IJK', name:'S&P Mid-Cap 400 Growth ETF',        ir_90:15, ir_10:20},
   {symbol:'IJJ', name:'S&P Mid-Cap 400 Value ETF',         ir_90:-32,ir_10:-26},
-  {symbol:'SPMD',name:'S&P 400 Mid Cap ETF',               ir_90:-18,ir_10:-14},
+  {symbol:'SPMD',name:'S&P 400 MidCap ETF',               ir_90:-18,ir_10:-14},
   {symbol:'MDYV',name:'S&P MidCap 400 Value ETF',          ir_90:-29,ir_10:-24},
   {symbol:'MDYG',name:'MidCap 400 Growth ETF',             ir_90:8,  ir_10:14},
   {symbol:'IMCV',name:'Mid-Cap Value ETF',                 ir_90:-35,ir_10:-30},
   {symbol:'IMCG',name:'Mid-Cap Growth ETF',                ir_90:12, ir_10:18},
-  {symbol:'AMMO',name:'S&P Midcap Momentum ETF',           ir_90:-28,ir_10:-22},
-  {symbol:'RWK', name:'Midcap 400 Revenue ETF',            ir_90:-25,ir_10:-20},
+  {symbol:'AMMO',name:'S&P MidCap Momentum ETF',           ir_90:-28,ir_10:-22},
+  {symbol:'RWK', name:'MidCap 400 Revenue ETF',            ir_90:-25,ir_10:-20},
   {symbol:'RFV', name:'S&P MidCap 400 Pure Value ETF',     ir_90:-38,ir_10:-32},
   {symbol:'RFG', name:'S&P MidCap 400 Pure Growth ETF',    ir_90:18, ir_10:22},
-  {symbol:'XMMO',name:'S&P Midcap Momentum ETF',           ir_90:-33,ir_10:-26},
-  {symbol:'XMHQ',name:'S&P Midcap Quality ETF',            ir_90:-21,ir_10:-17},
-  {symbol:'XMLV',name:'S&P Midcap Low Volatility ETF',     ir_90:22, ir_10:18},
-  {symbol:'EWMC',name:'S&P Midcap 400 Equal Weight ETF',   ir_90:-12,ir_10:-8},
+  {symbol:'XMMO',name:'S&P MidCap Momentum ETF',           ir_90:-33,ir_10:-26},
+  {symbol:'XMHQ',name:'S&P MidCap Quality ETF',            ir_90:-21,ir_10:-17},
+  {symbol:'XMLV',name:'S&P MidCap Low Volatility ETF',     ir_90:22, ir_10:18},
+  {symbol:'EWMC',name:'S&P MidCap 400 Equal Weight ETF',   ir_90:-12,ir_10:-8},
 ];
 
 // ── STOCK DATA (400 generated) ────────────────────────────────────────
@@ -452,7 +453,7 @@ function buildHistogram(svgId,members){
     const scx=BX+(gi+0.5)*SP;
     sl.forEach((m,idx)=>{
       const sy=BY-(idx+1)*SH+3,col=symCol(m);
-      const tip=`${m.symbol} — ${m.name}  |  90-IR: ${irFmt(m.ir_90)}  |  Zone ${irToZone(m.ir_90)}`;
+      const tip=`${m.symbol} — ${m.name}  |  90-Day Implied Risk: ${irFmt(m.ir_90)}  |  Zone ${irToZone(m.ir_90)}`;
       s+=`<text x="${scx}" y="${sy}" text-anchor="middle" font-family="'Courier New',monospace" font-size="9" font-weight="bold" fill="${col}" filter="url(#sg${fid})" cursor="pointer" data-tip="${tip}">${m.symbol.slice(0,3)}</text>`;
     });
   });

@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Stock — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Stock Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* ─── VARIABLES ─── */
@@ -80,7 +81,7 @@ a:hover{text-decoration:underline;}
 .menu-close:hover{color:var(--text);}
 .menu-section{
   font-family:var(--font-head);font-size:9px;font-weight:700;
-  color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-dim);letter-spacing:.12em;text-transform:none;
   padding:12px 16px 4px;
 }
 .menu-divider{height:1px;background:var(--border);margin:8px 16px;}
@@ -154,7 +155,7 @@ a:hover{text-decoration:underline;}
 .ir-table th{
   background:var(--panel);color:var(--text-dim);padding:4px 6px;text-align:left;
   border-bottom:1px solid var(--border);position:sticky;top:0;
-  font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;
+  font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap;
 }
 .ir-table th.sortable{cursor:pointer;user-select:none;}
 .ir-table th.sortable:hover{color:var(--text);}
@@ -217,7 +218,7 @@ a:hover{text-decoration:underline;}
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('market.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeydown="if(event.key==='Enter')doSearch()"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="Ticker or Name" autocomplete="off" onkeydown="if(event.key==='Enter')doSearch()"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
   </div>
 </div>
@@ -242,9 +243,9 @@ a:hover{text-decoration:underline;}
     <span class="cur">Stock</span>
   </div>
 
-  <!-- ── ELEMENT 5.2 — Stocks By Zone title ── -->
+  <!-- ── ELEMENT 5.2 — Stocks by Zone title ── -->
   <div class="section-hdr">
-    <div class="section-hdr-title">Stocks By Zone — Weakest / Strongest</div>
+    <h1 class="section-hdr-title">Stocks by Zone — Weakest / Strongest</h1>
     <div class="section-hdr-expl">Follow the weakest and strongest issues in our database with an eye toward reversion to the mean opportunities</div>
   </div>
 
@@ -557,8 +558,8 @@ const zoneCfg = [
 zoneCfg.forEach(({z, color}) => {
   const row = document.getElementById(`zone${z}-row`);
   if (row) row.innerHTML =
-    mkT1W(`z${z}-90`, `Zone ${z} Stocks`, 'Ranked by 90 IR', color) +
-    mkT1W(`z${z}-10`, `Zone ${z} Stocks`, 'Ranked by 10 IR', color);
+    mkT1W(`z${z}-90`, `Zone ${z} Stocks`, 'Ranked by 90-Day Implied Risk', color) +
+    mkT1W(`z${z}-10`, `Zone ${z} Stocks`, 'Ranked by 10-Day Implied Risk', color);
 });
 
 // Index rows (Elements 5.16–5.21)
@@ -570,8 +571,8 @@ const idxCfg = [
 idxCfg.forEach(({row, id90, id10, t1, color}) => {
   const el = document.getElementById(row);
   if (el) el.innerHTML =
-    mkT1W(id90, t1, 'Weak / Strong 90 IR', color) +
-    mkT1W(id10, t1, 'Weak / Strong 10 IR', color);
+    mkT1W(id90, t1, 'Weak / Strong 90-Day Implied Risk', color) +
+    mkT1W(id10, t1, 'Weak / Strong 10-Day Implied Risk', color);
 });
 
 // Momentum boxes (Elements 5.23–5.24)
@@ -606,7 +607,7 @@ if (breakoutComment) breakoutComment.textContent =
   'The strength has pulled the stock\u2019s 90-day reading up to the edge of Zone 1 at +68. ' +
   'Watch for follow-through — sustained 10-day strength here may indicate early-stage mean reversion.';
 if (pullbackComment) pullbackComment.textContent =
-  'Disney (DIS) leads the list of Momentum Pullbacks today, with the issue\u2019s 10-day IR ' +
+  'Disney (DIS) leads the list of Momentum Pullbacks today, with the issue\u2019s 10-day Implied Risk ' +
   'slipping to +9 in Zone 3. The weakness has drawn DIS down to \u221274 in Zone 6 on a 90-day basis. ' +
   'A confirmed sign flip on the 10-day opens the door for a reversion trade setup.';
 

@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>State Street ETFs — Sponsor Page</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>State Street ETFs Implied Risk | Top Down Trading</title>
 <style>
 :root {
   --bg:#08111e; --panel:#0d1829; --panel-alt:#0a1420;
@@ -20,7 +21,7 @@
 body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size:13px;min-height:100vh}
 
 .header-bar{background:var(--panel);border-bottom:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:10px}
-.btn-nav{background:#1a2d44;color:var(--text-bright);border:1px solid var(--border-lite);padding:5px 14px;font-family:var(--font-ui);font-size:12px;cursor:pointer;letter-spacing:.05em;text-transform:uppercase;transition:background .15s,border-color .15s}
+.btn-nav{background:#1a2d44;color:var(--text-bright);border:1px solid var(--border-lite);padding:5px 14px;font-family:var(--font-ui);font-size:12px;cursor:pointer;letter-spacing:.05em;text-transform:none;transition:background .15s,border-color .15s}
 .btn-nav:hover{background:#243c58;border-color:var(--accent);color:#fff}
 .search-box{background:#060f1a;border:1px solid var(--border-lite);color:var(--text-bright);padding:5px 10px;font-family:var(--font-mono);font-size:12px;width:180px;outline:none}
 .search-box:focus{border-color:var(--accent)}
@@ -32,7 +33,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 .sponsor-nav a.active{color:#fff;font-weight:bold}
 
 .page-title-block{padding:14px 16px 0;text-align:center}
-.page-title{font-size:20px;font-weight:bold;color:var(--text-bright);letter-spacing:.04em;text-transform:uppercase}
+.page-title{font-size:20px;font-weight:bold;color:var(--text-bright);letter-spacing:.04em;text-transform:none}
 
 .desc-block{margin:10px 16px 6px;background:var(--panel);border:1px solid var(--border);padding:10px 14px}
 .desc-text{color:var(--text);line-height:1.55;font-size:12px}
@@ -60,7 +61,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 .right-content::-webkit-scrollbar-thumb{background:var(--border-lite)}
 
 .ir-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:11px}
-.ir-table th{background:#0d1829;color:var(--text-dim);padding:4px 6px;text-align:left;border-bottom:1px solid var(--border);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ir-table th{background:#0d1829;color:var(--text-dim);padding:4px 6px;text-align:left;border-bottom:1px solid var(--border);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap}
 .ir-table th.sortable{cursor:pointer;user-select:none}
 .ir-table th.sortable:hover{color:var(--text-bright)}
 .ir-table th.sort-active{color:var(--accent-glow)}
@@ -152,14 +153,14 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('sector.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="TICKER OR NAME" autocomplete="off" onkeydown="if(event.key==='Enter'){var q=this.value.trim().toUpperCase();if(q)alert('Search: '+q);}"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="searchInput" placeholder="Ticker or Name" autocomplete="off" onkeydown="if(event.key==='Enter'){var q=this.value.trim().toUpperCase();if(q)alert('Search: '+q);}"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <span class="tdp-tab cur">State Street</span>
     <button class="tdp-tab" onclick="tdpGo('invesco.html')">Invesco</button>
     <button class="tdp-tab" onclick="tdpGo('globx.html')">Global X</button>
     <button class="tdp-tab" onclick="tdpGo('firsttrust.html')">First Trust</button>
     <button class="tdp-tab" onclick="tdpGo('vanguard.html')">Vanguard</button>
-    <button class="tdp-tab" onclick="tdpGo('vaneck.html')">Van Eck</button>
+    <button class="tdp-tab" onclick="tdpGo('vaneck.html')">VanEck</button>
     <button class="tdp-tab" onclick="tdpGo('proshares.html')">ProShares</button>
     <button class="tdp-tab" onclick="tdpGo('others.html')">Others</button>
     <button class="tdp-tab" onclick="tdpGo('ishares.html')">iShares</button>
@@ -168,7 +169,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 
 
 <div class="page-title-block">
-  <div class="page-title">State Street ETFs</div>
+  <h1 class="page-title">State Street ETFs</h1>
 </div>
 <div class="desc-block">
   <div class="desc-text collapsed" id="descText">
@@ -184,15 +185,15 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
     <div class="sidebar-header">
       <span class="sidebar-title">State Street ETFs</span>
       <div class="toggle-btns">
-        <button class="toggle-btn active" data-group="all" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-        <button class="toggle-btn"        data-group="all" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+        <button class="toggle-btn active" data-group="all" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+        <button class="toggle-btn"        data-group="all" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
       </div>
     </div>
     <div class="sidebar-scroll">
       <table class="ir-table">
         <thead>
           <tr>
-            <th>Tick</th><th>Name</th>
+            <th>Ticker</th><th>Name</th>
             <th class="sortable sort-active" onclick="handleSortClick('all','ir')" id="all-th-ir" style="text-align:center">IR <span class="sort-arrow active" id="all-arr-ir">↓</span></th>
             <th style="text-align:center">Zn</th>
           </tr>
@@ -206,7 +207,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 
     <!-- HISTOGRAM -->
     <div class="histo-wrap">
-      <div class="section-title">State Street ETFs — 90-day Implied Risk Histogram</div>
+      <h2 class="section-title tdp-h">State Street ETFs — 90-Day Implied Risk Histogram</h2>
       <div class="histo-svg-box">
         <svg id="mainHisto" viewBox="0 0 920 268" width="100%"
              preserveAspectRatio="xMidYMid meet" style="display:block;"></svg>
@@ -229,8 +230,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
         <div class="toggle-header">
           <span class="toggle-title">State Street ETFs With Members</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="with" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="with" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="with" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="with" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -252,8 +253,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
         <div class="toggle-header">
           <span class="toggle-title">State Street ETFs Without Members</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="without" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="without" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="without" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="without" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -289,7 +290,7 @@ const WITHOUT_DATA = [
   {t:'FISR', name:'Fixed Income Sector Rotation ETF',       ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
   {t:'XLSR', name:'US Sector Rotation ETF',                 ir90: 35,ir10: 28,ir90_3mo: 18,ir10_3mo: 10},
   {t:'SPYG', name:'S&P 500 Growth ETF',                     ir90: 34,ir10: 28,ir90_3mo: 15,ir10_3mo:  8},
-  {t:'SPMD', name:'S&P 400 Mid Cap ETF',                    ir90: 30,ir10: 24,ir90_3mo: 12,ir10_3mo:  5},
+  {t:'SPMD', name:'S&P 400 MidCap ETF',                    ir90: 30,ir10: 24,ir90_3mo: 12,ir10_3mo:  5},
   {t:'SPGM', name:'MSCI Global Stock Market ETF',           ir90: 28,ir10: 22,ir90_3mo: 10,ir10_3mo:  2},
   {t:'GXC',  name:'S&P China ETF',                          ir90: 67,ir10: 60,ir90_3mo: 42,ir10_3mo: 35},
   {t:'GMF',  name:'S&P Emerging Asia Pacific ETF',          ir90: 67,ir10: 60,ir90_3mo: 42,ir10_3mo: 35},
@@ -298,9 +299,9 @@ const WITHOUT_DATA = [
   {t:'SHE',  name:'MSCI USA Gender Diversity ETF',           ir90: 22,ir10: 16,ir90_3mo:  8,ir10_3mo:  2},
   {t:'KOMP', name:'S&P Kensho New Economies ETF',            ir90: 45,ir10: 38,ir90_3mo: 22,ir10_3mo: 15},
   {t:'MDYV', name:'S&P MidCap 400 Value ETF',               ir90: 18,ir10: 12,ir90_3mo:  5,ir10_3mo: -2},
-  {t:'SPSM', name:'S&P 600 Small Cap ETF',                  ir90:  8,ir10:  2,ir90_3mo: -5,ir10_3mo:-10},
-  {t:'SLYV', name:'S&P Small Cap 600 Value ETF',            ir90: 12,ir10:  6,ir90_3mo:  2,ir10_3mo: -4},
-  {t:'SLYG', name:'S&P Small Cap 600 Growth ETF',           ir90:  6,ir10:  0,ir90_3mo: -8,ir10_3mo:-14},
+  {t:'SPSM', name:'S&P 600 SmallCap ETF',                  ir90:  8,ir10:  2,ir90_3mo: -5,ir10_3mo:-10},
+  {t:'SLYV', name:'S&P SmallCap 600 Value ETF',            ir90: 12,ir10:  6,ir90_3mo:  2,ir10_3mo: -4},
+  {t:'SLYG', name:'S&P SmallCap 600 Growth ETF',           ir90:  6,ir10:  0,ir90_3mo: -8,ir10_3mo:-14},
   {t:'SGT',  name:'Global Dow ETF',                         ir90:  2,ir10: -4,ir90_3mo:-12,ir10_3mo:-18},
   {t:'SPTB', name:'Treasury ETF',                           ir90:  1,ir10: -4,ir90_3mo:-15,ir10_3mo:-20},
   {t:'MMK',  name:'Prime Money Market ETF',                 ir90:  3,ir10:  0,ir90_3mo:  8,ir10_3mo:  5},
@@ -417,16 +418,16 @@ const HISTO_ZONES = [
   { label:'Zone 3', range:'+33 to +1', color:'#7a9aaa', bg:'rgba(122,154,170,0.07)',
     slots:[
       [{tr:'DIA',full:'DIA', name:'Dow Jones Industrial Average ETF Trust',ir90:32},
-       {tr:'PMD',full:'SPMD',name:'S&P 400 Mid Cap ETF',ir90:30},
+       {tr:'PMD',full:'SPMD',name:'S&P 400 MidCap ETF',ir90:30},
        {tr:'PGM',full:'SPGM',name:'MSCI Global Stock Market ETF',ir90:28}],
       [{tr:'XRT',full:'XRT', name:'S&P Retail ETF',ir90:25},
        {tr:'SHE',full:'SHE', name:'MSCI USA Gender Diversity ETF',ir90:22},
        {tr:'MDY',full:'MDYV',name:'S&P MidCap 400 Value ETF',ir90:18}],
       [{tr:'XPH',full:'XPH', name:'S&P Pharmaceuticals ETF',ir90:16},
        {tr:'XLR',full:'XLRE',name:'Real Estate Select Sector SPDR',ir90:15},
-       {tr:'SLV',full:'SLYV',name:'S&P Small Cap 600 Value ETF',ir90:12}],
-      [{tr:'PSM',full:'SPSM',name:'S&P 600 Small Cap ETF',ir90:8},
-       {tr:'SLG',full:'SLYG',name:'S&P Small Cap 600 Growth ETF',ir90:6},
+       {tr:'SLV',full:'SLYV',name:'S&P SmallCap 600 Value ETF',ir90:12}],
+      [{tr:'PSM',full:'SPSM',name:'S&P 600 SmallCap ETF',ir90:8},
+       {tr:'SLG',full:'SLYG',name:'S&P SmallCap 600 Growth ETF',ir90:6},
        {tr:'XLU',full:'XLU', name:'Utilities Select Sector SPDR',ir90:4},
        {tr:'MMK',full:'MMK', name:'Prime Money Market ETF',ir90:3},
        {tr:'SGT',full:'SGT', name:'Global Dow ETF',ir90:2},
@@ -615,7 +616,7 @@ function buildHistogram(){
       [...syms].sort((a,b)=>a.tr.localeCompare(b.tr)).forEach((sym,i2)=>{
         const sy=(BY-(n-i2)*SH+SH*0.78).toFixed(1);
         const sign=sym.ir90>0?'+':'';
-        const tip=`${sym.full} — ${sym.name}  |  90-IR: ${sign}${sym.ir90}  |  ${zone.label}`;
+        const tip=`${sym.full} — ${sym.name}  |  90-Day Implied Risk: ${sign}${sym.ir90}  |  ${zone.label}`;
         s+=`<text x="${scx}" y="${sy}" text-anchor="middle"
           font-family="'Courier New',monospace" font-size="${SFS}" font-weight="bold"
           fill="${color}" cursor="pointer" class="hsym" data-tip="${tip}"

@@ -27,7 +27,7 @@
 #tdpMenu.open{left:0}
 #tdpMenu .tdp-mclose{position:absolute;top:12px;right:12px;background:none;border:none;color:#5a7a9a;font-size:20px;cursor:pointer}
 #tdpMenu .tdp-mclose:hover{color:#ddeeff}
-#tdpMenu .tdp-msec{font-size:9px;color:#5a7a9a;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 7px}
+#tdpMenu .tdp-msec{font-size:10px;color:#5a7a9a;letter-spacing:.18em;text-transform:none;margin:16px 0 7px}
 #tdpMenu .tdp-mbtn{display:block;width:100%;text-align:left;padding:8px 12px;margin-bottom:4px;border-radius:3px;border:1px solid #1a2d44;background:#0a1420;color:#ddeeff;font-family:'Share Tech Mono',monospace;font-size:12px;cursor:pointer;text-decoration:none;box-sizing:border-box}
 #tdpMenu .tdp-mbtn:hover:not(.cur){background:#243c58}
 #tdpMenu .tdp-mbtn.cur{background:#040c15;color:#5a7a9a;cursor:default}

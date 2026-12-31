@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Top Down Trading — Commodity Sector ETFs (pg. 31)</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Commodity Sector ETFs Implied Risk | Top Down Trading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
@@ -235,7 +236,7 @@ body {
   top: 0;
   font-size: 10px;
   letter-spacing: .04em;
-  text-transform: uppercase;
+  text-transform:none;
   white-space: nowrap;
 }
 .ir-table th.sortable { cursor: pointer; user-select: none; }
@@ -297,13 +298,13 @@ body {
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('sector.html','go')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
   </div>
 </div>
 <div class="top-bar">
     <div class="page-info">
-    <div class="page-title">Commodity Sector ETFs</div>
+    <h1 class="page-title">Commodity Sector ETFs</h1>
     <div class="page-sub"><em>Commodities ETFs that invest in the physical entity or derivatives, including futures</em></div>
   </div>
   </div>
@@ -316,15 +317,15 @@ body {
     <div class="sidebar-header">
       <div class="sb-title">Commodity ETFs</div>
       <div class="sb-btns">
-        <button class="toggle-btn active" onclick="handleLHPeriod(this,'90')">90 IR</button>
-        <button class="toggle-btn" onclick="handleLHPeriod(this,'10')">10 IR</button>
+        <button class="toggle-btn active" onclick="handleLHPeriod(this,'90')">90-Day</button>
+        <button class="toggle-btn" onclick="handleLHPeriod(this,'10')">10-Day</button>
       </div>
     </div>
     <div class="sidebar-scroll">
       <table class="ir-table">
         <thead>
           <tr>
-            <th style="text-align:left">Tick</th>
+            <th style="text-align:left">Ticker</th>
             <th style="text-align:left">Name</th>
             <th class="sortable sort-active" id="lh-th-ir" onclick="handleLHSort()" style="text-align:center">IR <span class="sort-arrow active" id="lh-arr">↓</span></th>
             <th style="text-align:center">Zn</th>
@@ -340,7 +341,7 @@ body {
 
     <!-- COM.3 HISTOGRAM -->
     <div class="histo-wrap">
-      <div class="section-title">Commodity ETFs — 90-day Implied Risk Histogram</div>
+      <h2 class="section-title tdp-h">Commodity ETFs — 90-Day Implied Risk Histogram</h2>
       <div class="histo-svg-box">
         <div id="histo-container"></div>
       </div>
@@ -354,8 +355,8 @@ body {
         <div class="toggle-header">
           <span class="toggle-title">Energy ETFs</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="energy" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn" data-group="energy" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="energy" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn" data-group="energy" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -377,8 +378,8 @@ body {
         <div class="toggle-header">
           <span class="toggle-title">Ag ETFs</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="ag" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn" data-group="ag" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="ag" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn" data-group="ag" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -403,8 +404,8 @@ body {
         <div class="toggle-header">
           <span class="toggle-title">Metals ETFs</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="metals" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn" data-group="metals" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="metals" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn" data-group="metals" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -616,7 +617,7 @@ function buildHistogram() {
         const d = ALL_DATA[sym];
         if (!d) return;
         const iry = d.ir_90 >= 0 ? `+${d.ir_90}` : `${d.ir_90}`;
-        const tipStr = `${sym} — ${d.name} | 90-IR: ${iry} | Zone ${zi+1}`;
+        const tipStr = `${sym} — ${d.name} | 90-Day Implied Risk: ${iry} | Zone ${zi+1}`;
         const sy  = BY - (ri + 1) * SH + SFS;
         const trunc = sym.slice(0, 3);
         s += `<text x="${scx.toFixed(1)}" y="${sy.toFixed(1)}" text-anchor="middle" ` +

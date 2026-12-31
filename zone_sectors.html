@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Six Zone Sector Analysis — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Six Zone Sector Analysis: Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -27,8 +28,8 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 .header-block { position:sticky; top:0; z-index:100; flex-shrink:0; }
 .top-nav { height:44px; background:var(--panel-alt); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 12px; gap:10px; }
 .page-title-bar { height:32px; background:var(--panel); border-bottom:2px solid var(--border-lite); display:flex; align-items:center; justify-content:center; }
-.page-title-text { font-family:'Rajdhani',sans-serif; font-size:15px; font-weight:700; color:var(--text); letter-spacing:.06em; text-transform:uppercase; }
-.nav-back { background:var(--panel); border:1px solid var(--border-lite); color:var(--dim); font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:5px 14px; cursor:pointer; transition:all .15s; white-space:nowrap; }
+.page-title-text { font-family:'Rajdhani',sans-serif; font-size:15px; font-weight:700; color:var(--text); letter-spacing:.06em; text-transform:none; }
+.nav-back { background:var(--panel); border:1px solid var(--border-lite); color:var(--dim); font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:none; padding:5px 14px; cursor:pointer; transition:all .15s; white-space:nowrap; }
 .nav-back:hover { border-color:var(--accent); color:var(--text); }
 .nav-spacer { flex:1; }
 .search-box { background:var(--panel); border:1px solid var(--border-lite); color:var(--text); font-family:'Rajdhani',sans-serif; font-size:12px; padding:5px 10px; outline:none; width:160px; transition:border-color .15s; }
@@ -48,7 +49,7 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 /* ── Panel cards ── */
 .panel-card { background:var(--panel); border:1px solid var(--border); overflow:hidden; display:flex; flex-direction:column; }
 .panel-head { background:var(--panel-alt); border-bottom:1px solid var(--border); padding:8px 12px 7px; text-align:center; flex-shrink:0; }
-.panel-title { font-weight:700; font-size:13px; color:var(--text); letter-spacing:.04em; text-transform:uppercase; }
+.panel-title { font-weight:700; font-size:13px; color:var(--text); letter-spacing:.04em; text-transform:none; }
 .panel-subtitle { font-size:10px; color:var(--dim); font-style:italic; margin-top:2px; }
 .scale-note { font-size:10px; color:var(--gold); opacity:.78; margin-top:3px; letter-spacing:.02em; }
 
@@ -79,7 +80,7 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 
 /* ── IR Table ── */
 .ir-table { width:100%; border-collapse:collapse; font-family:'Courier New',monospace; font-size:11px; }
-.ir-table th { background:var(--panel); color:var(--dim); padding:4px 6px; text-align:left; border-bottom:1px solid var(--border); position:sticky; top:0; font-size:10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+.ir-table th { background:var(--panel); color:var(--dim); padding:4px 6px; text-align:left; border-bottom:1px solid var(--border); position:sticky; top:0; font-size:10px; letter-spacing:.04em; text-transform:none; white-space:nowrap; }
 .ir-table th.sortable { cursor:pointer; user-select:none; }
 .ir-table th.sortable:hover { color:var(--text); }
 .ir-table th.sort-active { color:var(--accent); }
@@ -95,7 +96,7 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 .pos { color:#88cc44; }  .neg { color:#e83535; }  .zer { color:#b8cce0; }
 
 /* ── Section heading ── */
-.section-heading { font-size:14px; font-weight:700; color:var(--gold); text-align:center; letter-spacing:.05em; text-transform:uppercase; margin:18px 0 8px; border-top:1px solid var(--border-lite); padding-top:14px; }
+.section-heading { font-size:14px; font-weight:700; color:var(--gold); text-align:center; letter-spacing:.05em; text-transform:none; margin:18px 0 8px; border-top:1px solid var(--border-lite); padding-top:14px; }
 
 /* ── Section direction row ── */
 .section-dir-row { display:flex; align-items:center; justify-content:center; margin-bottom:12px; gap:16px; }
@@ -113,13 +114,13 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 /* ── Sector pairs — 3 columns: rank | content | content ── */
 .sector-pair { display:grid; grid-template-columns:46px 1fr 1fr; gap:0 12px; margin-bottom:20px; align-items:start; }
 .sector-block { display:flex; flex-direction:column; }
-.sector-title { text-align:center; font-size:12px; font-weight:700; color:var(--text); letter-spacing:.04em; text-transform:uppercase; margin-bottom:5px; }
+.sector-title { text-align:center; font-size:12px; font-weight:700; color:var(--text); letter-spacing:.04em; text-transform:none; margin-bottom:5px; }
 
 /* ── Rank strip ── */
 .rank-strip { display:flex; flex-direction:column; align-items:center; padding-top:22px; gap:2px; }
 .rank-num   { font-family:'Courier New',monospace; font-size:21px; font-weight:bold; line-height:1; }
 .rank-ir    { font-family:'Courier New',monospace; font-size:11px; font-weight:bold; }
-.rank-label { font-family:'Rajdhani',sans-serif; font-size:8px; font-weight:600; color:var(--dim); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
+.rank-label { font-family:'Rajdhani',sans-serif; font-size:8px; font-weight:600; color:var(--dim); text-transform:none; letter-spacing:.05em; margin-top:2px; }
 
 /* ── Charts ── */
 .chart-wrap { background:var(--panel); border:1px solid var(--border); padding:8px 10px; }
@@ -154,12 +155,12 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('sector.html','go')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
   </div>
 </div>
   <div class="page-title-bar">
-    <span class="page-title-text">Six Zone Sector Analysis</span>
+    <h1 class="page-title-text">Six Zone Sector Analysis</h1>
   </div>
 </div>
 
@@ -185,7 +186,7 @@ body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-seri
       <div class="panel-card">
         <div class="panel-head">
           <div class="panel-title">Zone Sector Rotation</div>
-          <div class="panel-subtitle">Twenty Sectors · Ranked by 90-Day IR</div>
+          <div class="panel-subtitle">Twenty Sectors · Ranked by 90-Day Implied Risk</div>
           <div class="scale-note">120-Point Scale · ±60 Range · 20 Points Per Zone</div>
         </div>
         <div class="zone-dist" id="zone-dist"></div>

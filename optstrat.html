@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Option Strategy ETFs and Indexes — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Option Strategy ETFs and Indexes Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -67,7 +68,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
   border-bottom: 2px solid var(--blt);
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.page-title { font-size: 17px; font-weight: 700; color: var(--txt); letter-spacing: .06em; text-transform: uppercase; }
+.page-title { font-size: 17px; font-weight: 700; color: var(--txt); letter-spacing: .06em; text-transform:none; }
 
 /* ── MAIN LAYOUT ── */
 .main-body {
@@ -103,7 +104,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
 .lh-table th {
   background: var(--panel-alt); color: var(--dim); padding: 4px 6px; text-align: left;
   border-bottom: 1px solid var(--border); position: sticky; top: 0;
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; z-index: 1;
+  font-size: 10px; letter-spacing: .04em; text-transform:none; white-space: nowrap; z-index: 1;
 }
 .lh-table th.sortable { cursor: pointer; user-select: none; }
 .lh-table th.sortable:hover { color: var(--txt); }
@@ -158,7 +159,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
   font-weight: 700;
   color: var(--txt);
   letter-spacing: .05em;
-  text-transform: uppercase;
+  text-transform:none;
   padding: 0 14px;
 }
 
@@ -186,7 +187,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
 .ir-table th {
   background: var(--panel); color: var(--dim); padding: 4px 6px; text-align: left;
   border-bottom: 1px solid var(--border); position: sticky; top: 0;
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  font-size: 10px; letter-spacing: .04em; text-transform:none; white-space: nowrap;
 }
 .ir-table th.sortable { cursor: pointer; user-select: none; }
 .ir-table th.sortable:hover { color: var(--txt); }
@@ -235,7 +236,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('options.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
     <button class="tdp-tab" onclick="tdpGo('options.html')">Options</button>
     <button class="tdp-tab" onclick="tdpGo('buywrites.html')">Buy/Writes</button>
@@ -245,7 +246,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
 
 <!-- PAGE TITLE -->
 <div class="page-title-bar">
-  <div class="page-title">Option Strategy ETFs and Indexes</div>
+  <h1 class="page-title">Option Strategy ETFs and Indexes</h1>
 </div>
 
 <!-- MAIN BODY -->
@@ -256,14 +257,14 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
     <div class="lh-hdr">
       <div class="lh-title">Option Strategy<br>ETFs and Indexes</div>
       <div class="lh-btns" style="margin-top:4px">
-        <button class="lh-btn active" data-period="90" onclick="lhPeriod(this)">90 IR</button>
-        <button class="lh-btn"        data-period="10" onclick="lhPeriod(this)">10 IR</button>
+        <button class="lh-btn active" data-period="90" onclick="lhPeriod(this)">90-Day</button>
+        <button class="lh-btn"        data-period="10" onclick="lhPeriod(this)">10-Day</button>
       </div>
     </div>
     <div class="lh-scroll">
       <table class="lh-table">
         <thead><tr>
-          <th>Tick</th>
+          <th>Ticker</th>
           <th>Name</th>
           <th class="sortable sort-active" id="lh-th-ir" onclick="lhSort()" style="text-align:center">
             IR <span class="sort-arrow active" id="lh-arr">↓</span>
@@ -299,8 +300,8 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
         <div class="toggle-header">
           <span class="toggle-title">SPX Option Strategy ETFs &amp; Indexes</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="spx" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="spx" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="spx" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="spx" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -322,8 +323,8 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
         <div class="toggle-header">
           <span class="toggle-title">SPX Sector Buy/Write ETFs</span>
           <div class="toggle-btns">
-            <button class="toggle-btn active" data-group="sector" data-period="90" onclick="handlePeriodToggle(this)">90 IR</button>
-            <button class="toggle-btn"        data-group="sector" data-period="10" onclick="handlePeriodToggle(this)">10 IR</button>
+            <button class="toggle-btn active" data-group="sector" data-period="90" onclick="handlePeriodToggle(this)">90-Day</button>
+            <button class="toggle-btn"        data-group="sector" data-period="10" onclick="handlePeriodToggle(this)">10-Day</button>
           </div>
         </div>
         <div class="scroll-table">
@@ -362,14 +363,14 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs BXM</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-bxm-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs BXM</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-bxm-10"></canvas></div></div>
       </div>
@@ -380,14 +381,14 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs PUT</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-put-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs PUT</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-put-10"></canvas></div></div>
       </div>
@@ -398,14 +399,14 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs XCLR</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-xclr-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs XCLR</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-xclr-10"></canvas></div></div>
       </div>
@@ -416,14 +417,14 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs BFLY</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-bfly-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs BFLY</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-bfly-10"></canvas></div></div>
       </div>
@@ -434,14 +435,14 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs SPRO</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-spro-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs SPRO</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-spro-10"></canvas></div></div>
       </div>
@@ -452,14 +453,14 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs RXM</div>
-          <div class="combo-ttl-sub">90-day IR</div>
+          <div class="combo-ttl-sub">90-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-rxm-90"></canvas></div></div>
       </div>
       <div class="combo-block">
         <div class="combo-ttl-block">
           <div class="combo-ttl-main">SPX vs RXM</div>
-          <div class="combo-ttl-sub">10-day IR</div>
+          <div class="combo-ttl-sub">10-Day Implied Risk</div>
         </div>
         <div class="combo-wrap"><div class="combo-canvas-wrap"><canvas id="c-rxm-10"></canvas></div></div>
       </div>
@@ -642,7 +643,7 @@ function buildHistogram(){
 
   ALL_DATA.forEach(d=>{
     const ir=d.ir_90, sym3=d.symbol.slice(0,3);
-    const tip=`${d.symbol} — ${d.name}  |  90-IR: ${irFmt(ir)}  |  Zone ${irToZone(ir)}`;
+    const tip=`${d.symbol} — ${d.name}  |  90-Day Implied Risk: ${irFmt(ir)}  |  Zone ${irToZone(ir)}`;
     if(ir>=99){oobL.push({sym3,tip});return;}
     if(ir<=-99){oobR.push({sym3,tip});return;}
     slots[getSlotIdx(ir)].push({sym3,tip});

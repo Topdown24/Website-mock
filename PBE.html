@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PBE — Intellidex Biotech ETF</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Intellidex Biotech ETF (PBE) Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -40,7 +41,7 @@ body{
 .nav-back{
   background:var(--panel);border:1px solid var(--border-lite);
   color:var(--dim);font-family:'Rajdhani',sans-serif;font-size:12px;
-  font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:700;letter-spacing:.06em;text-transform:none;
   padding:5px 14px;cursor:pointer;transition:all .15s;white-space:nowrap;
 }
 .nav-back:hover{border-color:var(--accent);color:var(--text);}
@@ -67,7 +68,7 @@ body{
 }
 .companion-block{padding-left:8px;line-height:1.7;}
 .companion-label,.sponsor-label{
-  font-size:10px;text-transform:uppercase;letter-spacing:.05em;
+  font-size:10px;text-transform:none;letter-spacing:.05em;
   color:var(--dim);margin-bottom:1px;
 }
 .companion-block a,.sponsor-block a{
@@ -84,7 +85,7 @@ body{
 .trading-alert{
   display:none;text-align:center;
   font-size:16px;font-weight:700;color:#e83535;
-  letter-spacing:.08em;text-transform:uppercase;
+  letter-spacing:.08em;text-transform:none;
   padding:5px 0 3px;
   animation:alertPulse 1.4s ease-in-out infinite;
 }
@@ -133,7 +134,7 @@ body{
 /* ── Section Headings ── */
 .section-heading{
   font-size:14px;font-weight:700;color:var(--gold);
-  text-align:center;letter-spacing:.05em;text-transform:uppercase;
+  text-align:center;letter-spacing:.05em;text-transform:none;
   margin:18px 0 4px;border-top:1px solid var(--border-lite);padding-top:14px;
 }
 .section-subheading{
@@ -200,19 +201,19 @@ body{
 
     <!-- ETF Name & Description -->
     <div class="etf-title-block">
-      <div class="etf-title">Intellidex Biotech ETF (PBE)</div>
+      <h1 class="etf-title">Intellidex Biotech ETF (PBE)</h1>
       <div class="etf-description">The Intellidex Biotech ETF (PBE) tracks a dynamic index of U.S. biotech companies selected and weighted using the Intellidex methodology.</div>
     </div>
 
     <!-- Two Empty Histograms -->
     <div class="two-col">
       <div class="histo-wrap">
-        <div class="histo-title">Expected Trading Range (90-day)</div>
+        <div class="histo-title">Expected Trading Range (90-Day)</div>
         <div class="hist-range" id="range-90"></div>
         <div class="histo-svg-box" id="histo90-box"></div>
       </div>
       <div class="histo-wrap">
-        <div class="histo-title">Expected Trading Range (10-day)</div>
+        <div class="histo-title">Expected Trading Range (10-Day)</div>
         <div class="hist-range" id="range-10"></div>
         <div class="histo-svg-box" id="histo10-box"></div>
       </div>
@@ -242,7 +243,7 @@ body{
     </div>
 
     <!-- Contrast & Compare -->
-    <div class="section-heading">Contrast and Compare</div>
+    <div class="section-heading">Compare and Contrast</div>
     <div class="section-subheading">
       <a href="coming_soon.html" onclick="navTo('coming_soon.html','symbolWindow');return false;">iShares Biotechnology ETF (IBB)</a>
     </div>
@@ -272,7 +273,7 @@ function navTo(url, winName) {
 
 // ── Static Data ───────────────────────────────────────────────
 const IR_90 = 42;           // 90-day IR (positive = oversold)
-const IR_10 = 18;           // 10-day IR
+const IR_10 = 18;           // 10-Day Implied Risk
 const RANGE_90 = { low: 26, high: 52 };
 const RANGE_10 = { low: 33, high: 44 };
 

@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>S&P 500 — Market · Sector · Stock · Strategy (pg. 26)</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>S&amp;P 500 (SPX) Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -23,7 +24,7 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
 .search-box:focus{border-color:var(--ac)}
 .pg-title{text-align:center;padding:18px 14px 12px;border-bottom:1px solid var(--b1)}
 .pg-t1{font-size:24px;font-weight:700;color:var(--tb);letter-spacing:.04em}
-.pg-t2{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.pg-t2{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.14em;text-transform:none;margin-top:3px}
 .pg-desc{font-size:13px;font-style:italic;color:var(--td);margin-top:7px}
 .sp-section{margin:20px 14px 28px}
 .sp-sec-hdr{text-align:center;margin-bottom:10px}
@@ -45,7 +46,7 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
 .lh-scroll::-webkit-scrollbar-track{background:var(--bg)}
 .lh-scroll::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
 .lh-table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:11px}
-.lh-table th{background:var(--alt);color:var(--td);padding:4px 6px;border-bottom:1px solid var(--b1);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;z-index:1}
+.lh-table th{background:var(--alt);color:var(--td);padding:4px 6px;border-bottom:1px solid var(--b1);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap;z-index:1}
 .lh-table th.sortable{cursor:pointer;user-select:none}
 .lh-table th.sortable:hover{color:var(--tb)}
 .lh-table th.sort-active{color:var(--ac)}
@@ -72,7 +73,7 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
 .rt-scroll::-webkit-scrollbar-track{background:var(--bg)}
 .rt-scroll::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
 .ir-table{width:100%;border-collapse:collapse;font-family:'Courier New',monospace;font-size:11px}
-.ir-table th{background:var(--panel);color:var(--td);padding:4px 6px;text-align:left;border-bottom:1px solid var(--b1);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;z-index:1}
+.ir-table th{background:var(--panel);color:var(--td);padding:4px 6px;text-align:left;border-bottom:1px solid var(--b1);position:sticky;top:0;font-size:10px;letter-spacing:.04em;text-transform:none;white-space:nowrap;z-index:1}
 .ir-table th.sortable{cursor:pointer;user-select:none}
 .ir-table th.sortable:hover{color:var(--tb)}
 .ir-table th.sort-active{color:var(--ac)}
@@ -113,16 +114,16 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('market.html')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
-    <button class="tdp-tab" onclick="tdpGo('sp400.html')">S&amp;P Mid Cap 400<span class="tdp-t2">(MID)</span></button>
-    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P Smallcap 600<span class="tdp-t2">(SML)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp400.html')">S&amp;P MidCap 400<span class="tdp-t2">(MID)</span></button>
+    <button class="tdp-tab" onclick="tdpGo('sp600.html')">S&amp;P SmallCap 600<span class="tdp-t2">(SML)</span></button>
     <button class="tdp-tab" onclick="tdpGo('coming_soon.html')">SPX Index<span class="tdp-t2">with Members</span></button>
   </div>
 </div>
 
 <div class="pg-title">
-  <div class="pg-t1">S&amp;P 500 (SPX)</div>
+  <h1 class="pg-t1">S&amp;P 500 (SPX)</h1>
   <div class="pg-t2">Market · Sector · Stock · Strategy</div>
   <div class="pg-desc">Watch the SPX and its components rotate through the six Zones.</div>
 </div>
@@ -139,16 +140,16 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
     <div class="sp-lh">
       <div class="lh-hdr">
         <div class="lh-title-row"><span class="lh-title">Market and Factor</span></div>
-        <div style="text-align:center;font-size:10px;color:var(--td);margin-top:2px;letter-spacing:.04em;text-transform:uppercase">ETF / Indexes</div>
+        <div style="text-align:center;font-size:10px;color:var(--td);margin-top:2px;letter-spacing:.04em;text-transform:none">ETF / Indexes</div>
         <div class="lh-btns">
-          <button class="lh-btn active" data-grp="mkt" data-period="90" onclick="handleLHPeriod(this)">90 IR</button>
-          <button class="lh-btn"        data-grp="mkt" data-period="10" onclick="handleLHPeriod(this)">10 IR</button>
+          <button class="lh-btn active" data-grp="mkt" data-period="90" onclick="handleLHPeriod(this)">90-Day</button>
+          <button class="lh-btn"        data-grp="mkt" data-period="10" onclick="handleLHPeriod(this)">10-Day</button>
         </div>
       </div>
       <div class="lh-scroll">
         <table class="lh-table">
           <thead><tr>
-            <th>Tick</th><th>Name</th>
+            <th>Ticker</th><th>Name</th>
             <th class="sortable sort-active" id="mkt-lh-th" onclick="handleLHSort('mkt')" style="text-align:center">IR <span class="sort-arrow active" id="mkt-lh-arr">↓</span></th>
             <th style="text-align:center">Zn</th>
           </tr></thead>
@@ -190,14 +191,14 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
       <div class="lh-hdr">
         <div class="lh-title-row"><span class="lh-title">S&amp;P Sector ETFs</span></div>
         <div class="lh-btns">
-          <button class="lh-btn active" data-grp="sec" data-period="90" onclick="handleLHPeriod(this)">90 IR</button>
-          <button class="lh-btn"        data-grp="sec" data-period="10" onclick="handleLHPeriod(this)">10 IR</button>
+          <button class="lh-btn active" data-grp="sec" data-period="90" onclick="handleLHPeriod(this)">90-Day</button>
+          <button class="lh-btn"        data-grp="sec" data-period="10" onclick="handleLHPeriod(this)">10-Day</button>
         </div>
       </div>
       <div class="lh-scroll">
         <table class="lh-table">
           <thead><tr>
-            <th>Tick</th><th>Name</th>
+            <th>Ticker</th><th>Name</th>
             <th class="sortable sort-active" id="sec-lh-th" onclick="handleLHSort('sec')" style="text-align:center">IR <span class="sort-arrow active" id="sec-lh-arr">↓</span></th>
             <th style="text-align:center">Zn</th>
           </tr></thead>
@@ -215,8 +216,8 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
           <div class="rt-hdr">
             <span class="rt-title">Select Sector + Commodities</span>
             <div class="rt-btns">
-              <button class="rt-btn active" data-grp="sec-a" data-period="90" onclick="handleRTPeriod(this)">90 IR</button>
-              <button class="rt-btn"        data-grp="sec-a" data-period="10" onclick="handleRTPeriod(this)">10 IR</button>
+              <button class="rt-btn active" data-grp="sec-a" data-period="90" onclick="handleRTPeriod(this)">90-Day</button>
+              <button class="rt-btn"        data-grp="sec-a" data-period="10" onclick="handleRTPeriod(this)">10-Day</button>
             </div>
           </div>
           <div class="rt-scroll">
@@ -235,8 +236,8 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
           <div class="rt-hdr">
             <span class="rt-title">S&amp;P Specialty ETFs</span>
             <div class="rt-btns">
-              <button class="rt-btn active" data-grp="sec-b" data-period="90" onclick="handleRTPeriod(this)">90 IR</button>
-              <button class="rt-btn"        data-grp="sec-b" data-period="10" onclick="handleRTPeriod(this)">10 IR</button>
+              <button class="rt-btn active" data-grp="sec-b" data-period="90" onclick="handleRTPeriod(this)">90-Day</button>
+              <button class="rt-btn"        data-grp="sec-b" data-period="10" onclick="handleRTPeriod(this)">10-Day</button>
             </div>
           </div>
           <div class="rt-scroll">
@@ -272,14 +273,14 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
           <button class="ws-arrow" id="stk-ws-btn" onclick="handleStockArrow()">↓</button>
         </div>
         <div class="lh-btns">
-          <button class="lh-btn active" data-period="90" onclick="handleStockPeriod(this)">90 IR</button>
-          <button class="lh-btn"        data-period="10" onclick="handleStockPeriod(this)">10 IR</button>
+          <button class="lh-btn active" data-period="90" onclick="handleStockPeriod(this)">90-Day</button>
+          <button class="lh-btn"        data-period="10" onclick="handleStockPeriod(this)">10-Day</button>
         </div>
       </div>
       <div class="lh-scroll">
         <table class="lh-table">
           <thead><tr>
-            <th>Tick</th><th>Name</th>
+            <th>Ticker</th><th>Name</th>
             <th style="text-align:center">IR</th>
             <th style="text-align:center">Zn</th>
           </tr></thead>
@@ -322,14 +323,14 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
       <div class="lh-hdr">
         <div class="lh-title-row"><span class="lh-title">Option Strategy Indexes</span></div>
         <div class="lh-btns">
-          <button class="lh-btn active" data-grp="strat" data-period="90" onclick="handleLHPeriod(this)">90 IR</button>
-          <button class="lh-btn"        data-grp="strat" data-period="10" onclick="handleLHPeriod(this)">10 IR</button>
+          <button class="lh-btn active" data-grp="strat" data-period="90" onclick="handleLHPeriod(this)">90-Day</button>
+          <button class="lh-btn"        data-grp="strat" data-period="10" onclick="handleLHPeriod(this)">10-Day</button>
         </div>
       </div>
       <div class="lh-scroll">
         <table class="lh-table">
           <thead><tr>
-            <th>Tick</th><th>Name</th>
+            <th>Ticker</th><th>Name</th>
             <th class="sortable sort-active" id="strat-lh-th" onclick="handleLHSort('strat')" style="text-align:center">IR <span class="sort-arrow active" id="strat-lh-arr">↓</span></th>
             <th style="text-align:center">Zn</th>
           </tr></thead>
@@ -347,8 +348,8 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
           <div class="rt-hdr">
             <span class="rt-title">Strategy Indexes</span>
             <div class="rt-btns">
-              <button class="rt-btn active" data-grp="strat-a" data-period="90" onclick="handleRTPeriod(this)">90 IR</button>
-              <button class="rt-btn"        data-grp="strat-a" data-period="10" onclick="handleRTPeriod(this)">10 IR</button>
+              <button class="rt-btn active" data-grp="strat-a" data-period="90" onclick="handleRTPeriod(this)">90-Day</button>
+              <button class="rt-btn"        data-grp="strat-a" data-period="10" onclick="handleRTPeriod(this)">10-Day</button>
             </div>
           </div>
           <div class="rt-scroll">
@@ -367,8 +368,8 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
           <div class="rt-hdr">
             <span class="rt-title">Premium Income ETFs</span>
             <div class="rt-btns">
-              <button class="rt-btn active" data-grp="strat-b" data-period="90" onclick="handleRTPeriod(this)">90 IR</button>
-              <button class="rt-btn"        data-grp="strat-b" data-period="10" onclick="handleRTPeriod(this)">10 IR</button>
+              <button class="rt-btn active" data-grp="strat-b" data-period="90" onclick="handleRTPeriod(this)">90-Day</button>
+              <button class="rt-btn"        data-grp="strat-b" data-period="10" onclick="handleRTPeriod(this)">10-Day</button>
             </div>
           </div>
           <div class="rt-scroll">
@@ -400,8 +401,8 @@ const DATA_MKT=[
   mk('SPX', 'S&P 500',                              -22,-31, 45, 38),
   mk('XOE', 'S&P 500 Equal Weight',                  18, 12, -8,-14),
   mk('OEX', 'S&P 100',                              -18,-28, 42, 35),
-  mk('MID', 'S&P Midcap 400',                        35, 28,-22,-18),
-  mk('SML', 'S&P Smallcap 600',                      52, 44,-38,-30),
+  mk('MID', 'S&P MidCap 400',                        35, 28,-22,-18),
+  mk('SML', 'S&P SmallCap 600',                      52, 44,-38,-30),
   mk('RPV', 'S&P 500 Pure Value ETF',                28, 22,-15,-10),
   mk('RPG', 'S&P 500 Pure Growth ETF',              -35,-42, 58, 50),
   mk('XOEF','S&P 500 ex S&P 100 ETF',                14,  8, -5, -2),
@@ -414,11 +415,11 @@ const DATA_MKT=[
   mk('SPHQ','S&P 500 Quality ETF',                  -25,-33, 48, 42),
   mk('RWL', 'S&P 500 Revenue ETF',                   15, 10, -8, -4),
   mk('SPHD','S&P 500 High Div/Low Vol ETF',          42, 35,-28,-22),
-  mk('XMMO','S&P Midcap Momentum ETF',              -15,-22, 30, 24),
-  mk('XMHQ','S&P Midcap Quality ETF',                 5,  0, -3,  2),
-  mk('RWK', 'S&P Midcap 400 Revenue ETF',            20, 14,-12, -8),
-  mk('XMLV','S&P Midcap Low Volatility ETF',          35, 28,-24,-18),
-  mk('EWMC','S&P Midcap 400 Equal Weight ETF',       22, 16,-14,-10),
+  mk('XMMO','S&P MidCap Momentum ETF',              -15,-22, 30, 24),
+  mk('XMHQ','S&P MidCap Quality ETF',                 5,  0, -3,  2),
+  mk('RWK', 'S&P MidCap 400 Revenue ETF',            20, 14,-12, -8),
+  mk('XMLV','S&P MidCap Low Volatility ETF',          35, 28,-24,-18),
+  mk('EWMC','S&P MidCap 400 Equal Weight ETF',       22, 16,-14,-10),
   mk('XSHD','S&P SmallCap High Div/Low Vol ETF',     58, 50,-42,-36),
   mk('XSMO','S&P SmallCap Momentum ETF',             10,  5, -5, -2),
   mk('XSHQ','S&P SmallCap Quality ETF',              25, 18,-16,-10),
@@ -667,7 +668,7 @@ function buildHistogram(svgId,members){
     const color=ZCL[Math.floor(gi/4)],scx=BX+(gi+0.5)*SP;
     syms.forEach((sym,ri)=>{
       const y=BY-(ri+1)*SH+SH*0.75,m=members.find(x=>x.sym===sym);
-      const tip=m?`${m.sym} — ${m.name}  |  90-IR: ${irFmt(m.ir_90)}  |  Zone ${irToZone(m.ir_90)}`:sym;
+      const tip=m?`${m.sym} — ${m.name}  |  90-Day Implied Risk: ${irFmt(m.ir_90)}  |  Zone ${irToZone(m.ir_90)}`:sym;
       const isSPX=sym==='SPX';
       const fill=isSPX?'white':color,fw=isSPX?'900':'bold',fs=isSPX?10:9;
       const filt=isSPX?`filter="url(#gl-${svgId})"`:`filter="url(#sg-${svgId})"`;

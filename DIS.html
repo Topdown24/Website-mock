@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Walt Disney (DIS) — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Walt Disney (DIS) Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -27,11 +28,11 @@ body { color:#ddeeff; font-family:'Rajdhani',sans-serif; overflow:hidden; }
 .nav-back {
   background-color:#122e16; border:1px solid #243c58; color:#5a7a9a;
   font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700;
-  letter-spacing:.06em; text-transform:uppercase; padding:5px 14px; cursor:pointer;
+  letter-spacing:.06em; text-transform:none; padding:5px 14px; cursor:pointer;
 }
 .nav-back:hover { border-color:#3090d8; color:#ddeeff; }
 .nav-spacer { flex:1; }
-.alert-nav { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; color:#e83535; letter-spacing:.10em; text-transform:uppercase; display:none; animation:ap 1.1s ease-in-out infinite; }
+.alert-nav { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; color:#e83535; letter-spacing:.10em; text-transform:none; display:none; animation:ap 1.1s ease-in-out infinite; }
 .alert-nav.on { display:block; }
 @keyframes ap { 0%,100%{opacity:1} 50%{opacity:.35} }
 .search-box { background-color:#122e16; border:1px solid #243c58; color:#ddeeff; font-family:'Rajdhani',sans-serif; font-size:12px; padding:5px 10px; outline:none; width:160px; }
@@ -42,7 +43,7 @@ body { color:#ddeeff; font-family:'Rajdhani',sans-serif; overflow:hidden; }
 
 .sidebar { width:285px; min-width:285px; border-right:2px solid #243c58; display:flex; flex-direction:column; background-color:#163a1c !important; flex-shrink:0; overflow:hidden; }
 .sb-head { padding:8px 10px 7px; border-bottom:1px solid #1a2d44; flex-shrink:0; }
-.sb-title-main { text-align:center; font-weight:700; font-size:12px; color:#ddeeff; letter-spacing:.05em; text-transform:uppercase; }
+.sb-title-main { text-align:center; font-weight:700; font-size:12px; color:#ddeeff; letter-spacing:.05em; text-transform:none; }
 .sb-title-sub  { text-align:center; font-size:11px; color:#5a7a9a; margin-bottom:5px; }
 .sb-sector { text-align:center; margin-bottom:6px; }
 .sb-sector a { font-size:11px; font-weight:600; color:#c9a227; text-decoration:none; }
@@ -56,7 +57,7 @@ body { color:#ddeeff; font-family:'Rajdhani',sans-serif; overflow:hidden; }
 .sb-scroll::-webkit-scrollbar-track { background-color:#163a1c; }
 .sb-scroll::-webkit-scrollbar-thumb { background:#243c58; border-radius:2px; }
 .lh-table { width:100%; border-collapse:collapse; font-family:'Courier New',monospace; font-size:11px; }
-.lh-table th { background-color:#163a1c !important; color:#5a7a9a; padding:4px 6px; border-bottom:1px solid #1a2d44; position:sticky; top:0; font-size:10px; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+.lh-table th { background-color:#163a1c !important; color:#5a7a9a; padding:4px 6px; border-bottom:1px solid #1a2d44; position:sticky; top:0; font-size:10px; letter-spacing:.04em; text-transform:none; white-space:nowrap; }
 .lh-table th.sortable { cursor:pointer; user-select:none; }
 .lh-table th.sortable:hover { color:#ddeeff; }
 .lh-table th.lh-sort-active { color:#3090d8; }
@@ -75,7 +76,7 @@ body { color:#ddeeff; font-family:'Rajdhani',sans-serif; overflow:hidden; }
 .right-content::-webkit-scrollbar-track { background-color:#163a1c; }
 .right-content::-webkit-scrollbar-thumb { background:#243c58; border-radius:3px; }
 
-.alert-bar { display:none; text-align:center; font-family:'Rajdhani',sans-serif; font-size:17px; font-weight:700; color:#e83535; letter-spacing:.12em; text-transform:uppercase; padding:6px 0 2px; margin-bottom:4px; animation:ap 1.1s ease-in-out infinite; }
+.alert-bar { display:none; text-align:center; font-family:'Rajdhani',sans-serif; font-size:17px; font-weight:700; color:#e83535; letter-spacing:.12em; text-transform:none; padding:6px 0 2px; margin-bottom:4px; animation:ap 1.1s ease-in-out infinite; }
 .alert-bar.on { display:block; }
 
 .issue-title { text-align:center; font-family:'Rajdhani',sans-serif; font-size:24px; font-weight:700; color:#ddeeff; letter-spacing:.04em; margin-bottom:4px; }
@@ -93,11 +94,11 @@ body { color:#ddeeff; font-family:'Rajdhani',sans-serif; overflow:hidden; }
 .daily-status { text-align:center; font-size:15px; font-style:italic; color:#5a7a9a; line-height:1.55; margin:6px 0 10px; padding:4px 10px; }
 
 .options-section { background-color:#122e16; border:1px solid #1a2d44; padding:14px 18px 18px; margin-bottom:14px; }
-.options-label   { font-size:12px; font-weight:700; color:#c9a227; text-transform:uppercase; letter-spacing:.05em; margin-bottom:5px; }
+.options-label   { font-size:12px; font-weight:700; color:#c9a227; text-transform:none; letter-spacing:.05em; margin-bottom:5px; }
 .options-date    { font-size:12px; color:#5a7a9a; font-family:'Courier New',monospace; margin-bottom:8px; }
 .options-comment { font-size:15px; font-style:italic; color:#5a7a9a; line-height:1.65; }
 
-.section-heading { font-size:13px; font-weight:700; color:#c9a227; text-align:center; letter-spacing:.05em; text-transform:uppercase; margin:14px 0 8px; border-top:1px solid #243c58; padding-top:12px; }
+.section-heading { font-size:13px; font-weight:700; color:#c9a227; text-align:center; letter-spacing:.05em; text-transform:none; margin:14px 0 8px; border-top:1px solid #243c58; padding-top:12px; }
 
 .chart-wrap { background-color:#122e16 !important; border:1px solid #1a2d44; padding:8px 12px 10px; }
 .chart-head { font-size:12px; font-weight:700; color:#ddeeff; text-align:center; letter-spacing:.03em; margin-bottom:6px; }
@@ -114,7 +115,7 @@ canvas      { background-color:#122e16 !important; }
 <nav class="top-nav">
   <button class="nav-back" onclick="navTo('sector.html','sectorPage')">&#8592; Back</button>
   <div class="nav-spacer"></div>
-  <span class="alert-nav" id="alert-nav">&#9889; TRADING ALERT &#9889;</span>
+  <span class="alert-nav" id="alert-nav">&#9889; Trading Alert &#9889;</span>
   <div class="nav-spacer"></div>
   <input class="search-box" type="text" placeholder="Search ticker or name&#8230;"
          onkeydown="if(event.key==='Enter')doSearch(this.value)">
@@ -129,14 +130,14 @@ canvas      { background-color:#122e16 !important; }
         <a href="#" onclick="navTo('coming_soon.html','zonesPage');return false">Leisure / Entertainment</a>
       </div>
       <div class="period-btns">
-        <button class="p-btn active" data-period="90" onclick="handleIdxPeriod(this)">90 IR</button>
-        <button class="p-btn"        data-period="10" onclick="handleIdxPeriod(this)">10 IR</button>
+        <button class="p-btn active" data-period="90" onclick="handleIdxPeriod(this)">90-Day</button>
+        <button class="p-btn"        data-period="10" onclick="handleIdxPeriod(this)">10-Day</button>
       </div>
     </div>
     <div class="sb-scroll">
       <table class="lh-table">
         <thead><tr>
-          <th style="text-align:left">Tick</th>
+          <th style="text-align:left">Ticker</th>
           <th style="text-align:left">Name</th>
           <th class="sortable lh-sort-active" id="idx-th-ir" onclick="handleIdxSort()" style="text-align:center">IR <span class="sort-arrow active" id="idx-arr">&#8595;</span></th>
           <th style="text-align:center">Zn</th>
@@ -147,13 +148,13 @@ canvas      { background-color:#122e16 !important; }
   </aside>
 
   <main class="right-content" id="right-content" style="background-color:#163a1c">
-    <div class="alert-bar" id="alert-bar">&#9889; TRADING ALERT &#9889;</div>
-    <div class="issue-title">Walt Disney (DIS)</div>
+    <div class="alert-bar" id="alert-bar">&#9889; Trading Alert &#9889;</div>
+    <h1 class="issue-title">Walt Disney (DIS)</h1>
     <div class="issue-desc">The Walt Disney Company, together with its subsidiaries, is a diversified worldwide entertainment company. The Entertainment segment encompasses the Company's non-sports focused global film and episodic content production and distribution activities including Domestic (ABC Television Network; Disney, Freeform, FX and National Geographic branded television channels; eight owned ABC television stations), International (Disney, FX, National Geographic branded channels), a 50% equity investment in A&amp;E Global Media, and Disney+, a global direct-to-consumer service offering general entertainment and family programming.</div>
 
     <div class="two-col">
       <div>
-        <div class="hist-title">Expected Trading Range (90-day)</div>
+        <div class="hist-title">Expected Trading Range (90-Day)</div>
         <div class="range-display">
           <span class="range-low">$60</span>
           <span class="range-sep"> — </span>
@@ -162,7 +163,7 @@ canvas      { background-color:#122e16 !important; }
         <div class="histo-svg-box" id="histo90-box" style="background-color:#122e16"></div>
       </div>
       <div>
-        <div class="hist-title">Expected Trading Range (10-day)</div>
+        <div class="hist-title">Expected Trading Range (10-Day)</div>
         <div class="range-display">
           <span class="range-low">$89</span>
           <span class="range-sep"> — </span>
@@ -182,8 +183,8 @@ canvas      { background-color:#122e16 !important; }
 
     <div class="section-heading">Implied Risk Data</div>
     <div class="two-col">
-      <div class="chart-wrap" style="background-color:#122e16"><div class="chart-head" id="head-z90">DIS &#8212; 90-day Implied Risk</div><div class="chart-cv" style="background-color:#122e16"><canvas id="chart-z90" style="background-color:#122e16"></canvas></div></div>
-      <div class="chart-wrap" style="background-color:#122e16"><div class="chart-head" id="head-z10">DIS &#8212; 10-day Implied Risk</div><div class="chart-cv" style="background-color:#122e16"><canvas id="chart-z10" style="background-color:#122e16"></canvas></div></div>
+      <div class="chart-wrap" style="background-color:#122e16"><div class="chart-head" id="head-z90">DIS &#8212; 90-Day Implied Risk</div><div class="chart-cv" style="background-color:#122e16"><canvas id="chart-z90" style="background-color:#122e16"></canvas></div></div>
+      <div class="chart-wrap" style="background-color:#122e16"><div class="chart-head" id="head-z10">DIS &#8212; 10-Day Implied Risk</div><div class="chart-cv" style="background-color:#122e16"><canvas id="chart-z10" style="background-color:#122e16"></canvas></div></div>
     </div>
 
     <div class="section-heading" id="options-heading" style="display:none">Potential Options Strategies</div>
@@ -338,9 +339,9 @@ function buildPage(d){
   mkChart('chart-price',{type:'line',data:{labels:DATES30,datasets:[{label:'Close $',data:d.prices,borderColor:'#88cc44',pointBackgroundColor:'#88cc44',pointRadius:1.8,borderWidth:1.7,fill:false,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:lgd()},scales:{y:valY(function(v){return'$'+v.toFixed(0);}),x:xAx()}}});
   document.getElementById('head-iv').textContent=d.sym+' Implied Volatility ['+d.iv.toFixed(1)+'%]';
   mkChart('chart-iv',{type:'line',data:{labels:DATES30,datasets:[{label:'IV %',data:d.ivs,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:1.8,borderWidth:1.7,fill:false,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:lgd()},scales:{y:valY(function(v){return v.toFixed(1)+'%';}),x:xAx()}}});
-  document.getElementById('head-z90').textContent=d.sym+' \u2014 90-day Implied Risk ['+irFmt(d.ir_90)+']';
+  document.getElementById('head-z90').textContent=d.sym+' \u2014 90-Day Implied Risk ['+irFmt(d.ir_90)+']';
   mkChart('chart-z90',{type:'bar',data:{labels:DATES30,datasets:[{label:'90-Day Zone',data:d.z90,backgroundColor:d.z90.map(function(z){return ZCL[z-1]+'99';}),borderColor:d.z90.map(function(z){return ZCL[z-1];}),borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:lgd()},scales:{y:zY(),x:xAx()}}});
-  document.getElementById('head-z10').textContent=d.sym+' \u2014 10-day Implied Risk ['+irFmt(d.ir_10)+']';
+  document.getElementById('head-z10').textContent=d.sym+' \u2014 10-Day Implied Risk ['+irFmt(d.ir_10)+']';
   mkChart('chart-z10',{type:'line',data:{labels:DATES30,datasets:[{label:'10-Day Zone',data:d.z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2.5,borderWidth:1.8,fill:false,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:lgd()},scales:{y:zY(),x:xAx()}}});
 }
 

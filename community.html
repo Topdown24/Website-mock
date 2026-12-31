@@ -4,7 +4,8 @@
 <meta name="robots" content="noindex"><script>function DEMO_PAGE(s){s=String(s||'').toUpperCase();return (['OEX', 'VIX', 'DIS', 'XLF', 'PBE'].indexOf(s)>-1?s:'coming_soon')+'.html'}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Community Portfolios — Top Down Trading</title>
+<style>h1,h2.tdp-h{margin:0;font-size:inherit;font-weight:inherit}</style>
+<title>Community Portfolios Implied Risk | Top Down Trading</title>
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
@@ -40,7 +41,7 @@ body {
   background: var(--panel); border: 1px solid var(--border-lite);
   color: var(--dim); font-family: 'Rajdhani', sans-serif;
   font-size: 12px; font-weight: 700; letter-spacing: .06em;
-  text-transform: uppercase; padding: 5px 14px;
+  text-transform:none; padding: 5px 14px;
   cursor: pointer; transition: all .15s;
 }
 .nav-back:hover { border-color: var(--accent); color: var(--text); }
@@ -51,7 +52,7 @@ body {
 }
 .page-title-text {
   font-size: 15px; font-weight: 700; color: var(--text);
-  letter-spacing: .06em; text-transform: uppercase;
+  letter-spacing: .06em; text-transform:none;
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -115,7 +116,7 @@ body {
 .lh-table th {
   background: var(--panel-alt); color: var(--dim); padding: 4px 6px;
   border-bottom: 1px solid var(--border); position: sticky; top: 0;
-  font-size: 9px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  font-size: 9px; letter-spacing: .04em; text-transform:none; white-space: nowrap;
 }
 .lh-table th.sort-active { color: var(--accent); }
 .sort-arrow        { font-size: 9px; margin-left: 2px; opacity: .5; }
@@ -151,7 +152,7 @@ body {
 .access-title { font-size:18px; font-weight:700; color:var(--text); letter-spacing:.05em; margin-bottom:14px; }
 .access-text { font-size:15px; font-weight:600; color:var(--dim); line-height:1.65; max-width:540px; margin-bottom:28px; }
 .access-btns { display:flex; gap:12px; }
-.access-btn { padding:8px 24px; font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; transition:all .15s; }
+.access-btn { padding:8px 24px; font-family:'Rajdhani',sans-serif; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:none; cursor:pointer; transition:all .15s; }
 .access-btn.primary { background:rgba(48,144,216,0.12); border:1px solid var(--accent); color:var(--accent); }
 .access-btn.primary:hover { background:rgba(48,144,216,0.24); color:var(--text); }
 .access-btn.secondary { background:transparent; border:1px solid var(--border-lite); color:var(--dim); }
@@ -184,7 +185,7 @@ body {
 .histo-section { padding: 14px 14px 0; }
 .histo-label {
   font-size: 13px; font-weight: 700; color: var(--text);
-  text-align: center; letter-spacing: .04em; text-transform: uppercase;
+  text-align: center; letter-spacing: .04em; text-transform:none;
   margin-bottom: 8px;
 }
 .histo-svg-box {
@@ -224,7 +225,7 @@ body {
 }
 .panel-title-main {
   font-size: 13px; font-weight: 700; color: var(--text);
-  letter-spacing: .04em; text-transform: uppercase; text-align: center;
+  letter-spacing: .04em; text-transform:none; text-align: center;
 }
 .panel-title-sub {
   font-size: 11px; font-weight: 600; color: var(--dim);
@@ -237,7 +238,7 @@ body {
 .top10-table th {
   background: var(--panel); color: var(--dim); padding: 4px 6px;
   border-bottom: 1px solid var(--border); font-size: 9px;
-  letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  letter-spacing: .04em; text-transform:none; white-space: nowrap;
 }
 .top10-table td { padding: 4px 6px; border-bottom: 1px solid #0e1a28; white-space: nowrap; }
 .top10-table tr:hover td { background: #0f1e30; }
@@ -265,7 +266,7 @@ body {
 }
 .tip-header {
   font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700;
-  color: var(--gold); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--gold); letter-spacing: .06em; text-transform:none;
   margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid var(--border);
 }
 .tip-issue {
@@ -313,12 +314,12 @@ body {
 <div id="tdpNav">
   <div class="tdp-ham" onclick="tdpOpenMenu()">☰</div>
   <button class="tdp-back" onclick="tdpBack('portfolio.html','go')">← Back</button>
-  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="TICKER OR NAME" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
+  <div class="tdp-search"><div class="tdp-search-icon">🔍</div><input type="text" id="tdpSrch" placeholder="Ticker or Name" autocomplete="off"><div class="tdp-search-sub">Search</div></div>
   <div class="tdp-tabs">
   </div>
 </div>
   <div class="page-title-bar">
-    <span class="page-title-text">Community Portfolios</span>
+    <h1 class="page-title-text">Community Portfolios</h1>
   </div>
 </div>
 
@@ -351,8 +352,8 @@ body {
       <div class="sb-title-main">Community Portfolios</div>
       <div class="sb-title-sub">Weakest / Strongest</div>
       <div class="period-btns">
-        <button class="p-btn active" data-period="90" onclick="handleLhPeriod(this)">90 IR</button>
-        <button class="p-btn"        data-period="10" onclick="handleLhPeriod(this)">10 IR</button>
+        <button class="p-btn active" data-period="90" onclick="handleLhPeriod(this)">90-Day</button>
+        <button class="p-btn"        data-period="10" onclick="handleLhPeriod(this)">10-Day</button>
       </div>
     </div>
     <div class="sb-scroll">
@@ -376,8 +377,8 @@ body {
     <div class="page-intro">
       <div class="intro-title">Community Portfolios</div>
       <ul class="intro-bullets">
-        <li>Once you've registered your Personal Portfolio and chosen your Moniker, your portfolio's average IR score is measured daily against every other active member of the community — giving you a live read on where you stand relative to your peers.</li>
-        <li>Curious why another portfolio is outranking yours? <strong>Roll your cursor over any Moniker symbol in the list to the left</strong> to see the individual issues driving that portfolio's score, ranked by whichever IR period you're currently viewing.</li>
+        <li>Once you've registered your Personal Portfolio and chosen your Moniker, your portfolio's average Implied Risk score is measured daily against every other active member of the community — giving you a live read on where you stand relative to your peers.</li>
+        <li>Curious why another portfolio is outranking yours? <strong>Roll your cursor over any Moniker symbol in the list to the left</strong> to see the individual issues driving that portfolio's score, ranked by whichever Implied Risk period you're currently viewing.</li>
         <li>The community's top-performing portfolios each quarter earn a recognition badge — a quiet acknowledgment that the reversion-to-mean process is working and that patience is being rewarded.</li>
         <li><strong>Only active portfolios are displayed here.</strong> Any portfolio that has gone 30 days without an adjustment is automatically removed from the community rankings to keep the comparison meaningful and current.</li>
       </ul>
@@ -390,16 +391,16 @@ body {
          and OWN_PORTFOLIO with database push + localStorage('portfolioChoices').
     -->
     <div class="histo-section">
-      <div class="histo-label">Community Portfolios Histogram — 90-Day Average IR</div>
+      <div class="histo-label">Community Portfolios Histogram — 90-Day Average Implied Risk</div>
       <div class="histo-svg-box">
         <svg id="commHisto" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
       </div>
       <div class="comm-comment">
         <div class="comm-comment-text">
-          This week the community's center of gravity shifted slightly toward Zone 3, with the average portfolio IR
+          This week the community's center of gravity shifted slightly toward Zone 3, with the average portfolio Implied Risk
           edging from −4 to +6 — a small but meaningful move toward oversold territory. Bond and commodity ETFs
           continue to anchor the strongest portfolios, while technology-heavy portfolios feel the drag of overbought
-          readings in NVDA and META. If your portfolio lags the community average, review your 10-day IR column
+          readings in NVDA and META. If your portfolio lags the community average, review your 10-day Implied Risk column
           for early signs of reversion beginning to take hold.
         </div>
       </div>
@@ -417,7 +418,7 @@ body {
         <table class="top10-table">
           <thead><tr>
             <th style="text-align:center">#</th>
-            <th style="text-align:left">Symbol</th>
+            <th style="text-align:left">Ticker</th>
             <th style="text-align:center">Portfolios</th>
             <th style="text-align:center">Avg 90-Day IR</th>
           </tr></thead>
@@ -434,11 +435,11 @@ body {
         <div class="chart-cv"><canvas id="comm-chart"></canvas></div>
         <div class="comm-scores">
           <div class="comm-score-item">
-            <span class="comm-score-lbl">Community 90 IR =</span>
+            <span class="comm-score-lbl">Community 90-Day Implied Risk =</span>
             <span class="comm-score-val" id="comm-curr-90">—</span>
           </div>
           <div class="comm-score-item">
-            <span class="comm-score-lbl">Community 10 IR =</span>
+            <span class="comm-score-lbl">Community 10-Day Implied Risk =</span>
             <span class="comm-score-val" id="comm-curr-10">—</span>
           </div>
         </div>
@@ -668,8 +669,8 @@ function buildCommHistogram() {
       const fill   = d.own ? '#ffffff' : ZCL[irToZone(d.ir)-1];
       const filter = d.own ? 'url(#cO)' : 'url(#cS)';
       const tip    = d.own
-        ? `YOUR PORTFOLIO: ${d.sym}  |  Avg 90-IR: ${irFmt(d.ir)}  |  Zone ${irToZone(d.ir)}`
-        : `${d.sym}  |  Avg 90-IR: ${irFmt(d.ir)}  |  Zone ${irToZone(d.ir)}`;
+        ? `Your Portfolio: ${d.sym}  |  Avg 90-Day Implied Risk: ${irFmt(d.ir)}  |  Zone ${irToZone(d.ir)}`
+        : `${d.sym}  |  Avg 90-Day Implied Risk: ${irFmt(d.ir)}  |  Zone ${irToZone(d.ir)}`;
       mk+=`<text x="${scx}" y="${sy}" text-anchor="middle"
             font-family="'Courier New',monospace" font-size="${SFS}"
             font-weight="bold" fill="${fill}"
