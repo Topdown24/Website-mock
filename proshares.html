@@ -91,6 +91,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 </style>
 <style>.sidebar-scroll::after{content:"";display:block;height:44px;margin:10px 8px 6px;border:1px solid var(--border,#1a2d44);border-radius:3px;background:rgba(255,255,255,0.02)}/*tdp-sbfoot*/</style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -246,25 +248,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 // ═══════════════════════════════════════
 
 const ALL_DATA = [
-  {t:'BITO', name:'Bitcoin ETF',                          ir90: 88,ir10: 82,ir90_3mo: 65,ir10_3mo: 58},
-  {t:'BETE', name:'Bitcoin & Ether Equal Weight ETF',     ir90: 82,ir10: 75,ir90_3mo: 58,ir10_3mo: 52},
-  {t:'BWTH', name:'Bitcoin & Ether Market Cap Wt ETF',    ir90: 78,ir10: 72,ir90_3mo: 55,ir10_3mo: 48},
-  {t:'KRYP', name:'CoinDesk 20 Crypto ETF',               ir90: 72,ir10: 65,ir90_3mo: 48,ir10_3mo: 42},
-  {t:'EETH', name:'Ether ETF',                            ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'ION',  name:'S&P Global Core Battery Metals ETF',   ir90: 58,ir10: 52,ir90_3mo: 35,ir10_3mo: 28},
-  {t:'OILK', name:'K-1 Free Crude Oil ETF',               ir90: 52,ir10: 45,ir90_3mo: 28,ir10_3mo: 22},
-  {t:'RINF', name:'Inflation Expectations ETF',           ir90: 45,ir10: 38,ir90_3mo: 25,ir10_3mo: 18},
-  {t:'PAWZ', name:'Pet Care ETF',                         ir90: 42,ir10: 38,ir90_3mo: 18,ir10_3mo: 12},
-  {t:'SUPL', name:'Supply Chain Logistics ETF',           ir90: 28,ir10: 22,ir90_3mo: 12,ir10_3mo:  5},
-  {t:'MAKX', name:'S&P Kensho Smart Factories ETF',       ir90: 22,ir10: 18,ir90_3mo:  8,ir10_3mo:  2},
-  {t:'TINT', name:'Smart Materials ETF',                  ir90: 18,ir10: 15,ir90_3mo:  5,ir10_3mo:  2},
-  {t:'ONLN', name:'Online Retail ETF',                    ir90: 15,ir10: 12,ir90_3mo:  2,ir10_3mo: -5},
-  {t:'HDG',  name:'Hedge Replication ETF',                ir90:  8,ir10:  5,ir90_3mo: 22,ir10_3mo: 18},
-  {t:'ODT',  name:'On Demand ETF',                        ir90: -8,ir10:-12,ir90_3mo:  8,ir10_3mo:  5},
-  {t:'DAT',  name:'Big Data Refiners ETF',                ir90:-15,ir10:-18,ir90_3mo: -2,ir10_3mo: -8},
-  {t:'TINY', name:'Nanotechnology ETF',                   ir90:-22,ir10:-25,ir90_3mo: -8,ir10_3mo:-12},
-  {t:'QQQA', name:'Nasdaq-100 Dorsey Wright Momentum ETF',ir90:-38,ir10:-42,ir90_3mo:-22,ir10_3mo:-28},
-  {t:'VERS', name:'Metaverse ETF',                        ir90:-48,ir10:-52,ir90_3mo:-32,ir10_3mo:-38}
+  ...MOCK.rows('BITO BETE BWTH KRYP EETH ION OILK RINF PAWZ SUPL MAKX TINT ONLN HDG ODT DAT TINY QQQA VERS')
 ];
 
 const WITH_TICKERS = ['ONLN','PAWZ','QQQA','TINY','DAT','VERS','TINT','MAKX','SUPL'];

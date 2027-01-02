@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 :root {
   --border:#1a2d44; --border-lite:#243c58; --text:#ddeeff; --dim:#5a7a9a;
@@ -173,7 +175,7 @@ canvas      { background-color:#122e16 !important; }
       </div>
     </div>
 
-    <div class="daily-status">Disney (DIS) is in <b class="hl">Zone 4</b> with a 90-day Implied Risk (IR) reading of <b class="hl">-17</b> and a 10-day Implied Risk (IR) reading of <b class="hl">+21</b>.</div>
+    <div class="daily-status">Disney (DIS) is in <b class="hl" data-mock="DIS zone90"></b> with a 90-day Implied Risk (IR) reading of <b class="hl" data-mock="DIS ir90"></b> and a 10-day Implied Risk (IR) reading of <b class="hl" data-mock="DIS ir10"></b>.</div>
 
     <div class="section-heading">Market Data</div>
     <div class="two-col">
@@ -212,22 +214,17 @@ function irCls(v){return v>0?'pos':v<0?'neg':'zer';}
 function trunc(s,n){return s.length>n?s.slice(0,n)+'\u2026':s;}
 
 var DIS={
-  sym:'DIS',ir_90:-17,ir_10:21,price:99.00,iv:28.0,
-  range_90:{low:60,high:146},range_10:{low:89,high:117},
+  sym:'DIS',ir_90:MOCK.get('DIS').ir90,ir_10:MOCK.get('DIS').ir10,price:MOCK.get('DIS').price,iv:MOCK.get('DIS').iv,
+  range_90:{low:MOCK.get('DIS').low,high:MOCK.get('DIS').high},range_10:{low:MOCK.s.DIS.r10[0],high:MOCK.s.DIS.r10[1]},
   indexes:[
-    {sym:'PEJ', name:'Invesco Dyn Leisure',   ir_90:34, ir_10:28},
-    {sym:'XLY', name:'Consumer Discret SPDR', ir_90:22, ir_10:15},
-    {sym:'XLC', name:'Comm Services SPDR',    ir_90:8,  ir_10:-3},
-    {sym:'OEX', name:'S&P 100 Index',         ir_90:8,  ir_10:5 },
-    {sym:'SPX', name:'S&P 500 Index',         ir_90:-5, ir_10:-8},
-    {sym:'DJIA',name:'Dow Jones Indus Avg',   ir_90:-12,ir_10:-18}
+    ...MOCK.rows('PEJ XLY XLC OEX SPX DJX')
   ],
-  z90:[4,4,4,4,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],
-  z10:[4,4,3,3,3,4,4,3,3,3,3,3,4,4,3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],
-  prices:[96.2,95.8,96.5,97.1,97.8,98.2,97.9,98.5,99.1,99.8,100.2,99.7,99.3,98.8,99.5,100.1,100.8,101.2,100.5,99.8,99.2,98.7,99.1,99.5,100.0,99.8,99.4,98.9,99.1,99.0],
-  ivs:[28.5,29.1,28.8,27.6,26.9,27.3,28.1,29.5,30.2,29.8,28.4,27.9,28.1,28.6,29.0,28.5,27.8,27.1,26.8,27.5,28.2,29.1,30.5,31.2,30.8,29.7,28.9,28.1,27.8,28.0],
-  optionsDate:'4/28',
-  optionsComment:'With DIS in Zone 4, neutral strategies apply. IV is near normal at 28%, supporting moderate premium-based plays. Bull Spreads, Bear Spreads, and Buy Writes are all appropriate. The Leisure sector (PEJ) is in Zone 2, more oversold than DIS itself, suggesting the sector may be recovering. A mild upside bias favors Buy Writes and Bull Spreads over pure neutral plays. The broader market (SPX) sits in Zone 4 alongside DIS, confirming the neutral backdrop. Neutral-to-bullish strategies are reasonable; wait for IV to lift before committing to short-premium positions.'
+  z90:MOCK.z('DIS','a'),
+  z10:MOCK.z('DIS','b'),
+  prices:MOCK.last('DIS','p',30),
+  ivs:MOCK.s.DIS.v,
+  optionsDate:'12/31',
+  optionsComment:'Disney is just below neutral, in Zone 3 at '+MOCK.fmt(MOCK.get('DIS').ir90)+', so neutral strategies apply. Implied volatility is '+MOCK.get('DIS').iv+'%, a moderate level. Buy Writes and Bull Spreads fit best while the stock is on the oversold side. The Leisure ETF (PEJ) and the S&P 500 (SPX) are both in Zone 4, so neither the sector nor the market is stretched enough to change that view.'
 };
 
 var idxPeriod='90',idxDir=1;
@@ -340,13 +337,12 @@ function buildPage(d){
   document.getElementById('head-iv').textContent=d.sym+' Implied Volatility ['+d.iv.toFixed(1)+'%]';
   mkChart('chart-iv',{type:'line',data:{labels:DATES30,datasets:[{label:'IV %',data:d.ivs,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:1.8,borderWidth:1.7,fill:false,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:lgd()},scales:{y:valY(function(v){return v.toFixed(1)+'%';}),x:xAx()}}});
   document.getElementById('head-z90').textContent=d.sym+' \u2014 90-Day Implied Risk ['+irFmt(d.ir_90)+']';
-  mkChart('chart-z90',{type:'bar',data:{labels:DATES30,datasets:[{label:'90-Day Zone',data:d.z90,backgroundColor:d.z90.map(function(z){return ZCL[z-1]+'99';}),borderColor:d.z90.map(function(z){return ZCL[z-1];}),borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:lgd()},scales:{y:zY(),x:xAx()}}});
+  mkChart('chart-z90',{type:'bar',data:{labels:DATES30,datasets:[{label:'90-Day Zone',data:d.z90,backgroundColor:d.z90.map(function(z){return ZCL[Math.round(z)-1]+'99';}),borderColor:d.z90.map(function(z){return ZCL[Math.round(z)-1];}),borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:lgd()},scales:{y:zY(),x:xAx()}}});
   document.getElementById('head-z10').textContent=d.sym+' \u2014 10-Day Implied Risk ['+irFmt(d.ir_10)+']';
   mkChart('chart-z10',{type:'line',data:{labels:DATES30,datasets:[{label:'10-Day Zone',data:d.z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2.5,borderWidth:1.8,fill:false,tension:0.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:lgd()},scales:{y:zY(),x:xAx()}}});
 }
 
-function genDates30(){var d=[],c=new Date(),n=0;while(n<30){if(c.getDay()!==0&&c.getDay()!==6){d.unshift(c.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}c.setDate(c.getDate()-1);}return d;}
-var DATES30=genDates30();
+var DATES30=MOCK.dates.slice(-30);
 
 try { buildPage(DIS); } catch(e) { console.error('buildPage failed:',e); }
 

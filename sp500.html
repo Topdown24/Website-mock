@@ -9,6 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+<script src="mockseries.js"></script>
+
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow-x:hidden;min-height:100vh}
@@ -165,7 +168,7 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
       </div>
       <div class="chart-pair">
         <div class="chart-wrap">
-          <div class="chart-head">S&amp;P 500 Pure Growth ETF (RFG)</div>
+          <div class="chart-head">S&amp;P 500 Pure Growth ETF (RPG)</div>
           <div class="chart-sub">90-Day Zone · 10-Day Zone · 30 Days</div>
           <div class="chart-cv"><canvas id="chart-rfg"></canvas></div>
         </div>
@@ -396,148 +399,67 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
 
 <script>
 // ── DATA ─────────────────────────────────────────────────────
-const mk=(sym,name,i9,i1,m9,m1)=>({sym,name,ir_90:i9,ir_10:i1,ir_90_3mo:m9,ir_10_3mo:m1});
 
 const DATA_MKT=[
-  mk('SPX', 'S&P 500',                              -22,-31, 45, 38),
-  mk('XOE', 'S&P 500 Equal Weight',                  18, 12, -8,-14),
-  mk('OEX', 'S&P 100',                              -18,-28, 42, 35),
-  mk('MID', 'S&P MidCap 400',                        35, 28,-22,-18),
-  mk('SML', 'S&P SmallCap 600',                      52, 44,-38,-30),
-  mk('RPV', 'S&P 500 Pure Value ETF',                28, 22,-15,-10),
-  mk('RPG', 'S&P 500 Pure Growth ETF',              -35,-42, 58, 50),
-  mk('XOEF','S&P 500 ex S&P 100 ETF',                14,  8, -5, -2),
-  mk('RZV', 'S&P SmallCap 600 Pure Value',           62, 55,-44,-38),
-  mk('RZG', 'S&P SmallCap 600 Pure Growth',          44, 36,-28,-22),
-  mk('RFV', 'S&P MidCap 400 Pure Value',             38, 30,-24,-18),
-  mk('RFG', 'S&P MidCap 400 Pure Growth',            -8,-15, 22, 18),
+  MOCK.row('SPX'),
+  MOCK.row('XOE'),
+  MOCK.row('OEX'),
+  MOCK.row('MID'),
+  MOCK.row('SML'),
+  MOCK.row('RPV'),
+  MOCK.row('RPG'),
+  MOCK.row('XOEF'),
+  MOCK.row('RZV'),
+  MOCK.row('RZG'),
+  MOCK.row('RFV'),
+  MOCK.row('RFG'),
   // ── Factor ETFs ──
-  mk('SPMO','S&P 500 Momentum ETF',                 -30,-38, 52, 46),
-  mk('SPHQ','S&P 500 Quality ETF',                  -25,-33, 48, 42),
-  mk('RWL', 'S&P 500 Revenue ETF',                   15, 10, -8, -4),
-  mk('SPHD','S&P 500 High Div/Low Vol ETF',          42, 35,-28,-22),
-  mk('XMMO','S&P MidCap Momentum ETF',              -15,-22, 30, 24),
-  mk('XMHQ','S&P MidCap Quality ETF',                 5,  0, -3,  2),
-  mk('RWK', 'S&P MidCap 400 Revenue ETF',            20, 14,-12, -8),
-  mk('XMLV','S&P MidCap Low Volatility ETF',          35, 28,-24,-18),
-  mk('EWMC','S&P MidCap 400 Equal Weight ETF',       22, 16,-14,-10),
-  mk('XSHD','S&P SmallCap High Div/Low Vol ETF',     58, 50,-42,-36),
-  mk('XSMO','S&P SmallCap Momentum ETF',             10,  5, -5, -2),
-  mk('XSHQ','S&P SmallCap Quality ETF',              25, 18,-16,-10),
-  mk('RWJ', 'S&P SmallCap 600 Revenue ETF',          42, 35,-28,-22),
-  mk('EQWL','S&P 100 Equal Weight ETF',              -5,-12, 18, 14),
+  ...MOCK.rows('SPMO SPHQ'),
+  MOCK.row('RWL'),
+  ...MOCK.rows('SPHD XMMO XMHQ'),
+  MOCK.row('RWK'),
+  ...MOCK.rows('XMLV EWMC XSHD XSMO XSHQ'),
+  MOCK.row('RWJ'),
+  MOCK.row('EQWL'),
 ];
 
 const DATA_SEC=[
-  mk('SPX','S&P 500',-22,-31,45,38),
-  mk('XLC','Communication Services',-45,-52,62,55),mk('XLY','Consumer Discretionary',-38,-44,55,48),
-  mk('XLP','Consumer Staples',42,35,-28,-22),mk('XLE','Energy',68,60,-50,-42),
-  mk('XLF','Financial',8,2,-4,2),mk('XLV','Healthcare',55,48,-38,-32),
-  mk('XLI','Industrials',22,15,-12,-8),mk('XLK','Information Technology',-52,-60,68,62),
-  mk('XLB','Materials',35,28,-22,-16),mk('XLRE','Real Estate',72,65,-55,-48),
-  mk('XLU','Utilities',65,58,-48,-42),mk('GLD','Gold ETF',-75,-80,85,78),
-  mk('SLV','Silver ETF',-48,-55,65,58),
-  mk('XTN','S&P Transportation ETF',18,12,-8,-4),mk('XTL','S&P Telecom ETF',-15,-22,32,26),
-  mk('XSW','S&P Software & Services ETF',-42,-50,58,52),mk('XSD','S&P Semiconductor ETF',-62,-68,75,70),
-  mk('XRT','S&P Retail ETF',-8,-15,22,18),mk('KRE','S&P Regional Banking ETF',45,38,-32,-26),
-  mk('XPH','S&P Pharmaceuticals ETF',38,30,-25,-20),mk('XOP','S&P Oil & Gas E&P ETF',58,50,-42,-36),
-  mk('XES','S&P Oil & Gas Equip ETF',52,44,-38,-30),mk('XME','S&P Metals & Mining ETF',48,40,-35,-28),
-  mk('KIE','S&P Insurance ETF',-5,-12,18,14),mk('XHB','S&P Homebuilders ETF',28,22,-18,-12),
-  mk('XHS','S&P Health Care Services ETF',42,35,-28,-22),mk('XHE','S&P Health Care Equip ETF',35,28,-22,-16),
-  mk('KCE','S&P Capital Markets ETF',-18,-25,35,28),mk('XBI','S&P Biotech ETF',75,68,-58,-50),
-  mk('KBE','S&P Bank ETF',12,5,-6,-2),mk('XAR','S&P Aerospace & Defense ETF',-2,-8,15,10),
+  ...MOCK.rows('SPX XLC XLY XLP XLE XLF XLV XLI XLK XLB XLRE XLU GLD SLV XTN XTL XSW XSD XRT KRE XPH XOP XES XME KIE XHB XHS XHE KCE XBI KBE XAR'),
 ];
 const DATA_SEC_A=DATA_SEC.slice(0,14);
 const DATA_SEC_B=DATA_SEC.slice(14);
 // SPX factor ETFs — added to sector histogram and LH toggle only
 const DATA_SEC_FACTOR=[
-  mk('SPMO','S&P 500 Momentum ETF',                 -30,-38, 52, 46),
-  mk('SPHQ','S&P 500 Quality ETF',                  -25,-33, 48, 42),
-  mk('RWL', 'S&P 500 Revenue ETF',                   15, 10, -8, -4),
-  mk('SPHD','S&P 500 High Div/Low Vol ETF',          42, 35,-28,-22),
+  ...MOCK.rows('SPMO SPHQ'),
+  MOCK.row('RWL'),
+  MOCK.row('SPHD'),
 ];
 const DATA_SEC_FULL=[...DATA_SEC,...DATA_SEC_FACTOR];
 
 const DATA_STRAT_HISTO=[
-  mk('SPX','S&P 500',-22,-31,45,38),
-  mk('BXMN','S&P 500 BuyWrite NTR Index',-28,-35,50,44),mk('BXM','S&P 500 BuyWrite Index',-24,-32,46,40),
-  mk('PUT','S&P 500 PutWrite Index',-18,-26,40,34),mk('XCLR','S&P 500 95-110 Collar Index',12,6,-10,-6),
-  mk('BFLY','S&P 500 Iron Butterfly Index',8,2,-6,-3),mk('RXM','S&P 500 Risk Reversal Index',-42,-50,60,54),
-  mk('SPRO','S&P 500 Buffer Protect Index',22,16,-14,-10),mk('XYLD','S&P 500 Covered Call ETF',-20,-28,42,36),
-  mk('IVVW','S&P 500 BuyWrite ETF',-25,-33,48,42),mk('PBP','S&P 500 Index BuyWrite ETF',-22,-30,45,38),
-  mk('PHDG','S&P 500 Downside Hedged ETF',35,28,-24,-18),mk('VIN','Near Term SPX IV',-55,-62,68,62),
-  mk('VIF','Far Term SPX IV',-48,-55,62,56),
-  mk('XLCI','SS Comm Svc Premium Income ETF',-38,-45,56,50),mk('XLYI','SS Cons Disc Premium Income ETF',-32,-40,52,46),
-  mk('XLSI','SS Cons Staples Premium Income ETF',38,31,-26,-20),mk('XLEI','SS Energy Premium Income ETF',62,55,-45,-38),
-  mk('XLFI','SS Financial Premium Income ETF',6,0,-3,2),mk('XLVI','SS Health Care Premium Income ETF',50,43,-35,-28),
-  mk('XLII','SS Industrial Premium Income ETF',18,12,-12,-8),mk('XLBI','SS Materials Premium Income ETF',42,35,-28,-22),
-  mk('XLRI','SS Real Estate Premium Income ETF',68,61,-50,-44),mk('XLKI','SS Technology Premium Income ETF',-48,-55,64,58),
-  mk('XLUI','SS Utilities Premium Income ETF',60,53,-44,-38),
+  ...MOCK.rows('SPX BXMN BXM PUT XCLR BFLY RXM SPRO XYLD IVVW PBP PHDG VIN VIF XLCI XLYI XLSI XLEI XLFI XLVI XLII XLBI XLRI XLKI XLUI'),
 ];
 const DATA_STRAT_TOGGLE=[
   ...DATA_STRAT_HISTO,
-  mk('SXVY','VIX Short Term Futures ETF',-72,-78,80,74),
-  mk('VXMT','VIX Midterm Futures ETF',-65,-72,74,68),
-  mk('VIXY','ProShares VIX Short-Term ETF',-68,-75,77,71),
+  ...MOCK.rows('SXVY VXMT VIXY'),
 ];
 const DATA_STRAT_A=[...DATA_STRAT_HISTO.slice(0,14),...DATA_STRAT_TOGGLE.slice(-3)];
 const DATA_STRAT_B=DATA_STRAT_HISTO.slice(14);
 
-const STOCK_W90=[
-  {sym:'MRNA',name:'Moderna Inc',ir:96},{sym:'ALGN',name:'Align Technology',ir:91},
-  {sym:'ENPH',name:'Enphase Energy',ir:88},{sym:'SEDG',name:'SolarEdge Technologies',ir:85},
-  {sym:'BIIB',name:'Biogen Inc',ir:83},{sym:'WBA',name:'Walgreens Boots Alliance',ir:81},
-  {sym:'CVS',name:'CVS Health',ir:78},{sym:'ILMN',name:'Illumina Inc',ir:76},
-  {sym:'FMC',name:'FMC Corp',ir:73},{sym:'MTCH',name:'Match Group Inc',ir:71},
-  {sym:'PARA',name:'Paramount Global',ir:69},{sym:'WBD',name:'Warner Bros Discovery',ir:67},
-  {sym:'MPW',name:'Medical Properties Trust',ir:64},{sym:'DVN',name:'Devon Energy',ir:62},
-  {sym:'APA',name:'APA Corporation',ir:60},{sym:'CMA',name:'Comerica Inc',ir:58},
-  {sym:'ZION',name:'Zions Bancorporation',ir:56},{sym:'KEY',name:'KeyCorp',ir:54},
-  {sym:'RF',name:'Regions Financial',ir:52},{sym:'CFG',name:'Citizens Financial Grp',ir:50},
-  {sym:'MOS',name:'Mosaic Co',ir:48},{sym:'LKQ',name:'LKQ Corporation',ir:46},
-  {sym:'NWSA',name:'News Corp Class A',ir:44},{sym:'BEN',name:'Franklin Resources',ir:42},
-  {sym:'CTLT',name:'Catalent Inc',ir:40},{sym:'VTRS',name:'Viatris Inc',ir:38},
-  {sym:'CZR',name:'Caesars Entertainment',ir:36},{sym:'HST',name:'Host Hotels & Resorts',ir:34},
-  {sym:'NCLH',name:'Norwegian Cruise Line',ir:34},{sym:'CCL',name:'Carnival Corporation',ir:34},
-];
-const STOCK_S90=[
-  {sym:'NVDA',name:'NVIDIA Corporation',ir:-94},{sym:'META',name:'Meta Platforms Inc',ir:-90},
-  {sym:'GOOG',name:'Alphabet Inc Class C',ir:-86},{sym:'MSFT',name:'Microsoft Corporation',ir:-83},
-  {sym:'AMZN',name:'Amazon.com Inc',ir:-80},{sym:'AAPL',name:'Apple Inc',ir:-77},
-  {sym:'AVGO',name:'Broadcom Inc',ir:-74},{sym:'NFLX',name:'Netflix Inc',ir:-71},
-  {sym:'NOW',name:'ServiceNow Inc',ir:-68},{sym:'PANW',name:'Palo Alto Networks',ir:-65},
-  {sym:'ANET',name:'Arista Networks',ir:-63},{sym:'GEV',name:'GE Vernova',ir:-61},
-  {sym:'VST',name:'Vistra Corp',ir:-59},{sym:'CEG',name:'Constellation Energy',ir:-57},
-  {sym:'LLY',name:'Eli Lilly & Co',ir:-55},{sym:'UNH',name:'UnitedHealth Group',ir:-53},
-  {sym:'LMT',name:'Lockheed Martin',ir:-51},{sym:'NOC',name:'Northrop Grumman',ir:-49},
-  {sym:'GD',name:'General Dynamics',ir:-47},{sym:'RTX',name:'RTX Corporation',ir:-45},
-  {sym:'JPM',name:'JPMorgan Chase',ir:-43},{sym:'GS',name:'Goldman Sachs Group',ir:-41},
-  {sym:'AXP',name:'American Express',ir:-39},{sym:'BLK',name:'BlackRock Inc',ir:-37},
-  {sym:'CB',name:'Chubb Limited',ir:-35},{sym:'PGR',name:'Progressive Corporation',ir:-33},
-  {sym:'WMT',name:'Walmart Inc',ir:-33},{sym:'COST',name:'Costco Wholesale',ir:-33},
-  {sym:'MRK',name:'Merck & Co',ir:-33},{sym:'JNJ',name:'Johnson & Johnson',ir:-33},
-];
-const STOCK_W10=STOCK_W90.map((r,i)=>({...r,ir:Math.min(99,r.ir+(i%3===0?4:i%3===1?-3:2))}));
-const STOCK_S10=STOCK_S90.map((r,i)=>({...r,ir:Math.max(-99,r.ir+(i%3===0?-5:i%3===1?3:-2))}));
-const STOCK_SETS={'90':{w:STOCK_W90,s:STOCK_S90},'10':{w:STOCK_W10,s:STOCK_S10}};
-const DENSITY_COUNTS=[8,12,17,20,26,34,41,44,46,49,44,38,31,22,15,10,8,6,5,4,3,2,2,1];
+/* the 30 weakest and 30 strongest stocks for each period */
+const pickStocks=k=>{const a=MOCK.stocks(o=>o.stock===1).map(r=>({sym:r.sym,name:r.name,ir:r[k]})).sort((x,y)=>y.ir-x.ir);return {w:a.slice(0,30),s:a.slice(-30).reverse()};};
+const STOCK_SETS={'90':pickStocks('ir90'),'10':pickStocks('ir10')};
+const DENSITY_COUNTS=MOCK.counts.SPX;
 
-function genDates30(){
-  const d=[];let cur=new Date(2026,3,24),n=0;
-  while(n<30){if(cur.getDay()!==0&&cur.getDay()!==6){d.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}cur.setDate(cur.getDate()-1);}
-  return d;
-}
-const DATES30=genDates30();
-const SPY_Z90=[3,3,3,3,4,4,3,3,4,4,4,4,4,4,4,4,5,4,4,4,4,4,4,4,4,4,4,4,4,4];
-const SPY_Z10=[3,3,4,4,3,3,3,4,5,5,4,4,4,5,5,5,5,4,4,4,5,5,4,4,4,5,5,4,4,5];
-const RSP_Z90=[3,3,3,3,3,3,3,3,3,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3];
-const RSP_Z10=[3,3,3,4,4,3,3,3,4,4,5,4,3,3,3,3,2,3,3,3,3,3,2,3,3,3,3,3,3,2];
-// RFG (MidCap 400 Pure Growth) — currently Zone 4/5 territory, slight recovery arc
-const RFG_Z90=[2,2,2,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4];
-const RFG_Z10=[2,3,2,3,3,2,3,3,4,4,4,3,3,4,4,4,5,4,4,4,4,5,4,4,4,5,5,4,4,4];
-// RPV (S&P 500 Pure Value) — positive IR, Zone 2/3 territory, value rotation
-const RPV_Z90=[4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2];
-const RPV_Z10=[4,4,3,3,3,4,3,3,3,2,2,3,3,3,2,2,2,3,3,2,2,2,1,2,2,2,2,2,3,2];
+const DATES30=MOCK.dates.slice(-30);
+const SPY_Z90=MOCK.z('SPY','a');
+const SPY_Z10=MOCK.z('SPY','b');
+const RSP_Z90=MOCK.z('RSP','a');
+const RSP_Z10=MOCK.z('RSP','b');
+const RPG_Z90=MOCK.z('RPG','a');
+const RPG_Z10=MOCK.z('RPG','b');
+const RPV_Z90=MOCK.z('RPV','a');
+const RPV_Z10=MOCK.z('RPV','b');
 
 // ── UTILITIES ────────────────────────────────────────────────
 const ZCL=['#00cc55','#88cc44','#7a9aaa','#aa9a7a','#ddcc00','#e83535'];
@@ -723,7 +645,7 @@ function buildDensityHistogram(svgId,sc){
   s+=`<path d="${bd}" stroke="rgba(155,210,255,0.72)" stroke-width="1.6" stroke-dasharray="8,4" fill="none" filter="url(#gl-${svgId})"/>`;
   s+=`<path d="${bd}" stroke="rgba(205,235,255,0.38)" stroke-width="0.8" stroke-dasharray="8,4" fill="none"/>`;
   // SPX position marker — white polygon diamond (ir_90=-22 → Zone 4 Slot 3 → global index 14)
-  {const mx_=BX+(14+0.5)*SP,dy_=14;
+  {const mx_=BX+(MOCK.slot(MOCK.get('SPX').ir90)+0.5)*SP,dy_=14;
   s+=`<polygon points="${mx_},${BY-dy_-7} ${mx_+6},${BY-dy_} ${mx_},${BY-dy_+7} ${mx_-6},${BY-dy_}" fill="#ffffff" stroke="rgba(255,255,255,0.4)" stroke-width="0.8" opacity="0.92"/>`;
   s+=`<text x="${mx_}" y="${BY-dy_-12}" text-anchor="middle" font-family="Courier New,monospace" font-size="8.5" font-weight="bold" fill="#ffffff">SPX</text>`;}
   const RN=['+99 to +67','+66 to +34','+33 to +1','-1 to -33','-34 to -66','-67 to -99'],LB=['Zone 1','Zone 2','Zone 3','Zone 4','Zone 5','Zone 6'];
@@ -749,7 +671,7 @@ function buildZoneChart(canvasId,z90,z10,dates){
   new Chart(ctx,{
     type:'bar',
     data:{labels:dates,datasets:[
-      {type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[z-1]+'99'),borderColor:z90.map(z=>ZCL[z-1]),borderWidth:1,order:2},
+      {type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[Math.round(z)-1]+'99'),borderColor:z90.map(z=>ZCL[Math.round(z)-1]),borderWidth:1,order:2},
       {type:'line',label:'10-Day Zone',data:z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2.5,pointHoverRadius:4,borderWidth:1.8,fill:false,tension:0.3,order:1}
     ]},
     options:{
@@ -803,7 +725,7 @@ buildHistogram('histo-strat',DATA_STRAT_HISTO);
 buildDensityHistogram('histo-stk',DENSITY_COUNTS);
 buildZoneChart('chart-spy',SPY_Z90,SPY_Z10,DATES30);
 buildZoneChart('chart-rsp',RSP_Z90,RSP_Z10,DATES30);
-buildZoneChart('chart-rfg',RFG_Z90,RFG_Z10,DATES30);
+buildZoneChart('chart-rfg',RPG_Z90,RPG_Z10,DATES30);
 buildZoneChart('chart-rpv',RPV_Z90,RPV_Z10,DATES30);
 </script>
 <script src="demo-search.js"></script>

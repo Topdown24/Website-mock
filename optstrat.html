@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -478,46 +480,7 @@ html, body { background: var(--bg); color: var(--txt); font-family: 'Rajdhani', 
 // MASTER DATA — 40 unique Option Strategy ETFs and Indexes
 // ============================================================
 const ALL_DATA = [
-  { symbol:'CALD', name:'Validus S&P 500 Dyn Call BuyWrite', ir_90: 42,  ir_10: 38,  ir_90_3mo:-18,  ir_10_3mo:-22 },
-  { symbol:'PUTD', name:'Validus S&P 500 Dyn PutWrite',      ir_90: 35,  ir_10: 29,  ir_90_3mo:-12,  ir_10_3mo:-15 },
-  { symbol:'BXMN', name:'S&P 500 BuyWrite NTR Index',        ir_90: 28,  ir_10: 22,  ir_90_3mo: -8,  ir_10_3mo:-10 },
-  { symbol:'BXM',  name:'S&P 500 BuyWrite Index',            ir_90: 31,  ir_10: 25,  ir_90_3mo:-10,  ir_10_3mo:-12 },
-  { symbol:'PUT',  name:'S&P 500 PutWrite Index',            ir_90: 38,  ir_10: 32,  ir_90_3mo:-14,  ir_10_3mo:-16 },
-  { symbol:'XCLR', name:'S&P 500 95-110 Collar Index',       ir_90: 18,  ir_10: 14,  ir_90_3mo: -5,  ir_10_3mo: -7 },
-  { symbol:'BFLY', name:'S&P 500 Iron Butterfly Index',      ir_90: 10,  ir_10:  6,  ir_90_3mo: -2,  ir_10_3mo: -4 },
-  { symbol:'RXM',  name:'S&P 500 Risk Reversal Index',       ir_90:-25,  ir_10:-32,  ir_90_3mo: 15,  ir_10_3mo: 20 },
-  { symbol:'SPRO', name:'S&P 500 Buffer Protect Index',      ir_90: 22,  ir_10: 17,  ir_90_3mo: -7,  ir_10_3mo: -9 },
-  { symbol:'BXTB', name:'TLT 2% OTM BuyWrite Index',         ir_90: 65,  ir_10: 72,  ir_90_3mo:-32,  ir_10_3mo:-38 },
-  { symbol:'BXLB', name:'LQD BuyWrite Index',                ir_90: 48,  ir_10: 55,  ir_90_3mo:-22,  ir_10_3mo:-28 },
-  { symbol:'BXHB', name:'HYG BuyWrite Index',                ir_90: 55,  ir_10: 62,  ir_90_3mo:-28,  ir_10_3mo:-35 },
-  { symbol:'TLTW', name:'20+ Yr Treasury Bond BuyWrite ETF', ir_90: 72,  ir_10: 78,  ir_90_3mo:-38,  ir_10_3mo:-45 },
-  { symbol:'IWMW', name:'Russell 2000 BuyWrite ETF',         ir_90: 45,  ir_10: 52,  ir_90_3mo:-20,  ir_10_3mo:-25 },
-  { symbol:'DJIA', name:'Dow 30 Covered Call ETF',           ir_90: 32,  ir_10: 27,  ir_90_3mo:-11,  ir_10_3mo:-14 },
-  { symbol:'XYLD', name:'S&P 500 Covered Call ETF',          ir_90: 27,  ir_10: 22,  ir_90_3mo: -8,  ir_10_3mo:-11 },
-  { symbol:'QYLD', name:'Nasdaq Covered Call ETF',           ir_90:-16,  ir_10:-23,  ir_90_3mo:  8,  ir_10_3mo: 12 },
-  { symbol:'RYLD', name:'Russell 2000 Covered Call Index',   ir_90: 58,  ir_10: 65,  ir_90_3mo:-30,  ir_10_3mo:-38 },
-  { symbol:'BCCC', name:'Bitcoin Covered Call ETF',          ir_90: 88,  ir_10: 92,  ir_90_3mo:-55,  ir_10_3mo:-62 },
-  { symbol:'HECO', name:'SPDR Galaxy Hedged Digital ETF',    ir_90: 78,  ir_10: 85,  ir_90_3mo:-48,  ir_10_3mo:-55 },
-  { symbol:'XLCI', name:'Comm Svcs Premium Income ETF',      ir_90:-35,  ir_10:-42,  ir_90_3mo: 18,  ir_10_3mo: 22 },
-  { symbol:'XLYI', name:'Cons Discretionary Premium Income', ir_90:-28,  ir_10:-35,  ir_90_3mo: 12,  ir_10_3mo: 18 },
-  { symbol:'XLSI', name:'Cons Staples Premium Income ETF',   ir_90:-48,  ir_10:-55,  ir_90_3mo: 25,  ir_10_3mo: 32 },
-  { symbol:'XLEI', name:'Energy Premium Income ETF',         ir_90: 15,  ir_10: 18,  ir_90_3mo: -5,  ir_10_3mo: -8 },
-  { symbol:'XLFI', name:'Financial Premium Income ETF',      ir_90:-12,  ir_10:-18,  ir_90_3mo:  5,  ir_10_3mo:  8 },
-  { symbol:'XLVI', name:'Health Care Premium Income ETF',    ir_90:-58,  ir_10:-65,  ir_90_3mo: 32,  ir_10_3mo: 38 },
-  { symbol:'XLII', name:'Industrial Premium Income ETF',     ir_90:-22,  ir_10:-28,  ir_90_3mo: 10,  ir_10_3mo: 15 },
-  { symbol:'XLBI', name:'Materials Premium Income ETF',      ir_90: 25,  ir_10: 32,  ir_90_3mo: -8,  ir_10_3mo:-12 },
-  { symbol:'XLRI', name:'Real Estate Premium Income ETF',    ir_90: 68,  ir_10: 75,  ir_90_3mo:-35,  ir_10_3mo:-42 },
-  { symbol:'XLKI', name:'Technology Premium Income ETF',     ir_90:-45,  ir_10:-52,  ir_90_3mo: 22,  ir_10_3mo: 28 },
-  { symbol:'XLUI', name:'Utilities Premium Income ETF',      ir_90: 82,  ir_10: 88,  ir_90_3mo:-48,  ir_10_3mo:-55 },
-  { symbol:'IVVW', name:'S&P 500 BuyWrite ETF',              ir_90: 25,  ir_10: 20,  ir_90_3mo: -8,  ir_10_3mo:-10 },
-  { symbol:'PBP',  name:'S&P 500 Index BuyWrite ETF',        ir_90: 21,  ir_10: 16,  ir_90_3mo: -6,  ir_10_3mo: -8 },
-  { symbol:'PHDG', name:'S&P 500 Downside Hedged ETF',       ir_90:  7,  ir_10:  4,  ir_90_3mo: -1,  ir_10_3mo: -2 },
-  { symbol:'IGLD', name:'Gold Strategy Target Income ETF',   ir_90: 52,  ir_10: 58,  ir_90_3mo:-25,  ir_10_3mo:-30 },
-  { symbol:'FTHI', name:'BuyWrite Income ETF',               ir_90: 38,  ir_10: 43,  ir_90_3mo:-15,  ir_10_3mo:-18 },
-  { symbol:'FTQI', name:'Nasdaq BuyWrite Income ETF',        ir_90: -8,  ir_10:-14,  ir_90_3mo:  3,  ir_10_3mo:  6 },
-  { symbol:'FTKI', name:'Small Cap BuyWrite Income ETF',     ir_90: 44,  ir_10: 51,  ir_90_3mo:-19,  ir_10_3mo:-24 },
-  { symbol:'BUFQ', name:'Laddered Nasdaq Buffer ETF',        ir_90:-18,  ir_10:-25,  ir_90_3mo:  8,  ir_10_3mo: 12 },
-  { symbol:'DOGG', name:'DJIA Dogs 10 Target Income ETF',    ir_90: 35,  ir_10: 42,  ir_90_3mo:-12,  ir_10_3mo:-18 },
+  ...MOCK.rows('CALD PUTD BXMN BXM PUT XCLR BFLY RXM SPRO BXTB BXLB BXHB TLTW IWMW DJIA XYLD QYLD RYLD BCCC HECO XLCI XLYI XLSI XLEI XLFI XLVI XLII XLBI XLRI XLKI XLUI IVVW PBP PHDG IGLD FTHI FTQI FTKI BUFQ DOGG'),
 ];
 
 // Sub-lists for Regular Toggles (reference into ALL_DATA by symbol)
@@ -731,68 +694,40 @@ function buildHistogram(){
 // SPX as bar (zone-colored), Strategy as amber line
 // Strategies move same direction as SPX but dampened toward mean
 // ============================================================
-function genDates(n){
-  const dates=[]; let d=new Date(2026,3,24); let count=0;
-  while(count<n){
-    if(d.getDay()!==0&&d.getDay()!==6){dates.unshift(d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));count++;}
-    d.setDate(d.getDate()-1);
-  }
-  return dates;
-}
-const DATES30=genDates(30);
+const DATES30=MOCK.dates.slice(-30);
 
 // Arc generator: travels start → peak (at 65%) → end with controlled noise
-function makeArc(startZ,peakZ,endZ,n,noiseAmp,seed){
-  const data=[];
-  for(let i=0;i<n;i++){
-    const t=i/(n-1);
-    const base=t<=0.65?startZ+(peakZ-startZ)*(t/0.65):peakZ+(endZ-peakZ)*((t-0.65)/0.35);
-    const noise=(Math.sin(i*1.7+seed)*0.7+Math.cos(i*2.9+seed*1.5)*0.4)*noiseAmp;
-    data.push(Math.round(Math.max(1,Math.min(6,base+noise))));
-  }
-  return data;
-}
-
 // Dampen strategy toward the mean (Zone 3.5) by factor
 // factor=1.0 → identical to SPX; factor=0.0 → flat at mean
-function dampen(spxData, factor, noiseAmp, seed){
-  const MID=3.5;
-  return spxData.map((z,i)=>{
-    const dist=z-MID;
-    const noise=(Math.sin(i*2.3+seed)*0.5+Math.cos(i*1.1+seed*2)*0.3)*noiseAmp;
-    return Math.round(Math.max(1,Math.min(6,MID+dist*factor+noise)));
-  });
-}
-
 // SPX arcs — the underlying. Full amplitude.
-const SPX_90=makeArc(1,6,4,30,0.55,1.0);  // 90-day: oversold → very overbought → moderately overbought
-const SPX_10=makeArc(1,6,3,30,0.90,2.3);  // 10-day: noisier
+const SPX_90=MOCK.z('SPX','a');
+const SPX_10=MOCK.z('SPX','b');
 
 // Strategy lines — same direction, dampened toward mean
 // BXM ~75% of SPX vol (short call caps upside)
-const BXM_90=dampen(SPX_90,0.75,0.35,3.1);
-const BXM_10=dampen(SPX_10,0.75,0.55,4.2);
+const BXM_90=MOCK.z('BXM','a');
+const BXM_10=MOCK.z('BXM','b');
 
 // PUT ~80% of SPX vol (short put, similar profile to BXM)
-const PUT_90=dampen(SPX_90,0.80,0.35,5.3);
-const PUT_10=dampen(SPX_10,0.80,0.55,6.4);
+const PUT_90=MOCK.z('PUT','a');
+const PUT_10=MOCK.z('PUT','b');
 
 // XCLR ~60% — collar protects both sides
-const XCLR_90=dampen(SPX_90,0.60,0.30,7.5);
-const XCLR_10=dampen(SPX_10,0.60,0.50,8.6);
+const XCLR_90=MOCK.z('XCLR','a');
+const XCLR_10=MOCK.z('XCLR','b');
 
 // BFLY ~35% — iron butterfly, very dampened, stays near mean
-const BFLY_90=dampen(SPX_90,0.35,0.25,9.7);
-const BFLY_10=dampen(SPX_10,0.35,0.45,10.8);
+const BFLY_90=MOCK.z('BFLY','a');
+const BFLY_10=MOCK.z('BFLY','b');
 
 // SPRO ~65% — buffer absorbs first 10% of decline
-const SPRO_90=dampen(SPX_90,0.65,0.30,11.9);
-const SPRO_10=dampen(SPX_10,0.65,0.50,13.0);
+const SPRO_90=MOCK.z('SPRO','a');
+const SPRO_10=MOCK.z('SPRO','b');
 
 // RXM ~105% — risk reversal slightly amplifies SPX
 // Long OTM call / short OTM put adds leverage; tracks SPX closely, slight amplification
-const RXM_90=dampen(SPX_90,1.05,0.45,14.1);
-const RXM_10=dampen(SPX_10,1.05,0.70,15.2);
+const RXM_90=MOCK.z('RXM','a');
+const RXM_10=MOCK.z('RXM','b');
 
 // Zone background plugin
 const zoneBgPlugin={
@@ -809,8 +744,8 @@ const zoneBgPlugin={
 };
 Chart.register(zoneBgPlugin);
 
-function barBg(data){return data.map(z=>ZCL[z-1]+'88');}
-function barBd(data){return data.map(z=>ZCL[z-1]+'cc');}
+function barBg(data){return data.map(z=>ZCL[Math.round(z)-1]+'88');}
+function barBd(data){return data.map(z=>ZCL[Math.round(z)-1]+'cc');}
 
 function makeCombo(canvasId,barData,lineData,barLbl,lineLbl){
   const ctx=document.getElementById(canvasId).getContext('2d');

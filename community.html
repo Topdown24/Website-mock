@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+<script src="mockseries.js"></script>
 <style>
 :root {
   --bg:          #08111e;
@@ -398,11 +400,9 @@ body {
       </div>
       <div class="comm-comment">
         <div class="comm-comment-text">
-          This week the community's center of gravity shifted slightly toward Zone 3, with the average portfolio Implied Risk
-          edging from −4 to +6 — a small but meaningful move toward oversold territory. Bond and commodity ETFs
-          continue to anchor the strongest portfolios, while technology-heavy portfolios feel the drag of overbought
-          readings in NVDA and META. If your portfolio lags the community average, review your 10-day Implied Risk column
-          for early signs of reversion beginning to take hold.
+          The average portfolio in the community reads <span id="cm90"></span> over 90 days, in <span id="cmz"></span>, so members are close to neutral and a little on the overbought side.
+          Portfolios built on drug stocks, utilities and bonds are the weakest, and portfolios built on technology and energy are the strongest.
+          If yours is near either end of the list, check its 10-day reading for signs that it has started back toward neutral.
         </div>
       </div>
     </div>
@@ -477,21 +477,63 @@ function irCls(v){ return v>0?'pos':v<0?'neg':'zer'; }
    Own portfolio: green (#88cc44) if ir ≥ 0, red (#e83535) if ir < 0.
    CONNECT POINT CP-COMM-1
    ════════════════════════════════════════════════════════ */
-const COMMUNITY_HISTO_DATA = [
-  {sym:'RGD',ir:28},{sym:'BED',ir:-12},{sym:'GFT',ir:42},{sym:'YLR',ir:-35},
-  {sym:'PAM',ir:8},{sym:'OWS',ir:-22},{sym:'KHJ',ir:55},{sym:'NCS',ir:-48},
-  {sym:'XEG',ir:15},{sym:'WDP',ir:-8},{sym:'REO',ir:32},{sym:'BTX',ir:-18},
-  {sym:'GTM',ir:-5},{sym:'YAS',ir:22},{sym:'POR',ir:-42},{sym:'OEP',ir:38},
-  {sym:'KWG',ir:-28},{sym:'NAJ',ir:12},{sym:'XTD',ir:-55},{sym:'WBS',ir:45},
-  {sym:'RHE',ir:-15},{sym:'BGM',ir:18},{sym:'GAX',ir:-32},{sym:'YPW',ir:62},
-  {sym:'POK',ir:-8},{sym:'OSN',ir:5},{sym:'KLD',ir:-45},{sym:'NFR',ir:25},
-  {sym:'XWJ',ir:-18},{sym:'WAE',ir:35},{sym:'RMB',ir:-62},{sym:'BAK',ir:48},
-  {sym:'GNP',ir:-25},{sym:'YEW',ir:8},{sym:'PKS',ir:-38},{sym:'OAT',ir:52},
-  {sym:'KJX',ir:-12},{sym:'NMW',ir:18},{sym:'XBF',ir:-28},{sym:'WGH',ir:38},
-  {sym:'RPS',ir:-8},{sym:'BXK',ir:22},{sym:'GRE',ir:-42},{sym:'YWA',ir:15},
-  {sym:'PNA',ir:-55},{sym:'OKB',ir:32},{sym:'KGS',ir:-18},{sym:'NWR',ir:45},
-  {sym:'XAJ',ir:-32},{sym:'WAT',ir:12},
-];
+/* what each portfolio holds; its score is the average reading of its holdings */
+const HOLDINGS = {
+  WPD:'AAPL JNJ TSLA AMZN GOOGL MSFT JPM NVDA META XOM',
+  BAK:'PFG REGN MO HD NSC',
+  BED:'GS MS BLK SCHW IBKR',
+  BGM:'CMCSA ROK CCI STT GS',
+  BTX:'MRSH META AZO EOG BLDR',
+  BXK:'AMGN BBY SNPS SWKS HD',
+  GAX:'DIS NFLX PSKY WBD CMCSA',
+  GFT:'GLD GDX GDXJ NEM AEM',
+  GNP:'TGT NEM KKR GNRC ERIE',
+  GRE:'INCY JBHT TRV PFG T',
+  GTM:'AAPL MSFT GOOGL META AMZN',
+  KGS:'MU FSLR LMT ISRG AIG',
+  KHJ:'TLT BND AGG GLD SLV',
+  KJX:'CZR EQIX BEN SYF GNRC',
+  KLD:'NVDA META AMD AMZN GOOGL',
+  KWG:'PFE JNJ MRK ABBV LLY',
+  NAJ:'TSLA RIVN LCID NIO F',
+  NCS:'JPM BAC GS MS C',
+  NFR:'GLD SLV GOLD NEM AEM',
+  NMW:'PSX PFE INTC NCLH GE',
+  NWR:'NOC JNJ CSCO UNP CBOE',
+  OAT:'IWM VTI SCHD VYM DVY',
+  OEP:'EBAY WBD VZ TFC AVB',
+  OKB:'AXON AVB HAL XOM SYK',
+  OSN:'WRB DD KR BRKB SCHW',
+  OWS:'AMZN WMT TGT COST EBAY',
+  PAM:'SPY QQQ IWM GLD TLT',
+  PKS:'T VZ TMUS CHTR CCI',
+  PNA:'TSLA NFLX SHOP ROKU SNAP',
+  POK:'SO CZR BWA TDG STT',
+  POR:'BA GE MMM CAT HON',
+  REO:'APTV PLD DTE AME BKNG',
+  RGD:'IWM VB SCHA VTWO PRFZ',
+  RHE:'AMZN SNPS CHTR GEV META',
+  RMB:'XOM CVX COP SLB HAL',
+  RPS:'CPB INTC CNP PANW MGM',
+  WAE:'TLT IEF BND AGG LQD',
+  WAT:'EQT LYB LRCX PFG BEN',
+  WBS:'SYK TGT LYB AON EA',
+  WDP:'BAC RJF BMY KMB TFC',
+  WGH:'UNH BAC CCI PNC META',
+  XAJ:'PEP ARES DVA GE CHD',
+  XBF:'NEE DUK SO AEP D',
+  XEG:'AAPL MSFT GOOGL META AMZN',
+  XTD:'COIN MSTR HOOD RIOT MARA',
+  XWJ:'AVGO SPGI ARES VLO DLTR',
+  YAS:'SJM MMM ARES SRE CEG',
+  YEW:'COST WMT TGT AMZN EBAY',
+  YLR:'HOOD CNP LVS XYZ ANET',
+  YPW:'GLD GOLD NEM AEM WPM',
+  YWA:'NFLX AZO BLK FCX NVR'
+};
+const score = (l, k) => MOCK.mean(l.map(x => MOCK.get(x)[k]));
+const PORTFOLIOS = Object.entries(HOLDINGS).map(([sym, l]) => { const a = l.split(' '); return {sym, a, ir_90:score(a,'ir90'), ir_10:score(a,'ir10')}; });
+const COMMUNITY_HISTO_DATA = PORTFOLIOS.filter(p => p.sym !== 'WPD').map(p => ({sym:p.sym, ir:p.ir_90}));
 
 /* ════════════════════════════════════════════════════════
    ACCESS GATE
@@ -530,8 +572,8 @@ function getOwnPortfolio() {
         return { sym, ir: avgIr };
       }
     }
-    return { sym, ir: 14 };
-  } catch(e) { return { sym:'WPD', ir:14 }; }
+    return { sym, ir: PORTFOLIOS[0].ir_90 };
+  } catch(e) { return { sym:'WPD', ir:PORTFOLIOS[0].ir_90 }; }
 }
 
 const OWN_PORTFOLIO = getOwnPortfolio();
@@ -540,57 +582,25 @@ const OWN_PORTFOLIO = getOwnPortfolio();
    DATA — TOGGLE (with issue rollover data)
    CONNECT POINT CP-COMM-2
    ════════════════════════════════════════════════════════ */
-const COMM_TOGGLE_DATA = [
-  {sym:'RMB',ir_90:-62,ir_10:-58,issues_90:[{sym:'XOM',ir:42},{sym:'CVX',ir:28},{sym:'COP',ir:15},{sym:'SLB',ir:-22},{sym:'HAL',ir:-45}],issues_10:[{sym:'XOM',ir:55},{sym:'CVX',ir:38},{sym:'COP',ir:22},{sym:'SLB',ir:-18},{sym:'HAL',ir:-52}]},
-  {sym:'PNA',ir_90:-55,ir_10:-48,issues_90:[{sym:'TSLA',ir:42},{sym:'NFLX',ir:28},{sym:'SHOP',ir:15},{sym:'ROKU',ir:-12},{sym:'SNAP',ir:-35}],issues_10:[{sym:'TSLA',ir:38},{sym:'NFLX',ir:22},{sym:'SHOP',ir:8},{sym:'ROKU',ir:-18},{sym:'SNAP',ir:-42}]},
-  {sym:'XTD',ir_90:-55,ir_10:-61,issues_90:[{sym:'COIN',ir:38},{sym:'MSTR',ir:25},{sym:'HOOD',ir:12},{sym:'RIOT',ir:-15},{sym:'MARA',ir:-48}],issues_10:[{sym:'COIN',ir:45},{sym:'MSTR',ir:32},{sym:'HOOD',ir:18},{sym:'RIOT',ir:-22},{sym:'MARA',ir:-55}]},
-  {sym:'KLD',ir_90:-45,ir_10:-52,issues_90:[{sym:'NVDA',ir:31},{sym:'META',ir:18},{sym:'AMD',ir:12},{sym:'AMZN',ir:-8},{sym:'GOOGL',ir:-22}],issues_10:[{sym:'NVDA',ir:45},{sym:'META',ir:28},{sym:'AMD',ir:18},{sym:'AMZN',ir:-5},{sym:'GOOGL',ir:-18}]},
-  {sym:'NCS',ir_90:-48,ir_10:-44,issues_90:[{sym:'JPM',ir:32},{sym:'BAC',ir:18},{sym:'GS',ir:8},{sym:'MS',ir:-15},{sym:'C',ir:-38}],issues_10:[{sym:'JPM',ir:25},{sym:'BAC',ir:12},{sym:'GS',ir:-5},{sym:'MS',ir:-28},{sym:'C',ir:-45}]},
-  {sym:'POR',ir_90:-42,ir_10:-38,issues_90:[{sym:'BA',ir:35},{sym:'GE',ir:22},{sym:'MMM',ir:8},{sym:'CAT',ir:-18},{sym:'HON',ir:-32}],issues_10:[{sym:'BA',ir:28},{sym:'GE',ir:15},{sym:'MMM',ir:5},{sym:'CAT',ir:-25},{sym:'HON',ir:-38}]},
-  {sym:'GAX',ir_90:-32,ir_10:-35,issues_90:[{sym:'DIS',ir:25},{sym:'NFLX',ir:12},{sym:'PARA',ir:-8},{sym:'WBD',ir:-28},{sym:'CMCSA',ir:-42}],issues_10:[{sym:'DIS',ir:18},{sym:'NFLX',ir:5},{sym:'PARA',ir:-15},{sym:'WBD',ir:-35},{sym:'CMCSA',ir:-48}]},
-  {sym:'XBF',ir_90:-28,ir_10:-22,issues_90:[{sym:'NEE',ir:18},{sym:'DUK',ir:8},{sym:'SO',ir:-5},{sym:'AEP',ir:-22},{sym:'D',ir:-38}],issues_10:[{sym:'NEE',ir:12},{sym:'DUK',ir:2},{sym:'SO',ir:-12},{sym:'AEP',ir:-28},{sym:'D',ir:-45}]},
-  {sym:'KWG',ir_90:-28,ir_10:-32,issues_90:[{sym:'PFE',ir:28},{sym:'JNJ',ir:15},{sym:'MRK',ir:8},{sym:'ABBV',ir:-18},{sym:'LLY',ir:-32}],issues_10:[{sym:'PFE',ir:22},{sym:'JNJ',ir:8},{sym:'MRK',ir:-5},{sym:'ABBV',ir:-25},{sym:'LLY',ir:-38}]},
-  {sym:'PKS',ir_90:-38,ir_10:-32,issues_90:[{sym:'T',ir:22},{sym:'VZ',ir:12},{sym:'TMUS',ir:-8},{sym:'LUMN',ir:-35},{sym:'DISH',ir:-52}],issues_10:[{sym:'T',ir:15},{sym:'VZ',ir:5},{sym:'TMUS',ir:-15},{sym:'LUMN',ir:-42},{sym:'DISH',ir:-58}]},
-  {sym:'OWS',ir_90:-22,ir_10:-28,issues_90:[{sym:'AMZN',ir:22},{sym:'WMT',ir:15},{sym:'TGT',ir:8},{sym:'COST',ir:-12},{sym:'EBAY',ir:-35}],issues_10:[{sym:'AMZN',ir:18},{sym:'WMT',ir:8},{sym:'TGT',ir:-5},{sym:'COST',ir:-22},{sym:'EBAY',ir:-42}]},
-  {sym:'BED',ir_90:-12,ir_10:-15,issues_90:[{sym:'GS',ir:18},{sym:'MS',ir:8},{sym:'BLK',ir:-5},{sym:'SCHW',ir:-22},{sym:'TDA',ir:-38}],issues_10:[{sym:'GS',ir:12},{sym:'MS',ir:2},{sym:'BLK',ir:-12},{sym:'SCHW',ir:-28},{sym:'TDA',ir:-42}]},
-  {sym:'GTM',ir_90:-5,ir_10:-8,issues_90:[{sym:'AAPL',ir:15},{sym:'MSFT',ir:8},{sym:'GOOGL',ir:-5},{sym:'META',ir:-18},{sym:'AMZN',ir:-28}],issues_10:[{sym:'AAPL',ir:10},{sym:'MSFT',ir:2},{sym:'GOOGL',ir:-12},{sym:'META',ir:-25},{sym:'AMZN',ir:-35}]},
-  {sym:'WPD',ir_90:14,ir_10:-2,issues_90:[{sym:'AAPL',ir:42},{sym:'JNJ',ir:35},{sym:'TSLA',ir:62},{sym:'AMZN',ir:15},{sym:'GOOGL',ir:8},{sym:'MSFT',ir:28},{sym:'JPM',ir:-8},{sym:'NVDA',ir:-31},{sym:'META',ir:-18},{sym:'XOM',ir:-42}],issues_10:[{sym:'TSLA',ir:44},{sym:'AMZN',ir:22},{sym:'JNJ',ir:19},{sym:'AAPL',ir:18},{sym:'JPM',ir:5},{sym:'MSFT',ir:-5},{sym:'GOOGL',ir:-12},{sym:'META',ir:-28},{sym:'NVDA',ir:-45},{sym:'XOM',ir:-55}]},
-  {sym:'PAM',ir_90:8,ir_10:12,issues_90:[{sym:'SPY',ir:22},{sym:'QQQ',ir:12},{sym:'IWM',ir:-5},{sym:'GLD',ir:-18},{sym:'TLT',ir:-32}],issues_10:[{sym:'SPY',ir:18},{sym:'QQQ',ir:8},{sym:'IWM',ir:-12},{sym:'GLD',ir:-25},{sym:'TLT',ir:-38}]},
-  {sym:'YEW',ir_90:8,ir_10:5,issues_90:[{sym:'COST',ir:28},{sym:'WMT',ir:15},{sym:'TGT',ir:5},{sym:'AMZN',ir:-8},{sym:'EBAY',ir:-28}],issues_10:[{sym:'COST',ir:22},{sym:'WMT',ir:8},{sym:'TGT',ir:-5},{sym:'AMZN',ir:-18},{sym:'EBAY',ir:-35}]},
-  {sym:'XEG',ir_90:15,ir_10:18,issues_90:[{sym:'AAPL',ir:45},{sym:'MSFT',ir:32},{sym:'GOOGL',ir:18},{sym:'META',ir:5},{sym:'AMZN',ir:-12}],issues_10:[{sym:'AAPL',ir:38},{sym:'MSFT',ir:25},{sym:'GOOGL',ir:12},{sym:'META',ir:-5},{sym:'AMZN',ir:-22}]},
-  {sym:'NAJ',ir_90:12,ir_10:8,issues_90:[{sym:'TSLA',ir:55},{sym:'RIVN',ir:42},{sym:'LCID',ir:28},{sym:'NIO',ir:-15},{sym:'F',ir:-35}],issues_10:[{sym:'TSLA',ir:48},{sym:'RIVN',ir:35},{sym:'LCID',ir:22},{sym:'NIO',ir:-22},{sym:'F',ir:-42}]},
-  {sym:'NFR',ir_90:25,ir_10:22,issues_90:[{sym:'GLD',ir:62},{sym:'SLV',ir:45},{sym:'GOLD',ir:32},{sym:'NEM',ir:18},{sym:'AEM',ir:5}],issues_10:[{sym:'GLD',ir:55},{sym:'SLV',ir:38},{sym:'GOLD',ir:25},{sym:'NEM',ir:12},{sym:'AEM',ir:-8}]},
-  {sym:'RGD',ir_90:28,ir_10:25,issues_90:[{sym:'IWM',ir:48},{sym:'VB',ir:35},{sym:'SCHA',ir:22},{sym:'VTWO',ir:8},{sym:'PRFZ',ir:-12}],issues_10:[{sym:'IWM',ir:42},{sym:'VB',ir:28},{sym:'SCHA',ir:15},{sym:'VTWO',ir:2},{sym:'PRFZ',ir:-22}]},
-  {sym:'WAE',ir_90:35,ir_10:32,issues_90:[{sym:'TLT',ir:65},{sym:'IEF',ir:48},{sym:'BND',ir:35},{sym:'AGG',ir:22},{sym:'LQD',ir:8}],issues_10:[{sym:'TLT',ir:58},{sym:'IEF',ir:42},{sym:'BND',ir:28},{sym:'AGG',ir:15},{sym:'LQD',ir:2}]},
-  {sym:'GFT',ir_90:42,ir_10:38,issues_90:[{sym:'GLD',ir:72},{sym:'GDX',ir:55},{sym:'GDXJ',ir:42},{sym:'NEM',ir:28},{sym:'AEM',ir:15}],issues_10:[{sym:'GLD',ir:65},{sym:'GDX',ir:48},{sym:'GDXJ',ir:35},{sym:'NEM',ir:22},{sym:'AEM',ir:8}]},
-  {sym:'OAT',ir_90:52,ir_10:45,issues_90:[{sym:'IWM',ir:65},{sym:'VTI',ir:48},{sym:'SCHD',ir:35},{sym:'VYM',ir:22},{sym:'DVY',ir:12}],issues_10:[{sym:'IWM',ir:58},{sym:'VTI',ir:42},{sym:'SCHD',ir:28},{sym:'VYM',ir:15},{sym:'DVY',ir:5}]},
-  {sym:'KHJ',ir_90:55,ir_10:48,issues_90:[{sym:'TLT',ir:72},{sym:'BND',ir:58},{sym:'AGG',ir:45},{sym:'GLD',ir:38},{sym:'SLV',ir:22}],issues_10:[{sym:'TLT',ir:65},{sym:'BND',ir:52},{sym:'AGG',ir:38},{sym:'GLD',ir:32},{sym:'SLV',ir:18}]},
-  {sym:'YPW',ir_90:62,ir_10:55,issues_90:[{sym:'GLD',ir:78},{sym:'GOLD',ir:62},{sym:'NEM',ir:48},{sym:'AEM',ir:35},{sym:'WPM',ir:22}],issues_10:[{sym:'GLD',ir:72},{sym:'GOLD',ir:55},{sym:'NEM',ir:42},{sym:'AEM',ir:28},{sym:'WPM',ir:15}]},
-];
+const COMM_TOGGLE_DATA = PORTFOLIOS.map(p => {
+  const list = k => p.a.map(x => ({sym:x, ir:MOCK.get(x)[k]})).sort((x, y) => y.ir - x.ir);
+  return {sym:p.sym, ir_90:p.ir_90, ir_10:p.ir_10, issues_90:list('ir90'), issues_10:list('ir10')};
+});
 
 /* ════════════════════════════════════════════════════════
    TOP 10 DATA — CONNECT POINT CP-COMM-3
    ════════════════════════════════════════════════════════ */
-const TOP10_DATA = [
-  {sym:'AAPL', name:'Apple Inc',         count:38, avgIr: 42},
-  {sym:'MSFT', name:'Microsoft Corp',    count:34, avgIr: 28},
-  {sym:'NVDA', name:'NVIDIA Corp',       count:31, avgIr:-18},
-  {sym:'AMZN', name:'Amazon.com Inc',    count:29, avgIr: 15},
-  {sym:'GLD',  name:'SPDR Gold Shares',  count:26, avgIr: 55},
-  {sym:'TSLA', name:'Tesla Inc',         count:24, avgIr: 62},
-  {sym:'TLT',  name:'20+ Year Tsy ETF',  count:22, avgIr: 71},
-  {sym:'GOOGL',name:'Alphabet Inc',      count:20, avgIr:  8},
-  {sym:'JPM',  name:'JPMorgan Chase',    count:18, avgIr: -8},
-  {sym:'IWM',  name:'Russell 2000 ETF',  count:16, avgIr: 22},
-];
+const TOP10_DATA = [['AAPL',38], ['MSFT',34], ['NVDA',31], ['AMZN',29], ['GLD',26], ['TSLA',24], ['TLT',22], ['GOOGL',20], ['JPM',18], ['IWM',16]]
+  .map(([sym, count]) => ({sym, name:MOCK.get(sym).name, count, avgIr:MOCK.get(sym).ir90}));
 
 /* ════════════════════════════════════════════════════════
    CHART DATA — CONNECT POINT CP-COMM-4
    ════════════════════════════════════════════════════════ */
-const COMM_Z90 = [3,3,3,4,3,3,4,3,3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3];
-const COMM_Z10 = [4,3,4,4,3,3,4,4,4,3,3,4,4,3,3,3,4,3,3,4,3,3,4,3,3,3,4,3,3,4];
-const CURR_90  =  6;
-const CURR_10  = -4;
+const commLine = k => { const a = PORTFOLIOS.map(p => MOCK.avg(p.a, k)); return a[0].map((_, i) => MOCK.mean(a.map(x => x[i]))); };
+const C90 = commLine('a'), C10 = commLine('b');
+const COMM_Z90 = C90.map(MOCK.pos), COMM_Z10 = C10.map(MOCK.pos);
+const CURR_90  = C90[29];
+const CURR_10  = C10[29];
 
 
 /* ════════════════════════════════════════════════════════
@@ -808,12 +818,7 @@ function buildTop10() {
 Chart.defaults.color       = '#5a7a9a';
 Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
 
-function genDates30() {
-  const out=[],cur=new Date();let n=0;
-  while(n<30){if(cur.getDay()!==0&&cur.getDay()!==6){out.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}cur.setDate(cur.getDate()-1);}
-  return out;
-}
-const D30 = genDates30();
+const D30 = MOCK.dates.slice(-30);
 
 function buildCommChart() {
   const ctx = document.getElementById('comm-chart');
@@ -822,8 +827,8 @@ function buildCommChart() {
     type:'bar',
     data:{labels:D30,datasets:[
       {type:'bar', label:'90-Day Community Zone', data:COMM_Z90,
-        backgroundColor:COMM_Z90.map(z=>ZCL[z-1]+'99'),
-        borderColor:COMM_Z90.map(z=>ZCL[z-1]), borderWidth:1, order:2},
+        backgroundColor:COMM_Z90.map(z=>ZCL[Math.round(z)-1]+'99'),
+        borderColor:COMM_Z90.map(z=>ZCL[Math.round(z)-1]), borderWidth:1, order:2},
       {type:'line', label:'10-Day Community Zone', data:COMM_Z10,
         borderColor:'#c9a227', pointBackgroundColor:'#c9a227',
         pointRadius:2.5, pointHoverRadius:4, borderWidth:1.8,
@@ -851,6 +856,7 @@ function buildCommChart() {
     }
   });
 
+  document.getElementById('cm90').textContent=MOCK.fmt(CURR_90); document.getElementById('cmz').textContent='Zone '+irToZone(CURR_90);
   const el90=document.getElementById('comm-curr-90');
   const el10=document.getElementById('comm-curr-10');
   el90.textContent=irFmt(CURR_90);

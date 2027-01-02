@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -456,159 +458,28 @@ function trunc(s,n){return s.length>n?s.slice(0,n)+'…':s}
 
 // ── MARKET (26 members, SML = North Star) ──
 const MKT_DATA=[
-  {symbol:'RZV',  name:'S&P SmallCap 600 Pure Value ETF',      ir_90:62,  ir_10:48,  ir_90_3mo:44,  ir_10_3mo:32},
-  {symbol:'XSHD', name:'S&P SmallCap High Dividend/Low Vol ETF',ir_90:58,  ir_10:44,  ir_90_3mo:40,  ir_10_3mo:28},
-  {symbol:'SML',  name:'S&P SmallCap 600',                      ir_90:52,  ir_10:38,  ir_90_3mo:36,  ir_10_3mo:22},
-  {symbol:'RZG',  name:'S&P SmallCap 600 Pure Growth ETF',      ir_90:44,  ir_10:30,  ir_90_3mo:28,  ir_10_3mo:16},
-  {symbol:'SPHD', name:'S&P 500 High Dividend/Low Volatility ETF',ir_90:42,ir_10:28,  ir_90_3mo:26,  ir_10_3mo:14},
-  {symbol:'RWJ',  name:'S&P SmallCap 600 Revenue ETF',          ir_90:42,  ir_10:28,  ir_90_3mo:26,  ir_10_3mo:14},
-  {symbol:'RFV',  name:'S&P MidCap 400 Pure Value ETF',         ir_90:38,  ir_10:24,  ir_90_3mo:22,  ir_10_3mo:10},
-  {symbol:'MID',  name:'S&P MidCap 400',                        ir_90:35,  ir_10:21,  ir_90_3mo:19,  ir_10_3mo:7},
-  {symbol:'XMLV', name:'S&P MidCap Low Volatility ETF',         ir_90:35,  ir_10:21,  ir_90_3mo:19,  ir_10_3mo:7},
-  {symbol:'RPV',  name:'S&P 500 Pure Value ETF',                ir_90:28,  ir_10:14,  ir_90_3mo:12,  ir_10_3mo:2},
-  {symbol:'XSHQ', name:'S&P SmallCap Quality ETF',              ir_90:25,  ir_10:11,  ir_90_3mo:9,   ir_10_3mo:-1},
-  {symbol:'EWMC', name:'S&P MidCap 400 Equal Weight ETF',       ir_90:22,  ir_10:8,   ir_90_3mo:6,   ir_10_3mo:-4},
-  {symbol:'RWK',  name:'S&P MidCap 400 Revenue ETF',            ir_90:20,  ir_10:6,   ir_90_3mo:4,   ir_10_3mo:-6},
-  {symbol:'XOE',  name:'S&P 500 Equal Weight',                  ir_90:18,  ir_10:4,   ir_90_3mo:2,   ir_10_3mo:-8},
-  {symbol:'RWL',  name:'S&P 500 Revenue ETF',                   ir_90:15,  ir_10:1,   ir_90_3mo:-1,  ir_10_3mo:-11},
-  {symbol:'XOEF', name:'S&P 500 ex S&P 100 ETF',               ir_90:14,  ir_10:0,   ir_90_3mo:-2,  ir_10_3mo:-12},
-  {symbol:'XSMO', name:'S&P SmallCap Momentum ETF',             ir_90:10,  ir_10:-4,  ir_90_3mo:-6,  ir_10_3mo:-16},
-  {symbol:'XMHQ', name:'S&P MidCap Quality ETF',                ir_90:5,   ir_10:-9,  ir_90_3mo:-11, ir_10_3mo:-21},
-  {symbol:'EQWL', name:'S&P 100 Equal Weight ETF',              ir_90:-5,  ir_10:-19, ir_90_3mo:-21, ir_10_3mo:-31},
-  {symbol:'RFG',  name:'S&P MidCap 400 Pure Growth ETF',        ir_90:-8,  ir_10:-22, ir_90_3mo:-24, ir_10_3mo:-34},
-  {symbol:'XMMO', name:'S&P MidCap Momentum ETF',               ir_90:-15, ir_10:-29, ir_90_3mo:-31, ir_10_3mo:-41},
-  {symbol:'OEX',  name:'S&P 100',                               ir_90:-18, ir_10:-32, ir_90_3mo:-34, ir_10_3mo:-44},
-  {symbol:'SPX',  name:'S&P 500',                               ir_90:-22, ir_10:-36, ir_90_3mo:-38, ir_10_3mo:-48},
-  {symbol:'SPHQ', name:'S&P 500 Quality ETF',                   ir_90:-25, ir_10:-39, ir_90_3mo:-41, ir_10_3mo:-51},
-  {symbol:'SPMO', name:'S&P 500 Momentum ETF',                  ir_90:-30, ir_10:-44, ir_90_3mo:-46, ir_10_3mo:-56},
-  {symbol:'RPG',  name:'S&P 500 Pure Growth ETF',               ir_90:-35, ir_10:-49, ir_90_3mo:-51, ir_10_3mo:-61},
+  ...MOCK.rows('RZV XSHD SML RZG SPHD RWJ RFV MID XMLV RPV XSHQ EWMC RWK XOE RWL XOEF XSMO XMHQ EQWL RFG XMMO OEX SPX SPHQ SPMO RPG'),
 ];
 
 // ── SECTOR — Full list for histogram + LH toggle ──
 const SEC_DATA=[
-  {symbol:'SML',  name:'S&P SmallCap 600',                         ir_90:52,  ir_10:38,  ir_90_3mo:36,  ir_10_3mo:22, northStar:true},
-  {symbol:'IJR',  name:'S&P Small-Cap ETF',                        ir_90:30,  ir_10:12,  ir_90_3mo:36,  ir_10_3mo:16},
-  {symbol:'IJT',  name:'Small-Cap 600 Growth ETF',                 ir_90:26,  ir_10:8,   ir_90_3mo:31,  ir_10_3mo:11},
-  {symbol:'IJS',  name:'S&P Small-Cap 600 Value ETF',              ir_90:34,  ir_10:16,  ir_90_3mo:40,  ir_10_3mo:20},
-  {symbol:'SPSM', name:'S&P 600 SmallCap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
-  {symbol:'SLYV', name:'S&P SmallCap 600 Value ETF',              ir_90:35,  ir_10:17,  ir_90_3mo:41,  ir_10_3mo:21},
-  {symbol:'SLYG', name:'S&P SmallCap 600 Growth ETF',             ir_90:25,  ir_10:7,   ir_90_3mo:30,  ir_10_3mo:10},
-  {symbol:'ISCV', name:'Small-Cap Value ETF',                      ir_90:38,  ir_10:19,  ir_90_3mo:44,  ir_10_3mo:23},
-  {symbol:'ISCG', name:'Small-Cap Growth ETF',                     ir_90:22,  ir_10:4,   ir_90_3mo:27,  ir_10_3mo:7},
-  {symbol:'PSCU', name:'SmallCap Utilities & Comm Services ETF',   ir_90:-6,  ir_10:-20, ir_90_3mo:4,   ir_10_3mo:-16},
-  {symbol:'PSCF', name:'S&P SmallCap Financials ETF',              ir_90:18,  ir_10:1,   ir_90_3mo:24,  ir_10_3mo:4},
-  {symbol:'PSCC', name:'SmallCap Consumer Staples ETF',           ir_90:-12, ir_10:-25, ir_90_3mo:-2,  ir_10_3mo:-20},
-  {symbol:'PSCD', name:'SmallCap Consumer Discret ETF',           ir_90:8,   ir_10:-10, ir_90_3mo:14,  ir_10_3mo:-6},
-  {symbol:'PSCE', name:'SmallCap Energy ETF',                     ir_90:48,  ir_10:28,  ir_90_3mo:42,  ir_10_3mo:22},
-  {symbol:'PSCT', name:'SmallCap Information Technology ETF',      ir_90:15,  ir_10:-4,  ir_90_3mo:21,  ir_10_3mo:-1},
-  {symbol:'PSCM', name:'S&P SmallCap Materials ETF',               ir_90:20,  ir_10:3,   ir_90_3mo:26,  ir_10_3mo:6},
-  {symbol:'PSCH', name:'S&P SmallCap Health Care ETF',             ir_90:55,  ir_10:35,  ir_90_3mo:48,  ir_10_3mo:28},
-  {symbol:'PSCI', name:'S&P SmallCap Industrials ETF',             ir_90:12,  ir_10:-8,  ir_90_3mo:18,  ir_10_3mo:-4},
-  {symbol:'RZV',  name:'S&P SmallCap 600 Pure Value ETF',          ir_90:42,  ir_10:22,  ir_90_3mo:35,  ir_10_3mo:15},
-  {symbol:'RZG',  name:'S&P SmallCap 600 Pure Growth ETF',         ir_90:28,  ir_10:10,  ir_90_3mo:32,  ir_10_3mo:12},
-  {symbol:'EWSC', name:'S&P SmallCap 600 Equal Weight ETF',        ir_90:32,  ir_10:14,  ir_90_3mo:38,  ir_10_3mo:18},
+  MOCK.row('SML',{northStar:true}),
+  ...MOCK.rows('IJR IJT IJS SPSM SLYV SLYG ISCV ISCG PSCU PSCF PSCC PSCD PSCE PSCT PSCM PSCH PSCI RZV RZG EWSC'),
 ];
 
 // ── SELECT SECTOR toggle (Elements 14) ──
 const SELSEC_DATA=[
-  {symbol:'PSCU', name:'SmallCap Utilities & Comm Services ETF',   ir_90:-6,  ir_10:-20, ir_90_3mo:4,   ir_10_3mo:-16},
-  {symbol:'PSCF', name:'S&P SmallCap Financials ETF',              ir_90:18,  ir_10:1,   ir_90_3mo:24,  ir_10_3mo:4},
-  {symbol:'PSCC', name:'SmallCap Consumer Staples ETF',           ir_90:-12, ir_10:-25, ir_90_3mo:-2,  ir_10_3mo:-20},
-  {symbol:'PSCD', name:'SmallCap Consumer Discret ETF',           ir_90:8,   ir_10:-10, ir_90_3mo:14,  ir_10_3mo:-6},
-  {symbol:'PSCE', name:'SmallCap Energy ETF',                     ir_90:48,  ir_10:28,  ir_90_3mo:42,  ir_10_3mo:22},
-  {symbol:'PSCT', name:'SmallCap Information Technology ETF',      ir_90:15,  ir_10:-4,  ir_90_3mo:21,  ir_10_3mo:-1},
-  {symbol:'PSCM', name:'S&P SmallCap Materials ETF',               ir_90:20,  ir_10:3,   ir_90_3mo:26,  ir_10_3mo:6},
-  {symbol:'PSCH', name:'S&P SmallCap Health Care ETF',             ir_90:55,  ir_10:35,  ir_90_3mo:48,  ir_10_3mo:28},
-  {symbol:'PSCI', name:'S&P SmallCap Industrials ETF',             ir_90:12,  ir_10:-8,  ir_90_3mo:18,  ir_10_3mo:-4},
-  {symbol:'IJR',  name:'S&P Small-Cap ETF',                        ir_90:30,  ir_10:12,  ir_90_3mo:36,  ir_10_3mo:16},
-  {symbol:'SPSM', name:'S&P 600 SmallCap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
+  ...MOCK.rows('PSCU PSCF PSCC PSCD PSCE PSCT PSCM PSCH PSCI IJR SPSM'),
 ];
 
 // ── FACTOR ETFs toggle (Element 15) ──
 const FACTORSEC_DATA=[
-  {symbol:'IJR',  name:'S&P Small-Cap ETF',                        ir_90:30,  ir_10:12,  ir_90_3mo:36,  ir_10_3mo:16},
-  {symbol:'IJT',  name:'Small-Cap 600 Growth ETF',                 ir_90:26,  ir_10:8,   ir_90_3mo:31,  ir_10_3mo:11},
-  {symbol:'IJS',  name:'S&P Small-Cap 600 Value ETF',              ir_90:34,  ir_10:16,  ir_90_3mo:40,  ir_10_3mo:20},
-  {symbol:'SPSM', name:'S&P 600 SmallCap ETF',                    ir_90:29,  ir_10:11,  ir_90_3mo:35,  ir_10_3mo:15},
-  {symbol:'SLYV', name:'S&P SmallCap 600 Value ETF',              ir_90:35,  ir_10:17,  ir_90_3mo:41,  ir_10_3mo:21},
-  {symbol:'SLYG', name:'S&P SmallCap 600 Growth ETF',             ir_90:25,  ir_10:7,   ir_90_3mo:30,  ir_10_3mo:10},
-  {symbol:'ISCV', name:'Small-Cap Value ETF',                      ir_90:38,  ir_10:19,  ir_90_3mo:44,  ir_10_3mo:23},
-  {symbol:'ISCG', name:'Small-Cap Growth ETF',                     ir_90:22,  ir_10:4,   ir_90_3mo:27,  ir_10_3mo:7},
-  {symbol:'RZV',  name:'S&P SmallCap 600 Pure Value ETF',          ir_90:42,  ir_10:22,  ir_90_3mo:35,  ir_10_3mo:15},
-  {symbol:'RZG',  name:'S&P SmallCap 600 Pure Growth ETF',         ir_90:28,  ir_10:10,  ir_90_3mo:32,  ir_10_3mo:12},
+  ...MOCK.rows('IJR IJT IJS SPSM SLYV SLYG ISCV ISCG RZV RZG'),
 ];
 
 // ── STOCK — 30 weakest/strongest per period (mock) ──
-const STK_DATA={
-  weakest90:[
-    {symbol:'PSCE',name:'Sml Cap Energy',ir:78,mo3:-42},
-    {symbol:'PSCH',name:'Sml Cap Health',ir:74,mo3:-38},
-    {symbol:'RZV', name:'SC Pure Value', ir:68,mo3:-45},
-    {symbol:'IJS', name:'SC 600 Value',  ir:65,mo3:-40},
-    {symbol:'ISCV',name:'SC Value ETF',  ir:62,mo3:-36},
-    {symbol:'SLYV',name:'SC 600 Value',  ir:60,mo3:-34},
-    {symbol:'IJR', name:'SC ETF',        ir:58,mo3:-32},
-    {symbol:'SPSM',name:'SC 600 ETF',    ir:56,mo3:-30},
-    {symbol:'PSCF',name:'SC Financials', ir:54,mo3:-28},
-    {symbol:'RZG', name:'SC Pure Growth',ir:52,mo3:-26},
-    {symbol:'EWSC',name:'SC Eq Weight',  ir:50,mo3:-24},
-    {symbol:'PSCI',name:'SC Industrials',ir:48,mo3:-22},
-    {symbol:'PSCM',name:'SC Materials',  ir:46,mo3:-20},
-    {symbol:'PSCT',name:'SC Info Tech',  ir:44,mo3:-18},
-    {symbol:'PSCD',name:'SC Cons Disc',  ir:42,mo3:-16},
-  ],
-  strongest90:[
-    {symbol:'PSCC',name:'SC Cons Staples',ir:-45,mo3:28},
-    {symbol:'PSCU',name:'SC Utilities',   ir:-38,mo3:22},
-    {symbol:'IJT', name:'SC 600 Growth',  ir:-32,mo3:18},
-    {symbol:'ISCG',name:'SC Growth ETF',  ir:-28,mo3:15},
-    {symbol:'SLYG',name:'SC 600 Growth',  ir:-25,mo3:12},
-    {symbol:'RPG', name:'SP500 Pure Grwth',ir:-22,mo3:10},
-    {symbol:'RPV', name:'SP500 Pure Val', ir:-18,mo3:8},
-    {symbol:'XOE', name:'SP500 Eq Wt',    ir:-15,mo3:6},
-    {symbol:'OEX', name:'S&P 100',        ir:-12,mo3:4},
-    {symbol:'SPX', name:'S&P 500',        ir:-10,mo3:2},
-    {symbol:'MID', name:'S&P MidCap',     ir:-8, mo3:1},
-    {symbol:'RFV', name:'MidCap PureVal', ir:-6, mo3:-1},
-    {symbol:'RFG', name:'MidCap PureGrwth',ir:-4,mo3:-2},
-    {symbol:'XOEF',name:'SP500 ex 100',   ir:-2, mo3:-4},
-    {symbol:'SML', name:'S&P SmallCap',   ir:-1, mo3:-6},
-  ],
-  weakest10:[
-    {symbol:'PSCE',name:'Sml Cap Energy',ir:82,mo3:-40},
-    {symbol:'PSCH',name:'Sml Cap Health',ir:76,mo3:-36},
-    {symbol:'RZV', name:'SC Pure Value', ir:70,mo3:-42},
-    {symbol:'ISCV',name:'SC Value ETF',  ir:66,mo3:-38},
-    {symbol:'IJS', name:'SC 600 Value',  ir:62,mo3:-34},
-    {symbol:'SLYV',name:'SC 600 Value',  ir:58,mo3:-30},
-    {symbol:'SPSM',name:'SC 600 ETF',    ir:55,mo3:-28},
-    {symbol:'IJR', name:'SC ETF',        ir:52,mo3:-26},
-    {symbol:'PSCF',name:'SC Financials', ir:49,mo3:-24},
-    {symbol:'EWSC',name:'SC Eq Weight',  ir:46,mo3:-22},
-    {symbol:'RZG', name:'SC Pure Growth',ir:43,mo3:-20},
-    {symbol:'PSCM',name:'SC Materials',  ir:40,mo3:-18},
-    {symbol:'PSCI',name:'SC Industrials',ir:37,mo3:-16},
-    {symbol:'PSCD',name:'SC Cons Disc',  ir:34,mo3:-14},
-    {symbol:'PSCT',name:'SC Info Tech',  ir:31,mo3:-12},
-  ],
-  strongest10:[
-    {symbol:'PSCC',name:'SC Cons Staples',ir:-48,mo3:30},
-    {symbol:'PSCU',name:'SC Utilities',   ir:-40,mo3:24},
-    {symbol:'ISCG',name:'SC Growth ETF',  ir:-34,mo3:20},
-    {symbol:'IJT', name:'SC 600 Growth',  ir:-30,mo3:17},
-    {symbol:'SLYG',name:'SC 600 Growth',  ir:-26,mo3:14},
-    {symbol:'RPG', name:'SP500 Pure Grwth',ir:-22,mo3:11},
-    {symbol:'XOE', name:'SP500 Eq Wt',    ir:-18,mo3:8},
-    {symbol:'RPV', name:'SP500 Pure Val', ir:-14,mo3:5},
-    {symbol:'OEX', name:'S&P 100',        ir:-10,mo3:3},
-    {symbol:'SPX', name:'S&P 500',        ir:-8, mo3:1},
-    {symbol:'MID', name:'S&P MidCap',     ir:-6, mo3:-1},
-    {symbol:'RFV', name:'MidCap PureVal', ir:-4, mo3:-3},
-    {symbol:'RFG', name:'MidCap PureGrwth',ir:-2,mo3:-5},
-    {symbol:'XOEF',name:'SP500 ex 100',   ir:-1, mo3:-7},
-    {symbol:'SML', name:'S&P SmallCap',   ir:2,  mo3:-8},
-  ]
-};
+const pickStocks=(k,dir)=>MOCK.stocks(o=>o.stock===3).map(r=>({symbol:r.sym,name:r.name,ir:r[k]})).sort((a,b)=>(b.ir-a.ir)*dir).slice(0,30);
+const STK_DATA={weakest90:pickStocks('ir90',1),strongest90:pickStocks('ir90',-1),weakest10:pickStocks('ir10',1),strongest10:pickStocks('ir10',-1)};
 
 const DATA={selsec:SELSEC_DATA,factorsec:FACTORSEC_DATA};
 
@@ -880,7 +751,7 @@ function buildDensityHistogram(svgId,data,northStar){
   // Mock: generate plausible zone distribution weighted toward center zones
   const W=920,OW=28,BX=28,BW=864,ZW=144,SLOT_PITCH=36;
   // Generate mock counts per slot
-  const mockCounts=[2,3,4,6,8,12,18,25,32,38,42,40,38,35,30,28,25,22,18,14,10,7,4,2];
+  const mockCounts=MOCK.counts.SML;
   const maxCount=Math.max(...mockCounts);
   let BY=205;
   const H=BY+63;
@@ -924,9 +795,7 @@ function buildDensityHistogram(svgId,data,northStar){
   }
   // North Star marker — polygon diamond at SML's slot position
   if(northStar){
-    const smlIR=31; // SML 90 IR — Zone 2 Slot 4 (global slot 7)
-    // Use slot boundaries: +33 to +1, SML at +31 → Zone 2, Slot 4 → gi = 1*4+3 = 7
-    const gi=7;
+    const gi=MOCK.slot(MOCK.get('SML').ir90);
     const mx=BX+(gi+0.5)*SLOT_PITCH,dy=14;
     s+=`<polygon points="${mx},${BY-dy-7} ${mx+6},${BY-dy} ${mx},${BY-dy+7} ${mx-6},${BY-dy}" fill="#ffffff" stroke="rgba(255,255,255,0.4)" stroke-width="0.8" opacity="0.92"/>`;
     s+=`<text x="${mx}" y="${BY-dy-12}" text-anchor="middle" font-family="'Courier New',monospace" font-size="8.5" font-weight="bold" fill="#ffffff">SML</text>`;
@@ -970,17 +839,7 @@ function buildDensityHistogram(svgId,data,northStar){
 // ═══════════════════════════════════════════════════
 // ZONE COMBO CHARTS
 // ═══════════════════════════════════════════════════
-function genDates30(){
-  const d=[];let cur=new Date();let n=0;
-  while(n<30){
-    if(cur.getDay()!==0&&cur.getDay()!==6){
-      d.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;
-    }
-    cur.setDate(cur.getDate()-1);
-  }
-  return d;
-}
-const DATES30=genDates30();
+const DATES30=MOCK.dates.slice(-30);
 
 Chart.defaults.color='#5a7a9a';
 Chart.defaults.borderColor='rgba(255,255,255,0.06)';
@@ -994,7 +853,7 @@ function buildZoneChart(canvasId,z90,z10){
       labels:DATES30,
       datasets:[
         {type:'bar',label:'90-Day Zone',data:z90,
-          backgroundColor:z90.map(z=>ZCL[z-1]+'99'),borderColor:z90.map(z=>ZCL[z-1]),
+          backgroundColor:z90.map(z=>ZCL[Math.round(z)-1]+'99'),borderColor:z90.map(z=>ZCL[Math.round(z)-1]),
           borderWidth:1,order:2},
         {type:'line',label:'10-Day Zone',data:z10,
           borderColor:'#c9a227',pointBackgroundColor:'#c9a227',
@@ -1023,14 +882,14 @@ function buildZoneChart(canvasId,z90,z10){
 }
 
 // Chart data
-const RZG_Z90=[2,2,3,3,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2];
-const RZG_Z10=[2,3,3,2,2,2,3,3,4,4,3,3,3,4,4,4,4,3,3,3,4,4,3,3,3,4,4,3,3,4];
-const RZV_Z90=[1,1,2,2,2,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1];
-const RZV_Z10=[2,2,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,2,2,2,2,2,1,1];
-const IJR_Z90=[2,2,2,3,3,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2];
-const IJR_Z10=[2,3,3,3,2,2,3,3,3,4,4,3,3,3,4,4,4,3,3,3,3,3,3,3,3,3,3,2,2,3];
-const EWSC_Z90=[2,2,2,2,3,2,2,2,2,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2];
-const EWSC_Z10=[2,2,3,3,2,2,2,3,3,4,3,3,3,4,4,3,3,3,3,3,3,3,3,2,2,2,3,3,2,2];
+const RZG_Z90=MOCK.z('RZG','a');
+const RZG_Z10=MOCK.z('RZG','b');
+const RZV_Z90=MOCK.z('RZV','a');
+const RZV_Z10=MOCK.z('RZV','b');
+const IJR_Z90=MOCK.z('IJR','a');
+const IJR_Z10=MOCK.z('IJR','b');
+const EWSC_Z90=MOCK.z('EWSC','a');
+const EWSC_Z10=MOCK.z('EWSC','b');
 
 // ═══════════════════════════════════════════════════
 // INIT

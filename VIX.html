@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
   <style>
     :root {
       --bg:          #0e0d18;
@@ -426,42 +428,26 @@ const VIX = {
     { sym: 'VXN',  name: 'Nasdaq 100 Volatility Index', url: 'vxn.html'  }
   ],
   cc: { sym: 'VVIX', name: 'VIX of VIX Index (VVIX)', url: 'vvix.html' },
-  ir_90: -17,  ir_10: 21,
-  close: 25,   iv: 25,
-  rangeLow90: 15,  rangeHigh90: 30,
-  rangeLow10: 20,  rangeHigh10: 25,
-
-  // 30 business days of zone history — ending at Zone 4 (ir_90 = -17)
-  z90: [3,3,3,4,4,3,3,3,4,4,4,4,3,3,4,4,4,4,4,4,4,4,4,3,4,4,4,4,4,4],
-  // 10-day more volatile — ending at Zone 3 (ir_10 = +21)
-  z10: [3,4,3,3,4,4,3,3,3,4,5,4,3,3,4,4,3,4,4,5,4,3,3,4,4,3,3,3,3,3],
-
-  // 30-day closing prices — VIX range ~18–28, ending at 25
-  prices: [19.2,21.4,22.8,20.1,18.6,19.9,22.3,24.7,26.1,23.8,
-            21.5,20.2,22.1,24.9,27.3,25.6,23.2,21.8,20.4,22.7,
-            25.1,28.4,26.9,24.3,22.6,23.8,25.4,26.2,24.8,25.0],
-  // 90-day mean drifts slowly — ends ~23.1
-  means:  [22.1,22.2,22.3,22.2,22.1,22.0,22.1,22.3,22.5,22.6,
-            22.5,22.4,22.4,22.5,22.7,22.8,22.7,22.6,22.5,22.5,
-            22.6,22.8,22.9,22.9,22.8,22.8,22.9,23.0,23.0,23.1]
+  ir_90: MOCK.get('VIX').ir90,  ir_10: MOCK.get('VIX').ir10,
+  close: MOCK.get('VIX').price,   iv: MOCK.get('VIX').iv,
+  rangeLow90: MOCK.get('VIX').low,  rangeHigh90: MOCK.get('VIX').high,
+  rangeLow10: MOCK.s.VIX.r10[0],  rangeHigh10: MOCK.s.VIX.r10[1],
+  z90: MOCK.z('VIX','a'),
+  z10: MOCK.z('VIX','b'),
+  prices: MOCK.last('VIX','p',30),
+  means: MOCK.last('VIX','m',30)
 };
 
 // VVIX — Compare and Contrast
 const VVIX = {
   sym:  'VVIX',
   name: 'VIX of VIX Index (VVIX)',
-  ir_90: 15,  ir_10: -8,
-  close: 93.5,
-  // 30-day zone history — Zone 3, slightly volatile 10-day
-  z90: [3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],
-  z10: [4,4,3,3,3,4,4,3,3,4,4,4,3,3,3,4,4,3,3,4,4,4,4,3,4,4,4,4,4,4],
-  // VVIX prices — typically 80–120 range, ending at 93.5
-  prices: [85.2,87.4,91.2,88.6,86.3,84.7,89.1,92.4,95.8,93.2,
-            90.7,88.4,91.3,94.6,97.9,95.1,92.4,89.8,87.5,90.2,
-            93.6,96.8,94.3,91.7,89.5,91.2,93.8,95.4,93.9,93.5],
-  means:  [87.1,87.2,87.4,87.3,87.2,87.0,87.1,87.3,87.6,87.8,
-            87.9,87.8,87.8,87.9,88.2,88.3,88.3,88.2,88.1,88.1,
-            88.2,88.4,88.5,88.5,88.4,88.4,88.5,88.6,88.5,88.2]
+  ir_90: MOCK.get('VVIX').ir90,  ir_10: MOCK.get('VVIX').ir10,
+  close: MOCK.get('VVIX').price,
+  z90: MOCK.z('VVIX','a'),
+  z10: MOCK.z('VVIX','b'),
+  prices: MOCK.last('VVIX','p',30),
+  means: MOCK.last('VVIX','m',30)
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -489,18 +475,7 @@ function irToZone(ir) {
 
 function irFmt(v) { return (v > 0 ? '+' : '') + v; }
 
-function genDates30() {
-  const d = []; let cur = new Date(); let n = 0;
-  while (n < 30) {
-    if (cur.getDay() !== 0 && cur.getDay() !== 6) {
-      d.unshift(cur.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric' }));
-      n++;
-    }
-    cur.setDate(cur.getDate() - 1);
-  }
-  return d;
-}
-const DATES30 = genDates30();
+const DATES30 = MOCK.dates.slice(-30);
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  EMPTY HISTOGRAM  (HistoEH.2)
@@ -607,8 +582,8 @@ function buildZoneChart(canvasId, z90, z10, dates) {
           type: 'bar',
           label: '90-Day Zone',
           data: z90,
-          backgroundColor: z90.map(z => ZCL[z-1] + '99'),
-          borderColor:     z90.map(z => ZCL[z-1]),
+          backgroundColor: z90.map(z => ZCL[Math.round(z)-1] + '99'),
+          borderColor:     z90.map(z => ZCL[Math.round(z)-1]),
           borderWidth: 1,
           order: 2
         },

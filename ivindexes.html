@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -432,27 +434,7 @@ Implied Volatility Indexes
 // MASTER DATA — 21 IV INDEXES
 // ============================================================
 const LH_DATA = [
-  { symbol:'VIX',  name:'Volatility Index',             ir_90: 45,  ir_10: 52  },
-  { symbol:'VXV',  name:'3-Month VIX',                  ir_90: 38,  ir_10: 41  },
-  { symbol:'VXMT', name:'6-Month VIX',                  ir_90: 22,  ir_10: 18  },
-  { symbol:'VIXY', name:'1-Yr VIX',                     ir_90: 67,  ir_10: 72  },
-  { symbol:'VXMO', name:'Standard Monthly VIX',         ir_90: 55,  ir_10: 48  },
-  { symbol:'VIN',  name:'Near Term VIX',                ir_90: 78,  ir_10: 82  },
-  { symbol:'VIF',  name:'Far Term VIX',                 ir_90: 35,  ir_10: 29  },
-  { symbol:'VVIX', name:'VIX of VIX',                   ir_90:-15,  ir_10:-22  },
-  { symbol:'VTLT', name:'20-Yr T-Bond VIX',             ir_90: 12,  ir_10:  8  },
-  { symbol:'VXHY', name:'High Yield Bond VIX',          ir_90:  8,  ir_10: 15  },
-  { symbol:'GVZ',  name:'Gold VIX',                     ir_90:-28,  ir_10:-35  },
-  { symbol:'VXSL', name:'Silver VIX',                   ir_90:-42,  ir_10:-38  },
-  { symbol:'OVX',  name:'Crude Oil VIX',                ir_90: 88,  ir_10: 91  },
-  { symbol:'VXNG', name:'US Natural Gas VIX',           ir_90:-65,  ir_10:-58  },
-  { symbol:'VXGO', name:'Google VIX',                   ir_90:-72,  ir_10:-68  },
-  { symbol:'VXGS', name:'Goldman-Sachs VIX',            ir_90: 18,  ir_10: 24  },
-  { symbol:'VXAP', name:'Apple VIX',                    ir_90:-33,  ir_10:-28  },
-  { symbol:'VXAZ', name:'Amazon VIX',                   ir_90:-55,  ir_10:-62  },
-  { symbol:'VXIB', name:'IBM VIX',                      ir_90:  5,  ir_10: 11  },
-  { symbol:'VXN',  name:'Nasdaq 100 Volatility (30d)',  ir_90: 32,  ir_10: 28  },
-  { symbol:'LTV',  name:'S&P 500 Left Tail Vol (10d)', ir_90:-80,  ir_10:-75  },
+  ...MOCK.rows('VIX VXV VXMT VIXY VXMO VIN VIF VVIX VTLT VXHY GVZ VXSL OVX VXNG VXGO VXGS VXAP VXAZ VXIB VXN LTV'),
 ];
 
 const ZCL = ['#00cc55','#88cc44','#7a9aaa','#aa9a7a','#ddcc00','#e83535'];
@@ -687,76 +669,39 @@ function buildHistogram(){
 // ============================================================
 
 // 30 business-day date labels ending Apr 24 2026
-function genDates(n){
-  const dates=[];
-  let d = new Date(2026,3,24);
-  let count=0;
-  while(count<n){
-    if(d.getDay()!==0 && d.getDay()!==6){
-      dates.unshift(d.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));
-      count++;
-    }
-    d.setDate(d.getDate()-1);
-  }
-  return dates;
-}
-const DATES30 = genDates(30);
-
-// Arc generator: stock travels start → peak (around 65% through) → end
-// Deterministic noise via sin/cos — no Math.random() so chart is stable
-function makeArc(startZ, peakZ, endZ, n, noiseAmp, seed){
-  const data=[];
-  for(let i=0; i<n; i++){
-    const t = i/(n-1);
-    // Piecewise linear arc: rises to peak at 65%, then falls to end
-    let base;
-    if(t <= 0.65){ base = startZ + (peakZ-startZ)*(t/0.65); }
-    else          { base = peakZ  + (endZ-peakZ)*((t-0.65)/0.35); }
-    // Controlled noise — feels like daily price movement
-    const noise = (Math.sin(i*1.7+seed)*0.7 + Math.cos(i*2.9+seed*1.5)*0.4) * noiseAmp;
-    data.push(Math.round(Math.max(1, Math.min(6, base+noise))));
-  }
-  return data;
-}
-
-// Perfect inverse: Zone 1 ↔ Zone 6, Zone 2 ↔ Zone 5, Zone 3 ↔ Zone 4
-// This is the key insight: when stock is overbought its IV is oversold and vice-versa
-function invertZones(data){ return data.map(z => 7-z); }
+const DATES30 = MOCK.dates.slice(-30);
 
 // ── PAIR DATA ──────────────────────────────────────────────
-// Each 90-day arc: stock oversold → overbought → partial reversion
-// Each 10-day arc: same story, more volatile (larger noise amp)
-// Line = invertZones(bar) — the IV inverse relationship is perfect
 
 // GOOG / VXGO
-const GOOG_90_bar  = makeArc(1, 6, 3, 30, 0.55, 1.0);
-const VXGO_90_line = invertZones(GOOG_90_bar);
-const GOOG_10_bar  = makeArc(1, 5, 4, 30, 0.85, 2.1);
-const VXGO_10_line = invertZones(GOOG_10_bar);
+const GOOG_90_bar = MOCK.z('GOOG','a');
+const VXGO_90_line = MOCK.z('VXGO','a');
+const GOOG_10_bar = MOCK.z('GOOG','b');
+const VXGO_10_line = MOCK.z('VXGO','b');
 
-// GS / VXGS — starts slightly less oversold, peaks firmly at 5
-const GS_90_bar    = makeArc(2, 5, 3, 30, 0.60, 3.3);
-const VXGS_90_line = invertZones(GS_90_bar);
-const GS_10_bar    = makeArc(2, 6, 4, 30, 0.90, 4.5);
-const VXGS_10_line = invertZones(GS_10_bar);
+// GS / VXGS
+const GS_90_bar = MOCK.z('GS','a');
+const VXGS_90_line = MOCK.z('VXGS','a');
+const GS_10_bar = MOCK.z('GS','b');
+const VXGS_10_line = MOCK.z('VXGS','b');
 
-// AAPL / VXAP — clean full arc Z1→Z6→Z2
-const AAPL_90_bar  = makeArc(1, 6, 2, 30, 0.50, 5.7);
-const VXAP_90_line = invertZones(AAPL_90_bar);
-const AAPL_10_bar  = makeArc(2, 5, 3, 30, 0.80, 6.9);
-const VXAP_10_line = invertZones(AAPL_10_bar);
+// AAPL / VXAP
+const AAPL_90_bar = MOCK.z('AAPL','a');
+const VXAP_90_line = MOCK.z('VXAP','a');
+const AAPL_10_bar = MOCK.z('AAPL','b');
+const VXAP_10_line = MOCK.z('VXAP','b');
 
-// AMZN / VXAZ — fastest arc, hits Z6 early, longer tail
-const AMZN_90_bar  = makeArc(1, 6, 4, 30, 0.45, 8.1);
-const VXAZ_90_line = invertZones(AMZN_90_bar);
-const AMZN_10_bar  = makeArc(1, 5, 3, 30, 0.85, 9.3);
-const VXAZ_10_line = invertZones(AMZN_10_bar);
+// AMZN / VXAZ
+const AMZN_90_bar = MOCK.z('AMZN','a');
+const VXAZ_90_line = MOCK.z('VXAZ','a');
+const AMZN_10_bar = MOCK.z('AMZN','b');
+const VXAZ_10_line = MOCK.z('VXAZ','b');
 
-// IBM / VXIB — more moderate arc, Z2→Z5→Z3
-const IBM_90_bar   = makeArc(2, 5, 3, 30, 0.55, 10.5);
-const VXIB_90_line = invertZones(IBM_90_bar);
-const IBM_10_bar   = makeArc(1, 4, 3, 30, 0.80, 11.7);
-const VXIB_10_line = invertZones(IBM_10_bar);
+// IBM / VXIB
+const IBM_90_bar = MOCK.z('IBM','a');
+const VXIB_90_line = MOCK.z('VXIB','a');
+const IBM_10_bar = MOCK.z('IBM','b');
+const VXIB_10_line = MOCK.z('VXIB','b');
 
 // Zone background plugin — Z6 red at top, Z1 green at bottom
 const zoneBgPlugin = {
@@ -775,8 +720,8 @@ const zoneBgPlugin = {
 };
 Chart.register(zoneBgPlugin);
 
-function barBgColors(data){ return data.map(z => ZCL[z-1]+'88'); }
-function barBdColors(data){ return data.map(z => ZCL[z-1]+'cc'); }
+function barBgColors(data){ return data.map(z => ZCL[Math.round(z)-1]+'88'); }
+function barBdColors(data){ return data.map(z => ZCL[Math.round(z)-1]+'cc'); }
 
 function makeCombo(canvasId, barData, lineData, barLbl, lineLbl){
   const ctx = document.getElementById(canvasId).getContext('2d');

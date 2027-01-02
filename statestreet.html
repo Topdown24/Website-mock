@@ -125,6 +125,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 </style>
 <style>.sidebar-scroll::after{content:"";display:block;height:44px;margin:10px 8px 6px;border:1px solid var(--border,#1a2d44);border-radius:3px;background:rgba(255,255,255,0.02)}/*tdp-sbfoot*/</style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -286,92 +288,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 // ═══════════════════════════════════════════════════════════
 
 const WITHOUT_DATA = [
-  {t:'GLD',  name:'Gold Select Sector SPDR',               ir90: 92,ir10: 88,ir90_3mo: 68,ir10_3mo: 62},
-  {t:'HECO', name:'Galaxy Hedged Digital Asset ETF',        ir90: 88,ir10: 82,ir90_3mo: 62,ir10_3mo: 55},
-  {t:'FISR', name:'Fixed Income Sector Rotation ETF',       ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'XLSR', name:'US Sector Rotation ETF',                 ir90: 35,ir10: 28,ir90_3mo: 18,ir10_3mo: 10},
-  {t:'SPYG', name:'S&P 500 Growth ETF',                     ir90: 34,ir10: 28,ir90_3mo: 15,ir10_3mo:  8},
-  {t:'SPMD', name:'S&P 400 MidCap ETF',                    ir90: 30,ir10: 24,ir90_3mo: 12,ir10_3mo:  5},
-  {t:'SPGM', name:'MSCI Global Stock Market ETF',           ir90: 28,ir10: 22,ir90_3mo: 10,ir10_3mo:  2},
-  {t:'GXC',  name:'S&P China ETF',                          ir90: 67,ir10: 60,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'GMF',  name:'S&P Emerging Asia Pacific ETF',          ir90: 67,ir10: 60,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'SPEU', name:'Europe ETF',                             ir90: 55,ir10: 48,ir90_3mo: 32,ir10_3mo: 25},
-  {t:'FEZ',  name:'EURO STOXX 50 ETF',                      ir90: 60,ir10: 54,ir90_3mo: 38,ir10_3mo: 30},
-  {t:'SHE',  name:'MSCI USA Gender Diversity ETF',           ir90: 22,ir10: 16,ir90_3mo:  8,ir10_3mo:  2},
-  {t:'KOMP', name:'S&P Kensho New Economies ETF',            ir90: 45,ir10: 38,ir90_3mo: 22,ir10_3mo: 15},
-  {t:'MDYV', name:'S&P MidCap 400 Value ETF',               ir90: 18,ir10: 12,ir90_3mo:  5,ir10_3mo: -2},
-  {t:'SPSM', name:'S&P 600 SmallCap ETF',                  ir90:  8,ir10:  2,ir90_3mo: -5,ir10_3mo:-10},
-  {t:'SLYV', name:'S&P SmallCap 600 Value ETF',            ir90: 12,ir10:  6,ir90_3mo:  2,ir10_3mo: -4},
-  {t:'SLYG', name:'S&P SmallCap 600 Growth ETF',           ir90:  6,ir10:  0,ir90_3mo: -8,ir10_3mo:-14},
-  {t:'SGT',  name:'Global Dow ETF',                         ir90:  2,ir10: -4,ir90_3mo:-12,ir10_3mo:-18},
-  {t:'SPTB', name:'Treasury ETF',                           ir90:  1,ir10: -4,ir90_3mo:-15,ir10_3mo:-20},
-  {t:'MMK',  name:'Prime Money Market ETF',                 ir90:  3,ir10:  0,ir90_3mo:  8,ir10_3mo:  5},
-  {t:'SPTS', name:'Short Term Treasury ETF',                ir90: -3,ir10: -8,ir90_3mo:  8,ir10_3mo:  5},
-  {t:'SPSB', name:'Short Term Corporate Bond ETF',          ir90: -6,ir10:-10,ir90_3mo:  5,ir10_3mo:  2},
-  {t:'SPIP', name:'TIPS ETF',                               ir90:-12,ir10:-16,ir90_3mo:  5,ir10_3mo: -2},
-  {t:'SPBO', name:'Corporate Bond ETF',                     ir90:-16,ir10:-20,ir90_3mo: -5,ir10_3mo:-10},
-  {t:'SPAB', name:'Aggregate Bond ETF',                     ir90:-20,ir10:-24,ir90_3mo: -8,ir10_3mo:-14},
-  {t:'SPIB', name:'Intermediate Term Corporate Bond ETF',   ir90:-24,ir10:-28,ir90_3mo:-10,ir10_3mo:-16},
-  {t:'SPTI', name:'Intermediate Term Treasury ETF',         ir90:-26,ir10:-30,ir90_3mo:-12,ir10_3mo:-18},
-  {t:'SPMB', name:'Mortgage Backed Bond ETF',               ir90:-48,ir10:-52,ir90_3mo:-28,ir10_3mo:-35},
-  {t:'SPTL', name:'Long Term Treasury ETF',                 ir90:-50,ir10:-54,ir90_3mo:-32,ir10_3mo:-38},
-  {t:'SPLB', name:'Long Term Corporate Bond ETF',           ir90:-58,ir10:-62,ir90_3mo:-38,ir10_3mo:-45},
-  {t:'SPHY', name:'High Yield Bond ETF',                    ir90:-62,ir10:-66,ir90_3mo:-42,ir10_3mo:-48},
-  {t:'XLCI', name:'Comm Services Sector Premium Income ETF',ir90: -9,ir10:-14,ir90_3mo:  8,ir10_3mo:  2},
-  {t:'XLYI', name:'Cons Discretionary Sector Premium Inc ETF',ir90:-14,ir10:-18,ir90_3mo:  5,ir10_3mo: -2},
-  {t:'XLSI', name:'Cons Staples Sector Premium Income ETF', ir90:-38,ir10:-42,ir90_3mo:-18,ir10_3mo:-25},
-  {t:'XLEI', name:'Energy Sector Premium Income ETF',       ir90:-46,ir10:-50,ir90_3mo:-25,ir10_3mo:-32},
-  {t:'XLFI', name:'Financial Sector Premium Income ETF',    ir90:-18,ir10:-22,ir90_3mo: -5,ir10_3mo:-10},
-  {t:'XLVI', name:'Health Care Sector Premium Income ETF',  ir90:-22,ir10:-26,ir90_3mo: -8,ir10_3mo:-14},
-  {t:'XLII', name:'Industrial Sector Premium Income ETF',   ir90:-60,ir10:-64,ir90_3mo:-40,ir10_3mo:-48},
-  {t:'XLBI', name:'Materials Sector Premium Income ETF',    ir90:-52,ir10:-56,ir90_3mo:-32,ir10_3mo:-38},
-  {t:'XLRI', name:'Real Estate Sector Premium Income ETF',  ir90:-54,ir10:-58,ir90_3mo:-34,ir10_3mo:-40},
-  {t:'XLKI', name:'Technology Sector Premium Income ETF',   ir90:-72,ir10:-76,ir90_3mo:-52,ir10_3mo:-58},
-  {t:'XLUI', name:'Utilities Sector Premium Income ETF',    ir90:-64,ir10:-68,ir90_3mo:-44,ir10_3mo:-52},
-  {t:'SPTM', name:'S&P 1500 Composite Stock Market ETF',    ir90:-94,ir10:-96,ir90_3mo:-78,ir10_3mo:-85}
+  ...MOCK.rows('GLD HECO FISR XLSR SPYG SPMD SPGM GXC GMF SPEU FEZ SHE KOMP MDYV SPSM SLYV SLYG SGT SPTB MMK SPTS SPSB SPIP SPBO SPAB SPIB SPTI SPMB SPTL SPLB SPHY XLCI XLYI XLSI XLEI XLFI XLVI XLII XLBI XLRI XLKI XLUI SPTM')
 ];
 
 const WITH_DATA = [
-  {t:'DECO', name:'Galaxy Digital Asset Ecosystem ETF',     ir90: 85,ir10: 78,ir90_3mo: 62,ir10_3mo: 55},
-  {t:'XME',  name:'S&P Metals & Mining ETF',                ir90: 78,ir10: 71,ir90_3mo: 52,ir10_3mo: 45},
-  {t:'XLE',  name:'Energy Select Sector SPDR',              ir90: 75,ir10: 68,ir90_3mo: 50,ir10_3mo: 42},
-  {t:'XOP',  name:'S&P Oil & Gas Exploration & Prod ETF',   ir90: 72,ir10: 65,ir90_3mo: 48,ir10_3mo: 40},
-  {t:'CNRG', name:'S&P Kensho Clean Power ETF',             ir90: 70,ir10: 64,ir90_3mo: 46,ir10_3mo: 38},
-  {t:'XES',  name:'S&P Oil & Gas Equipment & Services ETF', ir90: 68,ir10: 61,ir90_3mo: 44,ir10_3mo: 36},
-  {t:'ROKT', name:'S&P Kensho Final Frontiers ETF',         ir90: 62,ir10: 55,ir90_3mo: 40,ir10_3mo: 32},
-  {t:'FITE', name:'S&P Kensho Future Security ETF',         ir90: 58,ir10: 51,ir90_3mo: 36,ir10_3mo: 28},
-  {t:'SIMS', name:'S&P Kensho Intelligent Structures ETF',  ir90: 52,ir10: 45,ir90_3mo: 30,ir10_3mo: 22},
-  {t:'HAIL', name:'S&P Kensho Smart Mobility ETF',          ir90: 48,ir10: 41,ir90_3mo: 26,ir10_3mo: 18},
-  {t:'XHB',  name:'S&P Homebuilders ETF',                   ir90: 42,ir10: 36,ir90_3mo: 22,ir10_3mo: 14},
-  {t:'XAR',  name:'S&P Aerospace & Defense ETF',            ir90: 38,ir10: 32,ir90_3mo: 20,ir10_3mo: 12},
-  {t:'KRE',  name:'S&P Regional Banking ETF',               ir90: 36,ir10: 30,ir90_3mo: 18,ir10_3mo: 10},
-  {t:'DIA',  name:'Dow Jones Industrial Average ETF Trust', ir90: 32,ir10: 26,ir90_3mo: 15,ir10_3mo:  8},
-  {t:'XRT',  name:'S&P Retail ETF',                         ir90: 25,ir10: 19,ir90_3mo: 10,ir10_3mo:  2},
-  {t:'XPH',  name:'S&P Pharmaceuticals ETF',                ir90: 16,ir10: 10,ir90_3mo:  5,ir10_3mo: -2},
-  {t:'XLRE', name:'Real Estate Select Sector SPDR',         ir90: 15,ir10:  9,ir90_3mo:  2,ir10_3mo: -5},
-  {t:'TEKX', name:'Galaxy Digital Transformative Tech ETF', ir90:-70,ir10:-74,ir90_3mo:-50,ir10_3mo:-56},
-  {t:'XLC',  name:'Communication Services Select Sector',   ir90:-28,ir10:-32,ir90_3mo:-12,ir10_3mo:-18},
-  {t:'XLP',  name:'Consumer Staples Select Sector SPDR',    ir90:-30,ir10:-34,ir90_3mo:-15,ir10_3mo:-22},
-  {t:'XLF',  name:'Financial Select Sector SPDR',           ir90:-32,ir10:-36,ir90_3mo:-18,ir10_3mo:-25},
-  {t:'XLB',  name:'Materials Select Sector SPDR',           ir90:-33,ir10:-37,ir90_3mo:-18,ir10_3mo:-25},
-  {t:'XLU',  name:'Utilities Select Sector SPDR',           ir90:  4,ir10: -2,ir90_3mo: -8,ir10_3mo:-14},
-  {t:'XLI',  name:'Industrials Select Sector SPDR',         ir90:-35,ir10:-39,ir90_3mo:-18,ir10_3mo:-25},
-  {t:'XLY',  name:'Consumer Discretionary Select Sector',   ir90:-42,ir10:-46,ir90_3mo:-22,ir10_3mo:-30},
-  {t:'XNTK', name:'NYSE Technology ETF',                    ir90:-44,ir10:-48,ir90_3mo:-28,ir10_3mo:-35},
-  {t:'XITL', name:'FactSet Innovative Technology ETF',      ir90:-76,ir10:-80,ir90_3mo:-56,ir10_3mo:-62},
-  {t:'XLV',  name:'Healthcare Select Sector SPDR',          ir90:-56,ir10:-60,ir90_3mo:-36,ir10_3mo:-42},
-  {t:'XNTK', name:'NYSE Technology ETF',                    ir90:-44,ir10:-48,ir90_3mo:-28,ir10_3mo:-35}, // handled below
-  {t:'XSD',  name:'S&P Semiconductor ETF',                  ir90:-68,ir10:-72,ir90_3mo:-48,ir10_3mo:-55},
-  {t:'XSW',  name:'S&P Software & Services ETF',            ir90:-74,ir10:-78,ir90_3mo:-55,ir10_3mo:-62},
-  {t:'KIE',  name:'S&P Insurance ETF',                      ir90:-78,ir10:-82,ir90_3mo:-58,ir10_3mo:-65},
-  {t:'XBI',  name:'S&P Biotech ETF',                        ir90:-80,ir10:-84,ir90_3mo:-60,ir10_3mo:-68},
-  {t:'KCE',  name:'S&P Capital Markets ETF',                ir90:-82,ir10:-86,ir90_3mo:-62,ir10_3mo:-70},
-  {t:'XHE',  name:'S&P Health Care Equipment ETF',          ir90:-84,ir10:-88,ir90_3mo:-64,ir10_3mo:-72},
-  {t:'KBE',  name:'S&P Bank ETF',                           ir90:-86,ir10:-90,ir90_3mo:-66,ir10_3mo:-74},
-  {t:'XHS',  name:'S&P Health Care Services ETF',           ir90:-88,ir10:-92,ir90_3mo:-68,ir10_3mo:-76},
-  {t:'XTL',  name:'S&P Telecom ETF',                        ir90:-90,ir10:-93,ir90_3mo:-72,ir10_3mo:-80},
-  {t:'XTN',  name:'S&P Transportation ETF',                 ir90:-92,ir10:-95,ir90_3mo:-75,ir10_3mo:-82},
-  {t:'XLK',  name:'Information Technology Select Sector',   ir90:-96,ir10:-98,ir90_3mo:-80,ir10_3mo:-88}
+  ...MOCK.rows('DECO XME XLE XOP CNRG XES ROKT FITE SIMS HAIL XHB XAR KRE DIA XRT XPH XLRE TEKX XLC XLP XLF XLB XLU XLI XLY XNTK XITL XLV XNTK XSD XSW KIE XBI KCE XHE KBE XHS XTL XTN XLK')
 ];
 
 // Deduplicate WITH_DATA (XNTK appears twice due to copy error above)

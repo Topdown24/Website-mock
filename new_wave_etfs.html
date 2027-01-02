@@ -608,17 +608,17 @@ body {
     </div>
   </div>
 
-  <!-- NW.15 — MLN vs AGNG TITLE -->
-  <div class="cmp-title">Millennial Consumer ETF (MLN) vs. Aging Population ETF (AGNG)</div>
+  <!-- NW.15 — MILN vs AGNG TITLE -->
+  <div class="cmp-title">Millennial Consumer ETF (MILN) vs. Aging Population ETF (AGNG)</div>
 
-  <!-- NW.16 + NW.17 — MLN vs AGNG -->
+  <!-- NW.16 + NW.17 — MILN vs AGNG -->
   <div class="two-col">
     <div class="chart-wrap">
-      <div class="chart-title">MLN vs. AGNG — 90-Day Implied Risk</div>
+      <div class="chart-title">MILN vs. AGNG — 90-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-mln-agng-90"></canvas></div>
     </div>
     <div class="chart-wrap">
-      <div class="chart-title">MLN vs. AGNG — 10-Day Implied Risk</div>
+      <div class="chart-title">MILN vs. AGNG — 10-Day Implied Risk</div>
       <div class="chart-canvas-wrap"><canvas id="c-mln-agng-10"></canvas></div>
     </div>
   </div>
@@ -647,89 +647,14 @@ body {
 <!-- Chart.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 
 <script>
 /* ════════════════════════════════════════════════════════════
    ETF NAME DICTIONARY
    ════════════════════════════════════════════════════════════ */
-const ETF_NAMES = {
-  AIQ:  'AI & Technology ETF',
-  BOTZ: 'Robotics & AI ETF',
-  LIT:  'Lithium & Battery Technology ETF',
-  CHPX: 'AI Semiconductor & Quantum ETF',
-  BUG:  'Cybersecurity ETF',
-  FINX: 'Fintech ETF',
-  HEAL: 'HealthTech ETF',
-  CLOU: 'Cloud Computing ETF',
-  BKCH: 'Blockchain ETF',
-  BITS: 'Blockchain & Bitcoin Strategy ETF',
-  MLN:  'Millennial Consumer ETF',
-  SNSR: 'Internet of Things ETF',
-  AGNG: 'Aging Population ETF',
-  CTEC: 'CleanTech ETF',
-  AQWA: 'Clean Water ETF',
-  RNRG: 'Renewable Energy Producers ETF',
-  HYDR: 'Hydrogen ETF',
-  DTCR: 'Data Center & Digital Infra ETF',
-  DRIV: 'Autonomous & Electric Vehicles ETF',
-  HERO: 'Video Games & ESports ETF',
-  SOCL: 'Social Media ETF',
-  GNOM: 'Genomics & Biotechnology ETF',
-  KROP: 'AgTech & Food Innovation ETF',
-  KRMA: 'Conscious Companies ETF',
-  SHE:  'MSCI USA Gender Diversity ETF',
-  XITL: 'FactSet Innovative Technology ETF',
-  CNRG: 'S&P Kensho Clean Power ETF',
-  ROKT: 'S&P Kensho Final Frontiers ETF',
-  FITE: 'S&P Kensho Future Security ETF',
-  SIMS: 'S&P Kensho Intelligent Structures ETF',
-  KOMP: 'S&P Kensho New Economies ETF',
-  HAIL: 'S&P Kensho Smart Mobility ETF',
-  ARTY: 'Future AI & Tech ETF',
-  IDRIV:'Self-Driving EV & Tech ETF',
-  IBAT: 'Energy Storage & Materials ETF',
-  IBLC: 'Blockchain & Tech ETF',
-  IDGT: 'U.S. Digital Infrastructure & RE ETF',
-  IDNA: 'Genomics Immunology & Healthcare ETF',
-  ESPO: 'Gaming & eSports ETF',
-  NODE: 'Onchain Economy ETF',
-  IBOT: 'Robotics ETF',
-  DAPP: 'Digital Transformation ETF',
-  NLR:  'Uranium & Nuclear ETF',
-  ODT:  'On Demand ETF',
-  TINY: 'Nanotechnology ETF',
-  DAT:  'Big Data Refiners ETF',
-  VERS: 'Metaverse ETF',
-  TINT: 'Smart Materials ETF',
-  MAKX: 'S&P Kensho Smart Factories ETF',
-  LGPT: 'AI & Next Gen Software ETF',
-  TEKX: 'Digital Transformative Tech ETF',
-  ARKB: '21Shares Bitcoin ETF',
-  ARKF: 'Blockchain & Fintech Innovation ETF',
-  ARKX: 'Space & Defense Innovation ETF',
-  PRNT: '3D Printing ETF',
-  ARKW: 'Next Generation Internet ETF',
-  XDAT: 'Exponential Data ETF',
-  IQM:  'Intelligent Machines ETF',
-  ARKK: 'Innovation ETF',
-  ARKG: 'Genomic Revolution ETF',
-  ARKQ: 'Autonomous Technology & Robotics ETF',
-  IZRL: 'Israel Innovative Technology ETF',
-  BUYZ: 'Disruptive Commerce ETF',
-  BNGE: 'S-Network Streaming & Gaming ETF',
-  ISHP: 'S-Network E-Commerce ETF',
-  CARZ: 'S-Network Future Vehicles ETF',
-  NXTG: 'Indxx NextG ETF',
-  MDEV: 'Indxx Medical Devices ETF',
-  FMTL: 'Indxx Critical Metals ETF',
-  XPND: 'Expanded Technology ETF',
-  FPWR: 'EIP Power Solutions ETF',
-  SKYY: 'Cloud Computing ETF',
-  FAI:  'Bloomberg Artificial Intelligence ETF',
-  EKG:  'Nasdaq Digital Health Solutions ETF',
-  CIBR: 'Nasdaq Cybersecurity ETF',
-  ROBT: 'Nasdaq AI & Robotics ETF'
-};
+const ETF_NAMES = new Proxy({}, {get:(t,k)=>(MOCK.i[k]||{}).name});
 
 /* ════════════════════════════════════════════════════════════
    ALL ETF DATA — 76 issues, placeholder IR values
@@ -737,87 +662,7 @@ const ETF_NAMES = {
    ════════════════════════════════════════════════════════════ */
 const ALL_DATA = [
   // ── Zone 1 (+67 to +99) — extreme oversold ───────────────
-  {sym:'BOTZ', ir_90:92,  ir_10:78,  ir_90_3mo:-45, ir_10_3mo:-38},
-  {sym:'AIQ',  ir_90:88,  ir_10:72,  ir_90_3mo:-51, ir_10_3mo:-42},
-  {sym:'CHPX', ir_90:84,  ir_10:91,  ir_90_3mo:-38, ir_10_3mo:-62},
-  {sym:'ARTY', ir_90:79,  ir_10:65,  ir_90_3mo:-29, ir_10_3mo:-18},
-  {sym:'LGPT', ir_90:75,  ir_10:82,  ir_90_3mo:-44, ir_10_3mo:-55},
-  {sym:'IQM',  ir_90:71,  ir_10:58,  ir_90_3mo:-35, ir_10_3mo:-28},
-  {sym:'FAI',  ir_90:68,  ir_10:74,  ir_90_3mo:-22, ir_10_3mo:-41},
-  // ── Zone 2 (+34 to +66) — oversold ───────────────────────
-  {sym:'HEAL', ir_90:62,  ir_10:44,  ir_90_3mo:-37, ir_10_3mo:-25},
-  {sym:'TINY', ir_90:61,  ir_10:53,  ir_90_3mo:-48, ir_10_3mo:-35},
-  {sym:'MLN',  ir_90:58,  ir_10:67,  ir_90_3mo:-28, ir_10_3mo:-48},
-  {sym:'ARKK', ir_90:56,  ir_10:71,  ir_90_3mo:-33, ir_10_3mo:-52},
-  {sym:'AGNG', ir_90:54,  ir_10:38,  ir_90_3mo:-19, ir_10_3mo:-12},
-  {sym:'GNOM', ir_90:51,  ir_10:43,  ir_90_3mo:-32, ir_10_3mo:-27},
-  {sym:'MDEV', ir_90:47,  ir_10:55,  ir_90_3mo:-14, ir_10_3mo:-33},
-  {sym:'EKG',  ir_90:44,  ir_10:36,  ir_90_3mo:-41, ir_10_3mo:-19},
-  {sym:'SNSR', ir_90:40,  ir_10:48,  ir_90_3mo:-26, ir_10_3mo:-38},
-  {sym:'IBOT', ir_90:37,  ir_10:29,  ir_90_3mo:-17, ir_10_3mo:-8},
-  {sym:'ROBT', ir_90:35,  ir_10:42,  ir_90_3mo:-53, ir_10_3mo:-31},
-  // ── Zone 3 (+1 to +33) — slightly oversold ───────────────
-  {sym:'ARKW', ir_90:32,  ir_10:17,  ir_90_3mo:-39, ir_10_3mo:-22},
-  {sym:'BKCH', ir_90:29,  ir_10:15,  ir_90_3mo:-44, ir_10_3mo:-21},
-  {sym:'PRNT', ir_90:27,  ir_10:34,  ir_90_3mo:-15, ir_10_3mo:-28},
-  {sym:'BITS', ir_90:25,  ir_10:38,  ir_90_3mo:-31, ir_10_3mo:-55},
-  {sym:'IBLC', ir_90:22,  ir_10:11,  ir_90_3mo:-18, ir_10_3mo:-9},
-  {sym:'XDAT', ir_90:20,  ir_10:31,  ir_90_3mo:-44, ir_10_3mo:-56},
-  {sym:'NODE', ir_90:18,  ir_10:28,  ir_90_3mo:-42, ir_10_3mo:-35},
-  {sym:'KRMA', ir_90:15,  ir_10:22,  ir_90_3mo:-61, ir_10_3mo:-47},
-  {sym:'SHE',  ir_90:12,  ir_10:7,   ir_90_3mo:-29, ir_10_3mo:-18},
-  {sym:'KROP', ir_90:9,   ir_10:19,  ir_90_3mo:-35, ir_10_3mo:-24},
-  {sym:'IDNA', ir_90:6,   ir_10:14,  ir_90_3mo:-52, ir_10_3mo:-38},
-  {sym:'ARKG', ir_90:3,   ir_10:21,  ir_90_3mo:-28, ir_10_3mo:-41},
-  // ── Zone 4 (-1 to -33) — slightly overbought ─────────────
-  {sym:'SOCL', ir_90:-3,  ir_10:-19, ir_90_3mo:26,  ir_10_3mo:43},
-  {sym:'SIMS', ir_90:-4,  ir_10:-22, ir_90_3mo:31,  ir_10_3mo:48},
-  {sym:'ESPO', ir_90:-7,  ir_10:-26, ir_90_3mo:33,  ir_10_3mo:55},
-  {sym:'FINX', ir_90:-8,  ir_10:-18, ir_90_3mo:42,  ir_10_3mo:31},
-  {sym:'DTCR', ir_90:-12, ir_10:-5,  ir_90_3mo:27,  ir_10_3mo:18},
-  {sym:'TEKX', ir_90:-14, ir_10:-31, ir_90_3mo:22,  ir_10_3mo:37},
-  {sym:'BUG',  ir_90:-15, ir_10:-24, ir_90_3mo:29,  ir_10_3mo:44},
-  {sym:'IDGT', ir_90:-17, ir_10:-28, ir_90_3mo:35,  ir_10_3mo:51},
-  {sym:'MAKX', ir_90:-19, ir_10:-9,  ir_90_3mo:48,  ir_10_3mo:25},
-  {sym:'DAT',  ir_90:-21, ir_10:-11, ir_90_3mo:44,  ir_10_3mo:29},
-  {sym:'HERO', ir_90:-25, ir_10:-13, ir_90_3mo:41,  ir_10_3mo:28},
-  {sym:'CLOU', ir_90:-27, ir_10:-15, ir_90_3mo:19,  ir_10_3mo:34},
-  {sym:'DAPP', ir_90:-28, ir_10:-6,  ir_90_3mo:52,  ir_10_3mo:36},
-  {sym:'XITL', ir_90:-30, ir_10:-7,  ir_90_3mo:55,  ir_10_3mo:41},
-  // ── Zone 5 (-34 to -66) — overbought ─────────────────────
-  {sym:'BNGE', ir_90:-35, ir_10:-58, ir_90_3mo:50,  ir_10_3mo:71},
-  {sym:'NLR',  ir_90:-36, ir_10:-44, ir_90_3mo:48,  ir_10_3mo:67},
-  {sym:'LIT',  ir_90:-38, ir_10:-52, ir_90_3mo:71,  ir_10_3mo:58},
-  {sym:'TINT', ir_90:-39, ir_10:-47, ir_90_3mo:44,  ir_10_3mo:58},
-  {sym:'CNRG', ir_90:-42, ir_10:-57, ir_90_3mo:59,  ir_10_3mo:82},
-  {sym:'ARKF', ir_90:-43, ir_10:-55, ir_90_3mo:58,  ir_10_3mo:74},
-  {sym:'CTEC', ir_90:-44, ir_10:-35, ir_90_3mo:62,  ir_10_3mo:43},
-  {sym:'XPND', ir_90:-47, ir_10:-64, ir_90_3mo:63,  ir_10_3mo:79},
-  {sym:'RNRG', ir_90:-49, ir_10:-61, ir_90_3mo:55,  ir_10_3mo:78},
-  {sym:'ARKB', ir_90:-51, ir_10:-37, ir_90_3mo:67,  ir_10_3mo:44},
-  {sym:'FMTL', ir_90:-53, ir_10:-38, ir_90_3mo:81,  ir_10_3mo:55},
-  {sym:'HYDR', ir_90:-55, ir_10:-42, ir_90_3mo:68,  ir_10_3mo:51},
-  {sym:'KOMP', ir_90:-57, ir_10:-41, ir_90_3mo:72,  ir_10_3mo:49},
-  {sym:'IBAT', ir_90:-60, ir_10:-48, ir_90_3mo:74,  ir_10_3mo:63},
-  {sym:'VERS', ir_90:-61, ir_10:-53, ir_90_3mo:77,  ir_10_3mo:69},
-  {sym:'ISHP', ir_90:-64, ir_10:-46, ir_90_3mo:83,  ir_10_3mo:62},
-  // ── Zone 6 (-67 to -99) — extreme overbought ─────────────
-  {sym:'FPWR', ir_90:-68, ir_10:-79, ir_90_3mo:76,  ir_10_3mo:88},
-  {sym:'ODT',  ir_90:-69, ir_10:-81, ir_90_3mo:73,  ir_10_3mo:86},
-  {sym:'AQWA', ir_90:-71, ir_10:-83, ir_90_3mo:88,  ir_10_3mo:79},
-  {sym:'DRIV', ir_90:-73, ir_10:-86, ir_90_3mo:81,  ir_10_3mo:95},
-  {sym:'CIBR', ir_90:-75, ir_10:-67, ir_90_3mo:82,  ir_10_3mo:78},
-  {sym:'ARKX', ir_90:-77, ir_10:-91, ir_90_3mo:84,  ir_10_3mo:97},
-  {sym:'IDRIV',ir_90:-79, ir_10:-65, ir_90_3mo:87,  ir_10_3mo:74},
-  {sym:'HAIL', ir_90:-81, ir_10:-74, ir_90_3mo:85,  ir_10_3mo:93},
-  {sym:'NXTG', ir_90:-83, ir_10:-72, ir_90_3mo:89,  ir_10_3mo:77},
-  {sym:'FITE', ir_90:-85, ir_10:-91, ir_90_3mo:77,  ir_10_3mo:88},
-  {sym:'IZRL', ir_90:-86, ir_10:-73, ir_90_3mo:95,  ir_10_3mo:81},
-  {sym:'ROKT', ir_90:-89, ir_10:-77, ir_90_3mo:94,  ir_10_3mo:82},
-  {sym:'ARKQ', ir_90:-92, ir_10:-84, ir_90_3mo:88,  ir_10_3mo:91},
-  {sym:'CARZ', ir_90:-94, ir_10:-88, ir_90_3mo:91,  ir_10_3mo:83},
-  {sym:'SKYY', ir_90:-24, ir_10:-33, ir_90_3mo:38,  ir_10_3mo:62},  // Zone 4
-  {sym:'BUYZ', ir_90:-76, ir_10:-68, ir_90_3mo:92,  ir_10_3mo:71},  // Zone 6
+  ...MOCK.rows('BOTZ AIQ CHPX ARTY LGPT IQM FAI HEAL TINY MILN ARKK AGNG GNOM MDEV EKG SNSR IBOT ROBT ARKW BKCH PRNT BITS IBLC XDAT NODE KRMA SHE KROP IDNA ARKG SOCL SIMS ESPO FINX DTCR TEKX BUG IDGT MAKX DAT HERO CLOU DAPP XITL BNGE NLR LIT TINT CNRG ARKF CTEC XPND RNRG ARKB FMTL HYDR KOMP IBAT VERS ISHP FPWR ODT AQWA DRIV CIBR ARKX IDRV HAIL NXTG FITE IZRL ROKT ARKQ CARZ SKYY BUYZ'),  // Zone 6
 ];
 
 /* Build quick-lookup map */
@@ -840,8 +685,8 @@ const GROUPS = {
   sus: ['LIT','CTEC','AQWA','RNRG','HYDR','NLR','CNRG','IBAT','BUYZ',
         'FMTL','XPND','FPWR'],
   // NW.8 Future Living ETFs (SME corrected → SHE)
-  fut: ['HEAL','MLN','AGNG','DRIV','GNOM','KROP','KRMA','SHE','ROKT',
-        'FITE','HAIL','IDRIV','IDNA','ARKK','ARKG','MDEV','EKG'],
+  fut: ['HEAL','MILN','AGNG','DRIV','GNOM','KROP','KRMA','SHE','ROKT',
+        'FITE','HAIL','IDRV','IDNA','ARKK','ARKG','MDEV','EKG'],
 };
 
 /* ════════════════════════════════════════════════════════════
@@ -849,34 +694,29 @@ const GROUPS = {
    Y-axis: Zone number 1–6 (Z6 at top, Z1 at bottom)
    Bar = first ETF, Line = second ETF
    ════════════════════════════════════════════════════════════ */
-const today = new Date('2026-04-21');
-const DAYS = Array.from({length:30}, (_,i) => {
-  const d = new Date(today);
-  d.setDate(d.getDate() - (29-i));
-  return `${d.getMonth()+1}/${d.getDate()}`;
-});
+const DAYS = MOCK.dates.slice(-30);
 
 const CMP = {
-  /* FINX (Z4→Z5 trend) vs HEAL (stable Z2) */
-  FINX_90:[3,3,4,3,4,4,3,4,4,4,3,4,4,5,4,4,4,3,4,4,5,4,4,4,4,3,4,4,5,4],
-  HEAL_90:[2,2,2,3,2,2,2,3,2,2,3,2,2,2,3,2,3,2,2,2,2,3,2,2,2,3,2,2,3,2],
-  FINX_10:[3,4,3,4,4,3,4,5,4,3,4,4,5,4,4,3,4,5,4,4,3,4,4,5,4,3,4,4,5,4],
-  HEAL_10:[2,3,2,2,3,2,3,2,2,3,2,2,3,2,3,2,3,2,2,3,2,3,2,3,2,2,3,2,3,2],
-  /* MLN (Z3) vs AGNG (Z1–Z2) */
-  MLN_90: [3,3,3,4,3,3,3,4,3,3,3,3,4,3,3,3,4,3,3,3,3,3,4,3,3,3,4,3,3,3],
-  AGNG_90:[2,2,2,2,2,1,2,2,2,2,1,2,2,2,2,1,2,2,2,2,2,1,2,2,2,2,2,1,2,2],
-  MLN_10: [3,3,4,3,3,4,3,3,3,4,3,3,4,3,3,3,4,3,3,4,3,3,4,3,3,3,4,3,3,4],
-  AGNG_10:[2,1,2,2,2,2,1,2,2,2,2,1,2,2,2,2,2,1,2,2,2,2,1,2,2,2,2,2,1,2],
-  /* CTEC (Z5) vs AQWA (Z6) */
-  CTEC_90:[5,5,4,5,5,5,5,4,5,5,5,4,5,5,5,5,4,5,5,5,5,4,5,5,5,4,5,5,5,5],
-  AQWA_90:[6,6,6,6,6,5,6,6,6,6,5,6,6,6,6,6,5,6,6,6,5,6,6,6,6,6,5,6,6,6],
-  CTEC_10:[5,4,5,5,4,5,5,5,4,5,5,4,5,5,5,4,5,5,4,5,5,5,4,5,5,5,4,5,5,5],
-  AQWA_10:[6,6,5,6,6,6,5,6,6,6,6,5,6,6,6,5,6,6,6,6,5,6,6,6,5,6,6,6,6,5],
-  /* KRMA (Z3) vs SHE (Z3–Z4) */
-  KRMA_90:[3,3,2,3,3,3,2,3,3,2,3,3,3,2,3,3,2,3,3,3,2,3,3,2,3,3,3,2,3,3],
-  SHE_90: [3,4,3,3,4,3,3,3,4,3,3,4,3,3,3,4,3,3,4,3,3,3,4,3,3,4,3,3,3,4],
-  KRMA_10:[2,3,2,3,2,3,2,2,3,2,3,2,2,3,2,3,2,3,2,2,3,2,3,2,3,2,2,3,2,3],
-  SHE_10: [3,3,4,3,3,4,3,3,3,4,3,3,4,3,3,3,4,3,3,3,4,3,3,4,3,3,3,4,3,3],
+  /* FINX vs HEAL */
+  FINX_90:MOCK.z('FINX','a'),
+  HEAL_90:MOCK.z('HEAL','a'),
+  FINX_10:MOCK.z('FINX','b'),
+  HEAL_10:MOCK.z('HEAL','b'),
+  /* MILN vs AGNG */
+  MILN_90:MOCK.z('MILN','a'),
+  AGNG_90:MOCK.z('AGNG','a'),
+  MILN_10:MOCK.z('MILN','b'),
+  AGNG_10:MOCK.z('AGNG','b'),
+  /* CTEC vs AQWA */
+  CTEC_90:MOCK.z('CTEC','a'),
+  AQWA_90:MOCK.z('AQWA','a'),
+  CTEC_10:MOCK.z('CTEC','b'),
+  AQWA_10:MOCK.z('AQWA','b'),
+  /* KRMA vs SHE */
+  KRMA_90:MOCK.z('KRMA','a'),
+  SHE_90:MOCK.z('SHE','a'),
+  KRMA_10:MOCK.z('KRMA','b'),
+  SHE_10:MOCK.z('SHE','b'),
 };
 
 /* ════════════════════════════════════════════════════════════
@@ -1313,8 +1153,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Combo Charts */
   makeComboChart('c-finx-heal-90', 'FINX', CMP.FINX_90, 'HEAL', CMP.HEAL_90);
   makeComboChart('c-finx-heal-10', 'FINX', CMP.FINX_10, 'HEAL', CMP.HEAL_10);
-  makeComboChart('c-mln-agng-90',  'MLN',  CMP.MLN_90,  'AGNG', CMP.AGNG_90);
-  makeComboChart('c-mln-agng-10',  'MLN',  CMP.MLN_10,  'AGNG', CMP.AGNG_10);
+  makeComboChart('c-mln-agng-90',  'MILN',  CMP.MILN_90,  'AGNG', CMP.AGNG_90);
+  makeComboChart('c-mln-agng-10',  'MILN',  CMP.MILN_10,  'AGNG', CMP.AGNG_10);
   makeComboChart('c-ctec-aqwa-90', 'CTEC', CMP.CTEC_90, 'AQWA', CMP.AQWA_90);
   makeComboChart('c-ctec-aqwa-10', 'CTEC', CMP.CTEC_10, 'AQWA', CMP.AQWA_10);
   makeComboChart('c-krma-she-90',  'KRMA', CMP.KRMA_90, 'SHE',  CMP.SHE_90);

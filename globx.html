@@ -88,6 +88,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 </style>
 <style>.sidebar-scroll::after{content:"";display:block;height:44px;margin:10px 8px 6px;border:1px solid var(--border,#1a2d44);border-radius:3px;background:rgba(255,255,255,0.02)}/*tdp-sbfoot*/</style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -223,52 +225,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 // DATA
 // ═══════════════════════════════════════════════════════════
 const ALL_DATA = [
-  {t:'BTRN',name:'Bitcoin Trend Strategy ETF',         ir90: 82,ir10: 75},
-  {t:'COMD',name:'Commodity Strategy ETF',             ir90: 71,ir10: 65},
-  {t:'ARGT',name:'MSCI Argentina ETF',                 ir90: 55,ir10: 48},
-  {t:'GREK',name:'MSCI Greece ETF',                    ir90: 44,ir10: 52},
-  {t:'COLO',name:'MSCI Colombia ETF',                  ir90: 38,ir10: 42},
-  {t:'NORW',name:'MSCI Norway ETF',                    ir90: 50,ir10: 58},
-  {t:'DJIA',name:'Dow 30 Covered Call ETF',            ir90: 28,ir10: 22},
-  {t:'XYLD',name:'S&P 500 Covered Call ETF',           ir90: 22,ir10: 15},
-  {t:'QYLD',name:'Nasdaq Covered Call ETF',            ir90: 15,ir10:  8},
-  {t:'RYLD',name:'Russell 2000 Covered Call Index',    ir90:  8,ir10: 12},
-  {t:'BCCC',name:'Bitcoin Covered Call ETF',           ir90: 76,ir10: 85},
-  {t:'BITS',name:'Blockchain & Bitcoin Strategy ETF',  ir90: 62,ir10: 68},
-  {t:'COPX',name:'Copper Mines ETF',                   ir90: 42,ir10: 35},
-  {t:'BOTZ',name:'Robotics & Artificial Intelligence ETF',ir90:-15,ir10:-22},
-  {t:'LIT', name:'Lithium & Battery Technology ETF',   ir90:-38,ir10:-45},
-  {t:'URA', name:'Uranium ETF',                        ir90: 35,ir10: 28},
-  {t:'COPX',name:'Copper Miners ETF',                  ir90: 45,ir10: 38},
-  {t:'SIL', name:'Silver Miners ETF',                  ir90:-52,ir10:-58},
-  {t:'GOEX',name:'Gold Explorers ETF',                 ir90:-42,ir10:-35},
-  {t:'RNRG',name:'Renewable Energy Producers ETF',     ir90:-25,ir10:-18},
-  {t:'HERO',name:'Video Games & ESports ETF',          ir90:-12,ir10: -8},
-  {t:'HYDR',name:'Hydrogen ETF',                       ir90:-48,ir10:-55},
-  {t:'RSSL',name:'Russell 2000 ETF',                   ir90: 18,ir10: 25},
-  {t:'AIQ', name:'AI & Technology ETF',                ir90:-62,ir10:-68},
-  {t:'DTCR',name:'Data Center & Digital Infra ETF',    ir90:-72,ir10:-65},
-  {t:'BUG', name:'Cybersecurity ETF',                  ir90:-82,ir10:-88},
-  {t:'DRIV',name:'Autonomous & Electric Vehicles ETF', ir90:-68,ir10:-75},
-  {t:'BKCH',name:'Blockchain ETF',                     ir90: 88,ir10: 82},
-  {t:'FINX',name:'Fintech ETF',                        ir90: -5,ir10:-12},
-  {t:'CLOU',name:'Cloud Computing ETF',                ir90:-28,ir10:-35},
-  {t:'SNSR',name:'Internet of Things ETF',             ir90: 12,ir10: 18},
-  {t:'SOCL',name:'Social Media ETF',                   ir90:-18,ir10:-25},
-  {t:'KRMA',name:'Conscious Companies ETF',            ir90: 32,ir10: 28},
-  {t:'MILN',name:'Millennial Consumer ETF',            ir90:  5,ir10:  8},
-  {t:'AGNG',name:'Aging Population ETF',               ir90: 48,ir10: 42},
-  {t:'GNOM',name:'Genomics & Biotechnology ETF',       ir90:-35,ir10:-42},
-  {t:'HEAL',name:'HealthTech ETF',                     ir90:-22,ir10:-28},
-  {t:'AQWA',name:'Clean Water ETF',                    ir90: 65,ir10: 58},
-  {t:'CTEC',name:'CleanTech ETF',                      ir90:-32,ir10:-28},
-  {t:'CHPX',name:'AI Semiconductor & Quantum ETF',     ir90:-75,ir10:-82},
-  {t:'KROP',name:'AgTech & Food Innovation ETF',       ir90: 25,ir10: 18},
-  {t:'AUAU',name:'Gold Miners ETF',                    ir90: 68,ir10: 72},
-  {t:'GXDW',name:'Dorsey Wright Thematic ETF',         ir90: -8,ir10: -5},
-  {t:'SHLD',name:'Defense Tech ETF',                   ir90: 55,ir10: 48},
-  {t:'LNGX',name:'US Natural Gas ETF',                 ir90: 78,ir10: 85},
-  {t:'NYSX',name:'NYSE 100 ETF',                       ir90:-45,ir10:-52}
+  ...MOCK.rows('BTRN COMD ARGT GREK COLO NORW DJIA XYLD QYLD RYLD BCCC BITS COPX BOTZ LIT URA COPX SIL GOEX RNRG HERO HYDR RSSL AIQ DTCR BUG DRIV BKCH FINX CLOU SNSR SOCL KRMA MILN AGNG GNOM HEAL AQWA CTEC CHPX KROP AUAU GXDW SHLD LNGX NYSX')
 ];
 
 const WITH_TICKERS  = ['AIQ','DTCR','BUG','DRIV','BKCH','FINX','CLOU','SNSR','SOCL','KRMA','MILN','AGNG','GNOM','HEAL','AQWA','CTEC','CHPX','KROP','AUAU','GXDW','SHLD','LNGX','NYSX'];

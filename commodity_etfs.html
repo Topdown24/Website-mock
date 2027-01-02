@@ -268,6 +268,8 @@ body {
 .zer { color: #b8cce0; }
 </style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -437,48 +439,42 @@ body {
    Names: official name minus sponsor prefix
 ════════════════════════════════════════════════════════ */
 const ALL_DATA = {
-  // ZONE 1 (+67 to +99) — strong oversold / BUY signal
-  OVX:  {sym:'OVX',  name:'Crude Oil Volatility Index',          ir_90: 93, ir_10: 88, ir_90_3mo:-41, ir_10_3mo:-38},
-  BNO:  {sym:'BNO',  name:'Brent Oil Fund',                      ir_90: 87, ir_10: 79, ir_90_3mo:-52, ir_10_3mo:-44},
-  USO:  {sym:'USO',  name:'Oil Fund',                            ir_90: 79, ir_10: 84, ir_90_3mo:-38, ir_10_3mo:-61},
-  UNG:  {sym:'UNG',  name:'Natural Gas Fund',                    ir_90: 72, ir_10: 68, ir_90_3mo:-28, ir_10_3mo:-32},
-  // ZONE 2 (+34 to +66) — oversold / BUY
-  CORN: {sym:'CORN', name:'Corn Fund',                           ir_90: 64, ir_10: 58, ir_90_3mo:-29, ir_10_3mo:-22},
-  NIKL: {sym:'NIKL', name:'Nickel ETF',                          ir_90: 57, ir_10: 61, ir_90_3mo:-18, ir_10_3mo:-31},
-  PALL: {sym:'PALL', name:'Physical Palladium Shares',           ir_90: 48, ir_10: 42, ir_90_3mo:-11, ir_10_3mo:  8},
-  CANE: {sym:'CANE', name:'Sugar Cane Fund',                     ir_90: 44, ir_10: 39, ir_90_3mo:-24, ir_10_3mo:-19},
-  SLV:  {sym:'SLV',  name:'Silver Trust',                        ir_90: 38, ir_10: 44, ir_90_3mo: 12, ir_10_3mo: 21},
-  WEAT: {sym:'WEAT', name:'Wheat Fund',                          ir_90: 36, ir_10: 28, ir_90_3mo:-62, ir_10_3mo:-48},
-  // ZONE 3 (+1 to +33) — slightly oversold
-  PPLT: {sym:'PPLT', name:'Physical Platinum Shares',            ir_90: 31, ir_10: 24, ir_90_3mo: 48, ir_10_3mo: 36},
-  IAU:  {sym:'IAU',  name:'Gold Trust',                          ir_90: 29, ir_10: 33, ir_90_3mo: 14, ir_10_3mo: 22},
-  PHYS: {sym:'PHYS', name:'Physical Gold Trust',                 ir_90: 24, ir_10: 19, ir_90_3mo: 11, ir_10_3mo: 18},
-  COPX: {sym:'COPX', name:'Copper Miners ETF',                   ir_90: 21, ir_10: 17, ir_90_3mo:-33, ir_10_3mo:-28},
-  PSLV: {sym:'PSLV', name:'Physical Silver Trust',               ir_90: 18, ir_10: 22, ir_90_3mo:  6, ir_10_3mo: 13},
-  DBB:  {sym:'DBB',  name:'Base Metals Fund',                    ir_90: 14, ir_10:  9, ir_90_3mo:-47, ir_10_3mo:-38},
-  SPPP: {sym:'SPPP', name:'Physical Platinum & Palladium Trust', ir_90: 11, ir_10:  7, ir_90_3mo: 34, ir_10_3mo: 29},
-  SPUT: {sym:'SPUT', name:'Physical Uranium Trust',              ir_90:  8, ir_10: 14, ir_90_3mo:-56, ir_10_3mo:-44},
-  USCI: {sym:'USCI', name:'Commodity Index Fund',                ir_90:  6, ir_10:  4, ir_90_3mo:-21, ir_10_3mo:-16},
-  DBA:  {sym:'DBA',  name:'Agriculture Fund',                    ir_90:  4, ir_10:  8, ir_90_3mo:-14, ir_10_3mo: -9},
-  UGA:  {sym:'UGA',  name:'Gasoline Fund',                       ir_90:  3, ir_10: -6, ir_90_3mo:-38, ir_10_3mo:-44},
-  // ZONE 4 (-1 to -33) — slightly overbought
-  CEF:  {sym:'CEF',  name:'Physical Gold & Silver Trust',        ir_90: -8, ir_10: -4, ir_90_3mo: 22, ir_10_3mo: 17},
-  COMD: {sym:'COMD', name:'Commodity Strategy ETF',              ir_90:-12, ir_10:-18, ir_90_3mo:  8, ir_10_3mo: 14},
-  OILK: {sym:'OILK', name:'Oil & Gas Operating Companies ETF',  ir_90:-17, ir_10:-22, ir_90_3mo: 38, ir_10_3mo: 31},
-  CPER: {sym:'CPER', name:'Copper Index ETF',                    ir_90:-23, ir_10:-19, ir_90_3mo: 52, ir_10_3mo: 44},
-  DBE:  {sym:'DBE',  name:'Energy Fund',                         ir_90:-26, ir_10:-31, ir_90_3mo: 18, ir_10_3mo: 24},
-  DBO:  {sym:'DBO',  name:'Oil Fund',                            ir_90:-31, ir_10:-24, ir_90_3mo: 42, ir_10_3mo: 36},
-  // ZONE 5 (-34 to -66) — overbought / SELL
-  VXNG: {sym:'VXNG', name:'Natural Gas Volatility Index',        ir_90:-36, ir_10:-29, ir_90_3mo: 67, ir_10_3mo: 58},
-  GVZ:  {sym:'GVZ',  name:'Gold Volatility Index',               ir_90:-41, ir_10:-48, ir_90_3mo: 28, ir_10_3mo: 34},
-  SOYB: {sym:'SOYB', name:'Soybean Fund',                        ir_90:-48, ir_10:-52, ir_90_3mo: 31, ir_10_3mo: 27},
-  TAGS: {sym:'TAGS', name:'Agricultural Strategy Fund',          ir_90:-54, ir_10:-46, ir_90_3mo: 19, ir_10_3mo: 22},
-  DBC:  {sym:'DBC',  name:'Commodity Index Tracking Fund',       ir_90:-59, ir_10:-64, ir_90_3mo: 44, ir_10_3mo: 39},
-  VXSL: {sym:'VXSL', name:'Silver Volatility Index',             ir_90:-63, ir_10:-57, ir_90_3mo: 81, ir_10_3mo: 72},
-  ZSP:  {sym:'ZSP',  name:'Precious Metals ETF',                 ir_90:-65, ir_10:-71, ir_90_3mo: 37, ir_10_3mo: 42},
-  // ZONE 6 (-67 to -99) — extreme overbought / strong SELL
-  DBP:  {sym:'DBP',  name:'Precious Metals Fund',                ir_90:-71, ir_10:-68, ir_90_3mo: 54, ir_10_3mo: 48},
-  COP:  {sym:'COP',  name:'ConocoPhillips',                      ir_90:-82, ir_10:-76, ir_90_3mo: 63, ir_10_3mo: 57},
+  OVX:  MOCK.row('OVX'),
+  BNO:  MOCK.row('BNO'),
+  USO:  MOCK.row('USO'),
+  UNG:  MOCK.row('UNG'),
+  CORN: MOCK.row('CORN'),
+  NIKL: MOCK.row('NIKL'),
+  PALL: MOCK.row('PALL'),
+  CANE: MOCK.row('CANE'),
+  SLV:  MOCK.row('SLV'),
+  WEAT: MOCK.row('WEAT'),
+  PPLT: MOCK.row('PPLT'),
+  IAU:  MOCK.row('IAU'),
+  PHYS: MOCK.row('PHYS'),
+  COPX: MOCK.row('COPX'),
+  PSLV: MOCK.row('PSLV'),
+  DBB:  MOCK.row('DBB'),
+  SPPP: MOCK.row('SPPP'),
+  SPUT: MOCK.row('SPUT'),
+  USCI: MOCK.row('USCI'),
+  DBA:  MOCK.row('DBA'),
+  UGA:  MOCK.row('UGA'),
+  CEF:  MOCK.row('CEF'),
+  COMD: MOCK.row('COMD'),
+  OILK: MOCK.row('OILK'),
+  CPER: MOCK.row('CPER'),
+  DBE:  MOCK.row('DBE'),
+  DBO:  MOCK.row('DBO'),
+  VXNG: MOCK.row('VXNG'),
+  GVZ:  MOCK.row('GVZ'),
+  SOYB: MOCK.row('SOYB'),
+  TAGS: MOCK.row('TAGS'),
+  DBC:  MOCK.row('DBC'),
+  VXSL: MOCK.row('VXSL'),
+  ZSP:  MOCK.row('ZSP'),
+  DBP:  MOCK.row('DBP'),
+  COPP: MOCK.row('COPP'),
 };
 
 /* ════════════════════════════════════════════════════════
@@ -486,7 +482,7 @@ const ALL_DATA = {
 ════════════════════════════════════════════════════════ */
 const GROUPS = {
   energy: ['USO','UNG','BNO','UGA','OVX','VXNG','OILK','DBE','DBO','DBP'],
-  metals: ['SLV','IAU','PALL','PPLT','CPER','COPX','DBB','NIKL','PHYS','PSLV','CEF','SPPP','SPUT','COP','ZSP','GVZ','VXSL','DBP'],
+  metals: ['SLV','IAU','PALL','PPLT','CPER','COPX','DBB','NIKL','PHYS','PSLV','CEF','SPPP','SPUT','COPP','ZSP','GVZ','VXSL','DBP'],
   ag:     ['CORN','CANE','WEAT','SOYB','TAGS','DBC','DBA','USCI','COMD'],
 };
 
@@ -524,14 +520,8 @@ function hexToRgb(hex) {
 
 // Pre-computed slot assignments (alphabetical within slot)
 // Zone index 0 = Zone 1 (+99 to +67) — leftmost/oversold
-const HISTO_ZONES = [
-  { color:'#00cc55', slots:[['OVX'],['BNO'],['USO'],['UNG']] },
-  { color:'#88cc44', slots:[['CORN'],['NIKL'],['CANE','PALL'],['SLV','WEAT']] },
-  { color:'#7a9aaa', slots:[['IAU','PPLT'],['COPX','PHYS','PSLV'],['DBB','SPPP','SPUT'],['DBA','UGA','USCI']] },
-  { color:'#aa9a7a', slots:[['CEF'],['COMD','OILK'],['CPER'],['DBE','DBO']] },
-  { color:'#ddcc00', slots:[['GVZ','VXNG'],['SOYB'],['TAGS'],['DBC','VXSL','ZSP']] },
-  { color:'#e83535', slots:[['DBP'],['COP'],[],[]] },
-];
+const HISTO_ZONES = [0,1,2,3,4,5].map(z => ({slots:[0,1,2,3].map(k =>
+  Object.keys(ALL_DATA).filter(x => MOCK.slot(ALL_DATA[x].ir_90) === z*4+k).sort())}));
 
 function buildHistogram() {
   const W = 920, OW = 28, BX = OW, BW = W - 2*OW;

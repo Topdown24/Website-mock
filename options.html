@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 /* ── Reset & Variables ─────────────────────────────────────────────────────── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -330,11 +332,11 @@ svg{display:block;width:100%;}
 
   <!-- 11.6 — Daily Commentary (uploaded each day) -->
   <div class="commentary-box" id="optCommentary">
-    With the Zone Phase Chart in Zone 4, option premiums have expanded due to moderate implied volatility.
+    With the Zone Phase Chart in Zone 4, the market is a little overbought but not stretched.
     Neutral-to-slightly-bearish strategies are recommended here, with Bear Spreads gaining favor as the
     market tests resistance. Bull Spreads remain viable for issues holding in Zones 2–3. Buy/Writes and
     Underwriting continue to offer consistent income across the spectrum regardless of directional bias.
-    <div class="last-line">Find Bear Spread candidates in Zones 5–6. Buy extra time — premium is reasonable at current IV levels.</div>
+    <div class="last-line">Find Bear Spread candidates in Zones 5–6. Buy extra time — implied volatility is low, so premiums are not expensive.</div>
   </div>
 
   <!-- 11.7 & 11.8 — Trading Alert Toggles -->
@@ -398,7 +400,7 @@ svg{display:block;width:100%;}
   <!-- 11.10 — VIX Daily Comment (middle 50%) -->
   <div class="vix-comment-outer">
     <div class="vix-comment-box" id="vixComment">
-      VIX is in Zone 3 at +18. At +24 over 10 days, short-term volatility is contracting.
+      VIX is in <span data-mock="VIX zone90"></span> at <span data-mock="VIX ir90"></span>, and it reads <span data-mock="VIX ir10"></span> over 10 days, in <span data-mock="VIX zone10"></span>. Volatility is low for both periods.
     </div>
   </div>
 
@@ -670,70 +672,19 @@ function renderToggle(gid){
    ════════════════════════════════════════════════════════════════════════════ */
 const DATA = {
 
-  /* 11.7 — Buy Call: Zone 1 extremes (90-Day Implied Risk ≥ +83, most oversold)
-     Source: Zone 1 column of DYR. 3Mo Ago reflects opposite direction —
-     these stocks were deep in Zone 6 (overbought) three months prior.       */
+  /* 11.7 — Buy Call: stocks in Zone 1 on a 90-day basis */
   bc:[
-    {symbol:'AAPL',name:'Apple Inc',             ir_90:99,ir_10:88,ir_90_3mo:-62,ir_10_3mo:-51},
-    {symbol:'NVDA',name:'NVIDIA Corp',            ir_90:97,ir_10:91,ir_90_3mo:-71,ir_10_3mo:-58},
-    {symbol:'MSFT',name:'Microsoft Corp',         ir_90:95,ir_10:84,ir_90_3mo:-55,ir_10_3mo:-44},
-    {symbol:'META',name:'Meta Platforms',         ir_90:93,ir_10:79,ir_90_3mo:-68,ir_10_3mo:-60},
-    {symbol:'AMZN',name:'Amazon.com Inc',         ir_90:91,ir_10:86,ir_90_3mo:-49,ir_10_3mo:-38},
-    {symbol:'TSLA',name:'Tesla Inc',              ir_90:90,ir_10:75,ir_90_3mo:-77,ir_10_3mo:-65},
-    {symbol:'NFLX',name:'Netflix Inc',            ir_90:88,ir_10:82,ir_90_3mo:-42,ir_10_3mo:-35},
-    {symbol:'AMD', name:'Advanced Micro Dev',     ir_90:87,ir_10:80,ir_90_3mo:-66,ir_10_3mo:-54},
-    {symbol:'CRM', name:'Salesforce Inc',         ir_90:86,ir_10:74,ir_90_3mo:-38,ir_10_3mo:-29},
-    {symbol:'ADBE',name:'Adobe Inc',              ir_90:86,ir_10:71,ir_90_3mo:-44,ir_10_3mo:-36},
-    {symbol:'QCOM',name:'Qualcomm Inc',           ir_90:85,ir_10:78,ir_90_3mo:-57,ir_10_3mo:-48},
-    {symbol:'INTC',name:'Intel Corp',             ir_90:85,ir_10:69,ir_90_3mo:-35,ir_10_3mo:-28},
-    {symbol:'PYPL',name:'PayPal Holdings',        ir_90:84,ir_10:76,ir_90_3mo:-62,ir_10_3mo:-55},
-    {symbol:'SQ',  name:'Block Inc',              ir_90:84,ir_10:72,ir_90_3mo:-48,ir_10_3mo:-39},
-    {symbol:'SNAP',name:'Snap Inc',               ir_90:83,ir_10:68,ir_90_3mo:-73,ir_10_3mo:-61},
+    ...MOCK.stocks(o=>o.stock===1&&o.ir90>=67).sort((a,b)=>b.ir90-a.ir90).slice(0,15),
   ],
 
-  /* 11.8 — Buy Put: Zone 6 extremes (90-Day Implied Risk ≤ −83, most overbought)
-     Source: Zone 6 column of DYR. 3Mo Ago is green — these stocks were
-     deep in Zone 1 (oversold) three months prior.                           */
+  /* 11.8 — Buy Put: stocks in Zone 6 on a 90-day basis */
   bp:[
-    {symbol:'KO',  name:'Coca-Cola Co',           ir_90:-99,ir_10:-88,ir_90_3mo:61,ir_10_3mo:52},
-    {symbol:'PG',  name:'Procter & Gamble',       ir_90:-97,ir_10:-82,ir_90_3mo:74,ir_10_3mo:63},
-    {symbol:'JNJ', name:'Johnson & Johnson',      ir_90:-95,ir_10:-79,ir_90_3mo:58,ir_10_3mo:47},
-    {symbol:'XOM', name:'Exxon Mobil Corp',       ir_90:-93,ir_10:-85,ir_90_3mo:66,ir_10_3mo:55},
-    {symbol:'CVX', name:'Chevron Corp',           ir_90:-91,ir_10:-77,ir_90_3mo:53,ir_10_3mo:44},
-    {symbol:'WMT', name:'Walmart Inc',            ir_90:-90,ir_10:-83,ir_90_3mo:71,ir_10_3mo:60},
-    {symbol:'MCD', name:"McDonald's Corp",        ir_90:-88,ir_10:-74,ir_90_3mo:49,ir_10_3mo:38},
-    {symbol:'MRK', name:'Merck & Co',             ir_90:-87,ir_10:-80,ir_90_3mo:64,ir_10_3mo:55},
-    {symbol:'PFE', name:'Pfizer Inc',             ir_90:-86,ir_10:-71,ir_90_3mo:42,ir_10_3mo:33},
-    {symbol:'ABT', name:'Abbott Laboratories',    ir_90:-86,ir_10:-68,ir_90_3mo:55,ir_10_3mo:46},
-    {symbol:'UNH', name:'UnitedHealth Group',     ir_90:-85,ir_10:-76,ir_90_3mo:68,ir_10_3mo:57},
-    {symbol:'HD',  name:'Home Depot Inc',         ir_90:-85,ir_10:-72,ir_90_3mo:44,ir_10_3mo:35},
-    {symbol:'VZ',  name:'Verizon Comm',           ir_90:-84,ir_10:-69,ir_90_3mo:38,ir_10_3mo:29},
-    {symbol:'T',   name:'AT&T Inc',               ir_90:-84,ir_10:-75,ir_90_3mo:57,ir_10_3mo:48},
-    {symbol:'SO',  name:'Southern Company',       ir_90:-83,ir_10:-66,ir_90_3mo:45,ir_10_3mo:36},
+    ...MOCK.stocks(o=>o.stock===1&&o.ir90<=-67).sort((a,b)=>a.ir90-b.ir90).slice(0,15),
   ],
 
   /* 11.11 — Implied Volatility Indexes (all 20, default sorted by 90 IR)   */
   iv:[
-    {symbol:'VIX', name:'CBOE Volatility Index',  ir_90:18, ir_10:24, ir_90_3mo:-32,ir_10_3mo:-28},
-    {symbol:'VXV', name:'CBOE 3-Month VIX',       ir_90:22, ir_10:27, ir_90_3mo:-28,ir_10_3mo:-22},
-    {symbol:'VXMT',name:'CBOE 6-Month VIX',       ir_90:14, ir_10:19, ir_90_3mo:-35,ir_10_3mo:-30},
-    {symbol:'VIXY',name:'CBOE 1-Year VIX',        ir_90:9,  ir_10:14, ir_90_3mo:-41,ir_10_3mo:-35},
-    {symbol:'VXMO',name:'CBOE Standard Monthly',  ir_90:31, ir_10:38, ir_90_3mo:-18,ir_10_3mo:-14},
-    {symbol:'VIN', name:'CBOE Near Term',         ir_90:45, ir_10:52, ir_90_3mo:-22,ir_10_3mo:-17},
-    {symbol:'VIF', name:'CBOE Far Term',          ir_90:28, ir_10:33, ir_90_3mo:-25,ir_10_3mo:-20},
-    {symbol:'VVIX',name:'CBOE VIX of VIX',        ir_90:-14,ir_10:-8, ir_90_3mo:38, ir_10_3mo:30},
-    {symbol:'VTLT',name:'20-Yr T-Bond VIX',       ir_90:55, ir_10:62, ir_90_3mo:-15,ir_10_3mo:-11},
-    {symbol:'VXHY',name:'High Yield Bond VIX',    ir_90:38, ir_10:44, ir_90_3mo:-28,ir_10_3mo:-22},
-    {symbol:'GVZ', name:'Gold VIX',               ir_90:-22,ir_10:-16,ir_90_3mo:45, ir_10_3mo:38},
-    {symbol:'VXSL',name:'Silver VIX',             ir_90:-35,ir_10:-28,ir_90_3mo:58, ir_10_3mo:49},
-    {symbol:'OVX', name:'Crude Oil VIX',          ir_90:62, ir_10:69, ir_90_3mo:-12,ir_10_3mo:-8},
-    {symbol:'VXNG',name:'US Natural Gas VIX',     ir_90:71, ir_10:78, ir_90_3mo:-44,ir_10_3mo:-38},
-    {symbol:'VXGO',name:'Google VIX',             ir_90:8,  ir_10:12, ir_90_3mo:-55,ir_10_3mo:-48},
-    {symbol:'VXGS',name:'Goldman-Sachs VIX',      ir_90:-8, ir_10:-3, ir_90_3mo:22, ir_10_3mo:18},
-    {symbol:'VXAP',name:'Apple VIX',              ir_90:25, ir_10:31, ir_90_3mo:-38,ir_10_3mo:-32},
-    {symbol:'VXAZ',name:'Amazon VIX',             ir_90:18, ir_10:22, ir_90_3mo:-44,ir_10_3mo:-37},
-    {symbol:'VXIB',name:'IBM VIX',                ir_90:-18,ir_10:-12,ir_90_3mo:35, ir_10_3mo:28},
-    {symbol:'VXN', name:'Nasdaq 100 Volatility',  ir_90:32, ir_10:39, ir_90_3mo:-25,ir_10_3mo:-19},
+    ...MOCK.rows('VIX VXV VXMT VIXY VXMO VIN VIF VVIX VTLT VXHY GVZ VXSL OVX VXNG VXGO VXGS VXAP VXAZ VXIB VXN'),
   ],
 };
 
@@ -745,18 +696,8 @@ const DATA = {
    ════════════════════════════════════════════════════════════════════════════ */
 function buildVixChart(){
   // 30 days of demo data (zone = irToZone(VIX IR reading that day)
-  const vixData=[
-    {d:'Apr 14',z90:3,z10:3},{d:'Apr 15',z90:3,z10:4},{d:'Apr 16',z90:4,z10:4},
-    {d:'Apr 17',z90:4,z10:4},{d:'Apr 18',z90:4,z10:5},{d:'Apr 21',z90:4,z10:5},
-    {d:'Apr 22',z90:4,z10:4},{d:'Apr 23',z90:3,z10:4},{d:'Apr 24',z90:3,z10:3},
-    {d:'Apr 25',z90:3,z10:3},{d:'Apr 28',z90:3,z10:3},{d:'Apr 29',z90:3,z10:3},
-    {d:'Apr 30',z90:3,z10:2},{d:'May 1', z90:3,z10:2},{d:'May 2', z90:3,z10:3},
-    {d:'May 5', z90:4,z10:3},{d:'May 6', z90:4,z10:4},{d:'May 7', z90:4,z10:4},
-    {d:'May 8', z90:4,z10:5},{d:'May 9', z90:4,z10:5},{d:'May 12',z90:4,z10:4},
-    {d:'May 13',z90:3,z10:4},{d:'May 14',z90:3,z10:3},{d:'May 15',z90:3,z10:4},
-    {d:'May 16',z90:4,z10:4},{d:'May 19',z90:4,z10:4},{d:'May 20',z90:4,z10:5},
-    {d:'May 21',z90:4,z10:4},{d:'May 22',z90:4,z10:4},{d:'May 23',z90:3,z10:4},
-  ];
+  const z9=MOCK.z('VIX','a'), z1=MOCK.z('VIX','b');
+  const vixData=MOCK.dates.slice(-30).map((d,i)=>({d,z90:z9[i],z10:z1[i]}));
 
   // Bar color by zone (uses platform zone palette)
   const ZC={
@@ -791,7 +732,7 @@ function buildVixChart(){
           type:'bar',
           label:'90-day Zone',
           data:vixData.map(d=>d.z90),
-          backgroundColor:vixData.map(d=>ZC[d.z90]),
+          backgroundColor:vixData.map(d=>ZC[Math.round(d.z90)]),
           borderColor:'transparent',
           barPercentage:.82,
           categoryPercentage:.88,
@@ -864,7 +805,7 @@ function goPage(p){console.log('Navigate to:',p);}
 document.addEventListener('DOMContentLoaded',()=>{
   // Phase Chart reading — updated daily by backend script
   // -11 = Zone 4 on the 60-point scale (demo value)
-  buildSpectrum(-11);
+  buildSpectrum(Math.round(MOCK.s.PHASE.a.slice(-1)[0]*60/99));
 
   // Toggle Regulars — default: 90 IR, sorted descending (weakest first)
   ['bc','bp','iv'].forEach(gid=>{

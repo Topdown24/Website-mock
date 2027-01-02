@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 :root {
   --bg:          #0e0d18;
@@ -221,11 +223,11 @@ body{
 
     <!-- Comment & Stats -->
     <div class="etf-comment">
-      The Intellidex Biotech ETF (PBE) is in <b class="hl">Zone 2</b> with a 90-day Implied Risk (IR) reading of <b class="hl">+42</b> and a 10-day Implied Risk (IR) reading of <b class="hl">+18</b>.
+      The Intellidex Biotech ETF (PBE) is in <b class="hl" data-mock="PBE zone90"></b> with a 90-day Implied Risk (IR) reading of <b class="hl" data-mock="PBE ir90"></b> and a 10-day Implied Risk (IR) reading of <b class="hl" data-mock="PBE ir10"></b>.
     </div>
     <div class="etf-stats">
-      <span><span class="stat-label">Closing Price: </span><span class="stat-value">$38.75</span></span>
-      <span><span class="stat-label">Implied Volatility: </span><span class="stat-value">28</span></span>
+      <span><span class="stat-label">Closing Price: </span><span class="stat-value" data-mock="PBE close"></span></span>
+      <span><span class="stat-label">Implied Volatility: </span><span class="stat-value" data-mock="PBE iv"></span></span>
     </div>
 
     <!-- 90/10 Combo + Price/Mean Charts -->
@@ -272,10 +274,10 @@ function navTo(url, winName) {
 }
 
 // ── Static Data ───────────────────────────────────────────────
-const IR_90 = 42;           // 90-day IR (positive = oversold)
-const IR_10 = 18;           // 10-Day Implied Risk
-const RANGE_90 = { low: 26, high: 52 };
-const RANGE_10 = { low: 33, high: 44 };
+const IR_90 = MOCK.get('PBE').ir90;           // 90-day IR (positive = oversold)
+const IR_10 = MOCK.get('PBE').ir10;           // 10-Day Implied Risk
+const RANGE_90 = { low: MOCK.get('PBE').low, high: MOCK.get('PBE').high };
+const RANGE_10 = { low: MOCK.s.PBE.r10[0], high: MOCK.s.PBE.r10[1] };
 
 // Zone colors
 const ZCL = ['#00cc55','#88cc44','#7a9aaa','#aa9a7a','#ddcc00','#e83535'];
@@ -386,63 +388,21 @@ function buildEmptyHistogram(boxId, irValue, rangeData) {
 }
 
 // ── Date Array (30 business days) ────────────────────────────
-function genDates30() {
-  const d = []; let cur = new Date(); let n = 0;
-  while (n < 30) {
-    if (cur.getDay() !== 0 && cur.getDay() !== 6) {
-      d.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'})); n++;
-    }
-    cur.setDate(cur.getDate() - 1);
-  }
-  return d;
-}
-
 // ── Date Array (90 business days) ────────────────────────────
-function genDates90() {
-  const d = []; let cur = new Date(); let n = 0;
-  while (n < 90) {
-    if (cur.getDay() !== 0 && cur.getDay() !== 6) {
-      d.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'})); n++;
-    }
-    cur.setDate(cur.getDate() - 1);
-  }
-  return d;
-}
-
-const DATES30 = genDates30();
-const DATES90 = genDates90();
+const DATES30 = MOCK.dates.slice(-30);
+const DATES90 = MOCK.dates;
 
 // ── Zone Combo Data (PBE) ─────────────────────────────────────
-// 90-day: moved from Zone 3 → Zone 2 (currently +42 = Zone 2)
-const PBE_Z90 = [3,3,3,3,3,3,3,2,3,3,3,3,2,2,3,3,2,2,2,3,2,2,2,2,3,2,2,2,2,2];
-// 10-day: more volatile, probing Zone 1-3
-const PBE_Z10 = [3,3,4,3,3,2,3,3,2,2,3,2,2,3,3,2,3,2,1,2,3,2,2,3,2,3,3,2,3,3];
+const PBE_Z90=MOCK.z('PBE','a');
+const PBE_Z10=MOCK.z('PBE','b');
 
 // ── Price/Mean Data (PBE — 90 days) ──────────────────────────
-// PBE drifted from ~$47 down to $38.75; mean declining ~$46→$42
-// Positive IR (oversold) = price below mean
-function genPriceSeries(startP, endP, startM, endM, days) {
-  const prices = [], means = [];
-  for (let i = 0; i < days; i++) {
-    const t = i / (days - 1);
-    const noise = (Math.random() - 0.5) * 1.2;
-    prices.push(+(startP + (endP - startP) * t + noise).toFixed(2));
-    means.push(+(startM + (endM - startM) * t).toFixed(2));
-  }
-  return { prices, means };
-}
-// Seed for consistency
-Math.random = (function(seed) {
-  let s = seed;
-  return function() { s=(s*9301+49297)%233280; return s/233280; };
-})(42);
-
-const pbeSeries = genPriceSeries(47.20, 38.75, 45.60, 42.10, 90);
-const ibbSeries = genPriceSeries(188.40, 172.50, 184.20, 176.80, 90);
+const pbeSeries = {prices:MOCK.s.PBE.p, means:MOCK.s.PBE.m};
+const ibbSeries = {prices:MOCK.s.IBB.p, means:MOCK.s.IBB.m};
 
 // ── Zone Combo Data (IBB — C&C) ───────────────────────────────
-const IBB_Z90 = [4,4,3,3,4,4,4,4,3,4,4,4,4,4,4,4,4,4,5,4,4,4,4,4,4,5,4,4,4,4];
-const IBB_Z10 = [4,4,4,5,5,4,4,4,5,5,5,4,4,5,5,5,4,4,5,4,5,5,5,4,5,5,4,5,4,5];
+const IBB_Z90=MOCK.z('IBB','a');
+const IBB_Z10=MOCK.z('IBB','b');
 
 // ── Chart.js Defaults ─────────────────────────────────────────
 Chart.defaults.color = '#5a7a9a';
@@ -459,8 +419,8 @@ function buildZoneChart(canvasId, z90, z10, dates) {
       datasets: [
         {
           type: 'bar', label: '90-Day Zone', data: z90,
-          backgroundColor: z90.map(z => ZCL[z-1] + '99'),
-          borderColor: z90.map(z => ZCL[z-1]),
+          backgroundColor: z90.map(z => ZCL[Math.round(z)-1] + '99'),
+          borderColor: z90.map(z => ZCL[Math.round(z)-1]),
           borderWidth: 1, order: 2
         },
         {

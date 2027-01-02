@@ -92,6 +92,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 </style>
 <style>.sidebar-scroll::after{content:"";display:block;height:44px;margin:10px 8px 6px;border:1px solid var(--border,#1a2d44);border-radius:3px;background:rgba(255,255,255,0.02)}/*tdp-sbfoot*/</style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -349,135 +351,39 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 
 // No sponsor page — appear in combined toggle/histo only
 const NOSPONSOR_DATA = [
-  {t:'BITB', name:'Bitwise Bitcoin ETF Trust',              ir90: 88,ir10: 82},
-  {t:'BRRR', name:'Coinshares Valkyrie Bitcoin Fund',        ir90: 85,ir10: 79},
-  {t:'FBTC', name:'Fidelity Wise Origin Bitcoin Fund',       ir90: 82,ir10: 76}
+  ...MOCK.rows('BITB BRRR FBTC')
 ];
 
 const GRAYSCALE_DATA = [
-  {t:'GBTC', name:'Bitcoin Trust',                           ir90: 92,ir10: 88},
-  {t:'BTC',  name:'Bitcoin Mini Trust ETF',                  ir90: 90,ir10: 86},
-  {t:'GBAT', name:'Basic Attention Token Trust',             ir90: 72,ir10: 66},
-  {t:'BCHG', name:'Bitcoin Cash Trust',                      ir90: 70,ir10: 64},
-  {t:'GTAO', name:'Bittensor Trust',                         ir90: 68,ir10: 62},
-  {t:'MANA', name:'Decentraland Trust',                      ir90: 65,ir10: 59},
-  {t:'DEFG', name:'DeFi Trust',                              ir90: 62,ir10: 56},
-  {t:'ETCG', name:'Ethereum Classic Trust',                  ir90: 60,ir10: 54},
-  {t:'FILG', name:'Filecoin Trust',                          ir90: 58,ir10: 52},
-  {t:'HZEN', name:'Horizen Trust',                           ir90: 55,ir10: 49},
-  {t:'LTCN', name:'Litecoin Trust',                          ir90: 52,ir10: 46},
-  {t:'GLIV', name:'Livepeer Trust',                          ir90: 50,ir10: 44},
-  {t:'GSNR', name:'Near Trust',                              ir90: 48,ir10: 42},
-  {t:'STCK', name:'Stacks Trust',                            ir90: 45,ir10: 39},
-  {t:'GXLM', name:'Stellar Lumens Trust',                    ir90: 42,ir10: 36},
-  {t:'ZCSH', name:'Zcash Trust',                             ir90: 40,ir10: 34}
+  ...MOCK.rows('GBTC BTC GBAT BCHG GTAO MANA DEFG ETCG FILG HZEN LTCN GLIV GSNR STCK GXLM ZCSH')
 ];
 
 const FRANKLIN_DATA = [
-  {t:'EZBC', name:'Bitcoin ETF',                             ir90: 86,ir10: 80},
-  {t:'EZPZ', name:'Crypto Index ETF',                        ir90: 75,ir10: 69},
-  {t:'XRPZ', name:'XRP ETF',                                 ir90: 70,ir10: 64},
-  {t:'FLSA', name:'FTSE Saudi Arabia ETF',                   ir90: 55,ir10: 49},
-  {t:'FLTW', name:'FTSE Taiwan ETF',                         ir90: 50,ir10: 44},
-  {t:'FLKR', name:'FTSE South Korea ETF',                    ir90: 48,ir10: 42},
-  {t:'FLIN', name:'FTSE India ETF',                          ir90: 45,ir10: 39},
-  {t:'FLLA', name:'FTSE Latin America ETF',                  ir90: 40,ir10: 34},
-  {t:'FLCH', name:'FTSE China ETF',                          ir90: 38,ir10: 32},
-  {t:'FLBR', name:'FTSE Brazil ETF',                         ir90: 35,ir10: 29},
-  {t:'FLMX', name:'FTSE Mexico ETF',                         ir90: 35,ir10: 29},
-  {t:'FLAU', name:'FTSE Australia ETF',                      ir90: 28,ir10: 22},
-  {t:'FLCA', name:'FTSE Canada ETF',                         ir90: 25,ir10: 19},
-  {t:'FLEE', name:'FTSE Europe ETF',                         ir90: 20,ir10: 14},
-  {t:'FLGB', name:'FTSE United Kingdom ETF',                 ir90: 18,ir10: 12},
-  {t:'FLEU', name:'FTSE Eurozone ETF',                       ir90: 18,ir10: 12},
-  {t:'FLGR', name:'FTSE Germany ETF',                        ir90: 15,ir10:  9},
-  {t:'FLJP', name:'FTSE Japan ETF',                          ir90: 12,ir10:  6},
-  {t:'FLSW', name:'FTSE Switzerland ETF',                    ir90: 10,ir10:  4},
-  {t:'FLJH', name:'FTSE Japan Hedged ETF',                   ir90:  8,ir10:  2},
-  {t:'FTMA', name:'Massachusetts Municipal Income ETF',       ir90:  5,ir10:  1},
-  {t:'FTMN', name:'Minnesota Municipal Income ETF',           ir90:  3,ir10: -1},
-  {t:'FTOH', name:'Ohio Municipal Income ETF',                ir90:  2,ir10: -2},
-  {t:'BUYZ', name:'Disruptive Commerce ETF',                  ir90: 22,ir10: 16},
-  {t:'XDAT', name:'Exponential Data ETF',                     ir90:-15,ir10:-20},
-  {t:'IQM',  name:'Intelligent Machines ETF',                 ir90:-25,ir10:-30}
+  ...MOCK.rows('EZBC EZPZ XRPZ FLSA FLTW FLKR FLIN FLLA FLCH FLBR FLMX FLAU FLCA FLEE FLGB FLEU FLGR FLJP FLSW FLJH FTMA FTMN FTOH BUYZ XDAT IQM')
 ];
 
 const WISDOMTREE_DATA = [
-  {t:'BTCW', name:'Bitcoin Fund',                             ir90: 80,ir10: 74},
-  {t:'GDE',  name:'Efficient Gold Plus Equity Strategy Fund', ir90: 62,ir10: 56},
-  {t:'EPI',  name:'India Earnings Fund',                      ir90: 42,ir10: 36},
-  {t:'WDEF', name:'Europe Defense Fund',                      ir90: 38,ir10: 32},
-  {t:'WDGF', name:'Global Defense Fund',                      ir90: 35,ir10: 29},
-  {t:'INDH', name:'India Hedged Equity Fund',                 ir90: 32,ir10: 26},
-  {t:'WDAF', name:'Asia Defense Fund',                        ir90: 32,ir10: 26},
-  {t:'USDU', name:'Bloomberg US Dollar Bullish Fund',          ir90: 25,ir10: 19},
-  {t:'HEDJ', name:'Europe Hedged Equity Fund',                ir90:  5,ir10: -1},
-  {t:'DFJ',  name:'Japan SmallCap Dividend Fund',             ir90: 15,ir10:  9},
-  {t:'OPPJ', name:'Japan Opportunities Fund',                 ir90: -8,ir10:-14},
-  {t:'DXJ',  name:'Japan Hedged Equity Fund',                 ir90: -5,ir10:-11},
-  {t:'EMCB', name:'Emerging Markets Corporate Bond Fund',     ir90:-22,ir10:-28},
-  {t:'QHY',  name:'U.S. High Yield Corporate Bond Fund',      ir90:-38,ir10:-44}
+  ...MOCK.rows('BTCW GDE EPI WDEF WDGF INDH WDAF USDU HEDJ DFJ OPPJ DXJ EMCB QHY')
 ];
 
 const SPROTT_DATA = [
-  {t:'SPUT', name:'Physical Uranium Trust',                   ir90: 75,ir10: 69},
-  {t:'PHYS', name:'Physical Gold Trust',                      ir90: 68,ir10: 62},
-  {t:'PSLV', name:'Physical Silver Trust',                    ir90: 65,ir10: 59},
-  {t:'CEF',  name:'Physical Gold & Silver Trust',             ir90: 62,ir10: 56},
-  {t:'GBUG', name:'Active Gold & Silver Miners ETF',          ir90: 65,ir10: 59},
-  {t:'SDGM', name:'Junior Gold Miners ETF',                   ir90: 62,ir10: 56},
-  {t:'SLVR', name:'Silver Miners & Physical Silver',          ir90: 60,ir10: 54},
-  {t:'URNM', name:'Uranium Miners ETF',                       ir90: 60,ir10: 54},
-  {t:'URNJ', name:'Junior Uranium Miners ETF',                ir90: 55,ir10: 49},
-  {t:'SPPP', name:'Physical Platinum & Palladium Trust',      ir90: 55,ir10: 49},
-  {t:'COP',  name:'Physical Copper Trust',                    ir90: 52,ir10: 46},
-  {t:'COPP', name:'Junior Copper Miners ETF',                 ir90: 48,ir10: 42},
-  {t:'METL', name:'Active Metals & Miners ETF',               ir90: 50,ir10: 44},
-  {t:'SETM', name:'Critical Materials ETF',                   ir90:-22,ir10:-28},
-  {t:'LITP', name:'Lithium Miners ETF',                       ir90:-25,ir10:-31},
-  {t:'NIKL', name:'Nickel Miners ETF',                        ir90:-15,ir10:-21}
+  ...MOCK.rows('SPUT PHYS PSLV CEF GBUG SDGM SLVR URNM URNJ SPPP COP COPP METL SETM LITP NIKL')
 ];
 
 const USFC_DATA = [
-  {t:'UNG',  name:'United States Natural Gas Fund',           ir90: 82,ir10: 76},
-  {t:'WTIB', name:'Oil Plus Bitcoin Strategy Fund',            ir90: 76,ir10: 70},
-  {t:'BNO',  name:'United States Brent Oil Fund',             ir90: 72,ir10: 66},
-  {t:'USO',  name:'United States Oil Fund',                   ir90: 68,ir10: 62},
-  {t:'UGA',  name:'United States Gasoline Fund',              ir90: 62,ir10: 56},
-  {t:'USCI', name:'United States Commodity Index Fund',       ir90: 55,ir10: 49},
-  {t:'CPER', name:'United States Copper Index Fund',          ir90: 52,ir10: 46},
-  {t:'USG',  name:'Gold Strategy Plus Income Fund',           ir90: 58,ir10: 52},
-  {t:'ZSP',  name:'Sustainable Battery Metals Strategy Fund', ir90:-20,ir10:-26},
-  {t:'ZSC',  name:'Sustainable Commodity Strategy Fund',      ir90:-15,ir10:-21}
+  ...MOCK.rows('UNG WTIB BNO USO UGA USCI CPER USG ZSP ZSC')
 ];
 
 const ARK_DATA = [
-  {t:'ARKB', name:'21Shares Bitcoin ETF',                     ir90: 90,ir10: 84},
-  {t:'PRNT', name:'3D Printing ETF',                          ir90:-42,ir10:-48},
-  {t:'ARKK', name:'Innovation ETF',                           ir90:-55,ir10:-61},
-  {t:'ARKQ', name:'Autonomous Technology & Robotics ETF',     ir90:-48,ir10:-54},
-  {t:'IZRL', name:'Israel Innovative Technology ETF',         ir90:-35,ir10:-41},
-  {t:'ARKW', name:'Next Generation Internet ETF',             ir90:-62,ir10:-68},
-  {t:'ARKG', name:'Genomic Revolution ETF',                   ir90:-45,ir10:-51},
-  {t:'ARKF', name:'Blockchain & Fintech Innovation ETF',      ir90:-58,ir10:-64},
-  {t:'ARKX', name:'Space & Defense Innovation ETF',           ir90:-68,ir10:-74}
+  ...MOCK.rows('ARKB PRNT ARKK ARKQ IZRL ARKW ARKG ARKF ARKX')
 ];
 
 const ABERDEEN_DATA = [
-  {t:'SGOL', name:'Physical Gold Shares ETF',                 ir90: 72,ir10: 66},
-  {t:'PPLT', name:'Physical Platinum Shares',                 ir90: 62,ir10: 56},
-  {t:'GLTR', name:'Physical Precious Metals Basket Shares',   ir90: 60,ir10: 54},
-  {t:'PALL', name:'Physical Palladium Shares',                ir90: 55,ir10: 49},
-  {t:'BCD',  name:'Bloomberg All Commodity Longer Dated ETF', ir90: 42,ir10: 36},
-  {t:'BCI',  name:'Bloomberg All Commodity Strategy ETF',     ir90: 38,ir10: 32}
+  ...MOCK.rows('SGOL PPLT GLTR PALL BCD BCI')
 ];
 
 const TEUCRIUM_DATA = [
-  {t:'WEAT', name:'Wheat Fund',                               ir90: 62,ir10: 56},
-  {t:'CORN', name:'Corn Fund',                                ir90: 55,ir10: 49},
-  {t:'TAGS', name:'Agricultural Fund',                        ir90: 58,ir10: 52},
-  {t:'SOYB', name:'Soybean Fund',                             ir90: 52,ir10: 46},
-  {t:'CANE', name:'Sugar Fund',                               ir90: 48,ir10: 42}
+  ...MOCK.rows('WEAT CORN TAGS SOYB CANE')
 ];
 
 // Combined - deduped by ticker

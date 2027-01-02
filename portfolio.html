@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+<script src="mockseries.js"></script>
 <style>
 :root {
   --bg:          #08111e;
@@ -259,9 +261,9 @@ body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-
         </div>
         <div class="comment-quote-box">
           <div class="comment-text">
-            Your portfolio is showing an average Implied Risk of +14, placing the aggregate in Zone 3 — slightly oversold territory.
-            The bond position (TLT) remains the strongest contributor at +71, while energy (XOM) continues to weigh at −42.
-            Watch for reversion candidates as TSLA and AAPL press deeper into Zone 2 and begin to cycle back toward the mean.
+            Your portfolio has an average Implied Risk of <span id="pfAvg"></span>, in <span id="pfZone"></span>, so it is on the overbought side.
+            Exxon Mobil (XOM) is the most overbought holding at <span data-mock="XOM ir90"></span>, and Nvidia (NVDA) is next at <span data-mock="NVDA ir90"></span>.
+            Johnson &amp; Johnson (JNJ), at <span data-mock="JNJ ir90"></span>, is the only one that is meaningfully on the oversold side.
           </div>
           <div class="quote-gap"></div>
           <div class="quote-text">
@@ -311,23 +313,7 @@ function irFmt(v){ return (v>0?'+':'')+v; }
 function irCls(v){ return v>0?'pos':v<0?'neg':'zer'; }
 
 /* ── SYMBOL NAME LOOKUP ── */
-const SYMBOL_NAMES = {
-  'AAPL':'Apple Inc','MSFT':'Microsoft Corp','NVDA':'NVIDIA Corp',
-  'AMZN':'Amazon.com Inc','GOOGL':'Alphabet Inc','META':'Meta Platforms Inc',
-  'TSLA':'Tesla Inc','JPM':'JPMorgan Chase & Co','JNJ':'Johnson & Johnson',
-  'XOM':'Exxon Mobil Corp','SPY':'S&P 500 ETF','QQQ':'Invesco QQQ Trust',
-  'IWM':'iShares Russell 2000 ETF','GLD':'SPDR Gold Shares ETF',
-  'TLT':'iShares 20+ Year Treasury ETF','VNQ':'Vanguard Real Estate ETF',
-  'V':'Visa Inc','MA':'Mastercard Inc','BAC':'Bank of America',
-  'WMT':'Walmart Inc','COST':'Costco Wholesale','HD':'Home Depot',
-  'PG':'Procter & Gamble','KO':'Coca-Cola Co','PEP':'PepsiCo Inc',
-  'AMD':'AMD Inc','INTC':'Intel Corp','CRM':'Salesforce Inc',
-  'NFLX':'Netflix Inc','DIS':'Walt Disney Co','MRK':'Merck & Co',
-  'PFE':'Pfizer Inc','CVX':'Chevron Corp','GS':'Goldman Sachs Group',
-  'C':'Citigroup Inc','UNH':'UnitedHealth Group','ABBV':'AbbVie Inc',
-  'LLY':'Eli Lilly & Co','NKE':'Nike Inc','MCD':"McDonald's Corp",
-};
-function symName(sym) { return SYMBOL_NAMES[sym] || sym; }
+function symName(sym) { return MOCK.i[sym] ? MOCK.i[sym].name : sym; }
 
 /* ── FALLBACK DATA (when portfolioChoices not yet set) ── */
 const FALLBACK_ISSUES  = ['AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA','JPM','JNJ','XOM'];
@@ -391,6 +377,9 @@ function initPage() {
   /* Build toggle data from live choices */
   buildPfData();
   renderPtTable();
+  const pf = PF_DATA.find(r=>r.type==='assess');
+  document.getElementById('pfAvg').textContent = MOCK.fmt(pf.ir_90);
+  document.getElementById('pfZone').textContent = 'Zone ' + irToZone(pf.ir_90);
 
   /* Build histogram */
   buildHistogram();
@@ -414,23 +403,14 @@ function buildPfData() {
   } catch(e) {}
 
   function getIr(sym, fallback90, fallback10) {
-    const found = pfHistoAllData.find(d => d.sym === sym);
+    const found = null;   // readings come from mockdata.js
     return { ir_90: found ? found.ir : fallback90, ir_10: fallback10 };
   }
 
   const issues  = CFG.portfolioIssues  || FALLBACK_ISSUES;
   const indexes = CFG.researchIndexes  || FALLBACK_INDEXES;
 
-  /* Fallback IR values for sample display */
-  const SAMPLE_IR = {
-    'AAPL':{r90:42,r10:18},'MSFT':{r90:28,r10:-5},'NVDA':{r90:-31,r10:-45},
-    'AMZN':{r90:15,r10:22},'GOOGL':{r90:8,r10:-12},'META':{r90:-18,r10:-28},
-    'TSLA':{r90:62,r10:44},'JPM':{r90:-8,r10:5},'JNJ':{r90:35,r10:19},
-    'XOM':{r90:-42,r10:-55},'SPY':{r90:-12,r10:-8},'QQQ':{r90:-25,r10:-31},
-    'IWM':{r90:22,r10:15},'GLD':{r90:55,r10:38},'TLT':{r90:71,r10:52},
-    'VNQ':{r90:-35,r10:-48},
-  };
-  function fallbackIr(sym){ return SAMPLE_IR[sym] || {r90:0,r10:0}; }
+  function fallbackIr(sym){ const o=MOCK.i[sym]; return o ? {r90:o.ir90,r10:o.ir10} : {r90:0,r10:0}; }
 
   PF_DATA = [
     ...issues.map(sym => {
@@ -442,7 +422,7 @@ function buildPfData() {
       const fb = fallbackIr(sym);
       return { sym, name: symName(sym), ir_90: fb.r90, ir_10: fb.r10, type:'index' };
     }),
-    { sym:'PFI', name:'Portfolio Index', ir_90:14, ir_10:-2, type:'assess' },
+    { sym:'PFI', name:'Portfolio Index', ir_90:MOCK.mean(issues.map(x=>fallbackIr(x).r90)), ir_10:MOCK.mean(issues.map(x=>fallbackIr(x).r10)), type:'assess' },
   ];
 }
 
@@ -483,34 +463,7 @@ function renderPtTable() {
    Background index list: OEX_BG (static) — swap for NDX_BG
    when background = 'NDX' (database push, wiring pass)
    ════════════════════════════════════════════════════════════ */
-const OEX_BG = [
-  {sym:'MMM',ir:12},{sym:'AXP',ir:-8},{sym:'AMGN',ir:45},{sym:'BA',ir:-62},
-  {sym:'CAT',ir:-18},{sym:'CVX',ir:-28},{sym:'CSCO',ir:15},{sym:'KO',ir:38},
-  {sym:'GS',ir:-22},{sym:'HD',ir:-12},{sym:'HON',ir:8},{sym:'IBM',ir:52},
-  {sym:'INTC',ir:78},{sym:'MCD',ir:-5},{sym:'MRK',ir:42},{sym:'NKE',ir:-35},
-  {sym:'PG',ir:18},{sym:'TRV',ir:-15},{sym:'UNH',ir:-42},{sym:'VZ',ir:65},
-  {sym:'V',ir:-28},{sym:'WMT',ir:22},{sym:'DIS',ir:58},{sym:'DOW',ir:-45},
-  {sym:'WBA',ir:82},{sym:'RTX',ir:-8},{sym:'ABT',ir:28},{sym:'ACN',ir:-18},
-  {sym:'ALL',ir:12},{sym:'AIG',ir:-32},{sym:'AMT',ir:45},{sym:'ANTM',ir:-55},
-  {sym:'AON',ir:8},{sym:'APA',ir:-68},{sym:'APD',ir:22},{sym:'ARW',ir:-12},
-  {sym:'AVB',ir:35},{sym:'AVY',ir:-8},{sym:'BAC',ir:-18},{sym:'BAX',ir:42},
-  {sym:'BDX',ir:58},{sym:'BEN',ir:-25},{sym:'BK',ir:-38},{sym:'BMY',ir:15},
-  {sym:'BRK',ir:-12},{sym:'BSX',ir:28},{sym:'BWA',ir:-48},{sym:'C',ir:-22},
-  {sym:'CAG',ir:35},{sym:'CB',ir:-5},{sym:'CCI',ir:48},{sym:'CF',ir:-62},
-  {sym:'CFG',ir:-15},{sym:'CHD',ir:22},{sym:'CI',ir:-35},{sym:'CL',ir:8},
-  {sym:'CLX',ir:45},{sym:'CMA',ir:-28},{sym:'CME',ir:18},{sym:'CMI',ir:-42},
-  {sym:'CNP',ir:32},{sym:'COF',ir:-18},{sym:'COG',ir:62},{sym:'COO',ir:-8},
-  {sym:'COP',ir:-52},{sym:'CPB',ir:38},{sym:'CRL',ir:-22},{sym:'CRM',ir:15},
-  {sym:'CSX',ir:-35},{sym:'CTAS',ir:28},{sym:'CTL',ir:-65},{sym:'D',ir:42},
-  {sym:'DAL',ir:-18},{sym:'DE',ir:8},{sym:'DG',ir:35},{sym:'DGX',ir:-28},
-  {sym:'DHI',ir:52},{sym:'DHR',ir:-12},{sym:'DLR',ir:25},{sym:'DLTR',ir:-45},
-  {sym:'DOV',ir:18},{sym:'DRE',ir:38},{sym:'DRI',ir:-22},{sym:'DTE',ir:12},
-  {sym:'DUK',ir:48},{sym:'DVA',ir:-35},{sym:'DVN',ir:-58},{sym:'DXC',ir:72},
-  {sym:'EA',ir:-15},{sym:'ED',ir:32},{sym:'EFX',ir:-8},{sym:'EIX',ir:18},
-  {sym:'EL',ir:-42},{sym:'EMN',ir:25},{sym:'EMR',ir:-18},{sym:'EOG',ir:-52},
-  {sym:'EQIX',ir:38},{sym:'EQR',ir:-25},{sym:'ES',ir:15},{sym:'ESS',ir:-38},
-  {sym:'ETN',ir:22},{sym:'ETR',ir:-12},{sym:'EXPD',ir:35},{sym:'EXR',ir:-8},
-];
+const OEX_BG = MOCK.lists.OEX.filter(x=>x!=='OEX').map(x=>({sym:x, ir:MOCK.get(x).ir90}));
 
 const PORTFOLIO_ISSUES = new Set(CFG.portfolioIssues || FALLBACK_ISSUES);
 
@@ -629,26 +582,16 @@ function buildHistogram() {
    ════════════════════════════════════════════════════════════ */
 Chart.defaults.color='#5a7a9a'; Chart.defaults.borderColor='rgba(255,255,255,0.06)';
 
-function genDates30(){
-  const out=[],cur=new Date();let n=0;
-  while(n<30){if(cur.getDay()!==0&&cur.getDay()!==6){out.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}cur.setDate(cur.getDate()-1);}
-  return out;
-}
-const D30=genDates30();
+const D30=MOCK.dates.slice(-30);
 
-/* Generate plausible placeholder zone history ending at the current zone
-   CONNECT POINT: replaced by actual zone history from database push */
-function placeholderZone30(ir) {
-  const z = irToZone(ir);
-  const adj = z < 6 ? z+1 : z-1;
-  return Array.from({length:30},(_,i)=> i%3===0 ? adj : z);
-}
+/* 30 days of readings as Zone positions */
+function zone30(sym,k){ return MOCK.i[sym] ? MOCK.z(sym,k) : []; }
 
 function buildCombo(id,z90,z10){
   const ctx=document.getElementById(id);
   if(!ctx) return;
   new Chart(ctx,{type:'bar',data:{labels:D30,datasets:[
-    {type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[z-1]+'99'),borderColor:z90.map(z=>ZCL[z-1]),borderWidth:1,order:2},
+    {type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[Math.round(z)-1]+'99'),borderColor:z90.map(z=>ZCL[Math.round(z)-1]),borderWidth:1,order:2},
     {type:'line',label:'10-Day Zone',data:z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2,pointHoverRadius:3,borderWidth:1.6,fill:false,tension:0.3,order:1}
   ]},options:{
     responsive:true,maintainAspectRatio:false,
@@ -677,10 +620,6 @@ function buildCombo(id,z90,z10){
 function buildSectorCards() {
   const indexes = CFG.researchIndexes || FALLBACK_INDEXES;
   const section = document.getElementById('sector-section');
-  const SAMPLE_IR = {
-    'SPY':{r90:-12,r10:-8},'QQQ':{r90:-25,r10:-31},'IWM':{r90:22,r10:15},
-    'GLD':{r90:55,r10:38},'TLT':{r90:71,r10:52},'VNQ':{r90:-35,r10:-48},
-  };
 
   let html='', chartQ=[];
   const pairs = [];
@@ -690,9 +629,9 @@ function buildSectorCards() {
     html+=`<div class="chart-grid-2">`;
     [symA,symB].forEach(sym=>{
       if(!sym){ html+=`<div class="card-empty"><div class="card-empty-msg">Empty sector slot</div><button class="card-empty-link" onclick="navTo('choices.html','choicesPage')">Add in Portfolio Choices →</button></div>`; return; }
-      const ir = SAMPLE_IR[sym] || {r90:0,r10:0};
+      const q = MOCK.i[sym], ir = q ? {r90:q.ir90, r10:q.ir10} : {r90:0,r10:0};
       const cid = `chart-${sym.toLowerCase().replace(/[^a-z0-9]/g,'')}`;
-      chartQ.push({id:cid, z90:placeholderZone30(ir.r90), z10:placeholderZone30(ir.r10)});
+      chartQ.push({id:cid, z90:zone30(sym,'a'), z10:zone30(sym,'b')});
       const ir90cls = irCls(ir.r90), ir10cls = irCls(ir.r10);
       html+=`<div class="chart-card" onclick="navTo('symbol/${DEMO_PAGE(sym)}','symbolWindow')">
         <div class="cc-head">${symName(sym)} (${sym})</div>
@@ -723,18 +662,6 @@ function buildSectorCards() {
 function buildStockCards() {
   const issues = CFG.portfolioIssues || FALLBACK_ISSUES;
   const section = document.getElementById('stock-section');
-  const SAMPLE_IR = {
-    'AAPL':{r90:42,r10:18,buyP:172.40,currP:189.44},
-    'MSFT':{r90:28,r10:-5, buyP:358.20,currP:378.92},
-    'NVDA':{r90:-31,r10:-45,buyP:920.00,currP:875.33},
-    'AMZN':{r90:15,r10:22, buyP:168.50,currP:181.75},
-    'GOOGL':{r90:8,r10:-12,buyP:158.80,currP:165.22},
-    'META':{r90:-18,r10:-28,buyP:510.30,currP:484.10},
-    'TSLA':{r90:62,r10:44, buyP:220.50,currP:177.58},
-    'JPM':{r90:-8,r10:5,  buyP:188.70,currP:198.22},
-    'JNJ':{r90:35,r10:19, buyP:146.80,currP:152.34},
-    'XOM':{r90:-42,r10:-55,buyP:104.20,currP:111.87},
-  };
 
   let html='', chartQ=[];
 
@@ -753,10 +680,11 @@ function buildStockCards() {
           <button class="card-empty-link" onclick="navTo('choices.html','choicesPage')">Add a symbol in Portfolio Choices →</button>
         </div>`;
       } else {
-        const ir = SAMPLE_IR[sym] || {r90:0,r10:0,buyP:null,currP:null};
+        const q = MOCK.i[sym], tr = MOCK.trades.open.find(t=>t.sym===sym);
+        const ir = q ? {r90:q.ir90, r10:q.ir10, buyP:tr?tr.buyP:null, currP:q.price} : {r90:0,r10:0,buyP:null,currP:null};
         const tracked = TRACKER.find(t=>t.sym===sym);
         const cid = `chart-${sym.toLowerCase().replace(/[^a-z0-9]/g,'')}`;
-        chartQ.push({id:cid, z90:placeholderZone30(ir.r90), z10:placeholderZone30(ir.r10)});
+        chartQ.push({id:cid, z90:zone30(sym,'a'), z10:zone30(sym,'b')});
 
         const ir90cls=irCls(ir.r90), ir10cls=irCls(ir.r10);
         const pl = ir.currP && ir.buyP ? ir.currP-ir.buyP : null;

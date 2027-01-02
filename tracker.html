@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+<script src="mockseries.js"></script>
 <style>
 :root {
   --bg:#08111e; --panel:#0d1829; --panel-alt:#0a1420;
@@ -284,28 +286,13 @@ function fmtDate(d){ if(!d)return'—'; const dt=new Date(d); return dt.toLocale
    CONNECT POINT CP-T-CURR: swap SAMPLE_CURRENT for localStorage read.
    CONNECT POINT CP-T-HIST: swap SAMPLE_HISTORICAL for localStorage read.
    ════════════════════════════════════════════════════════════ */
-const SAMPLE_CURRENT = [
-  {sym:'AAPL',buyDate:'01/15/26',days:104,buyP:172.40,currP:189.44,buy90:68,curr90:42,buy10:45,curr10:18},
-  {sym:'MSFT',buyDate:'02/03/26',days:85, buyP:358.20,currP:378.92,buy90:52,curr90:28,buy10:38,curr10:-5},
-  {sym:'NVDA',buyDate:'03/12/26',days:48, buyP:920.00,currP:875.33,buy90:-8,curr90:-31,buy10:-15,curr10:-45},
-  {sym:'AMZN',buyDate:'01/28/26',days:91, buyP:168.50,currP:181.75,buy90:35,curr90:15,buy10:22,curr10:22},
-  {sym:'GOOGL',buyDate:'02/20/26',days:68,buyP:158.80,currP:165.22,buy90:28,curr90:8,buy10:15,curr10:-12},
-  {sym:'META',buyDate:'03/05/26',days:55, buyP:510.30,currP:484.10,buy90:-5,curr90:-18,buy10:-8,curr10:-28},
-  {sym:'TSLA',buyDate:'01/10/26',days:109,buyP:220.50,currP:177.58,buy90:85,curr90:62,buy10:65,curr10:44},
-  {sym:'JPM', buyDate:'02/14/26',days:74, buyP:188.70,currP:198.22,buy90:-2,curr90:-8,buy10:8,curr10:5},
-  {sym:'JNJ', buyDate:'03/20/26',days:40, buyP:146.80,currP:152.34,buy90:52,curr90:35,buy10:32,curr10:19},
-  {sym:'XOM', buyDate:'01/05/26',days:114,buyP:104.20,currP:111.87,buy90:-28,curr90:-42,buy10:-18,curr10:-55},
-];
-const SAMPLE_HISTORICAL = [
-  {sym:'NFLX',buyDate:'10/15/25',sellDate:'12/22/25',days:68, buyP:395.20,sellP:485.30,buy90:72,sell90:18,buy10:55,sell10:-12},
-  {sym:'AMD', buyDate:'09/08/25',sellDate:'11/30/25',days:83, buyP:108.50,sellP:138.20,buy90:65,sell90:22,buy10:48,sell10:8},
-  {sym:'COST',buyDate:'11/01/25',sellDate:'01/18/26',days:78, buyP:720.00,sellP:875.30,buy90:58,sell90:15,buy10:42,sell10:-5},
-  {sym:'INTC',buyDate:'08/20/25',sellDate:'10/05/25',days:46, buyP:32.40, sellP:22.80, buy90:88,sell90:45,buy10:72,sell10:28},
-];
+const SAMPLE_CURRENT = MOCK.trades.open;
+const SAMPLE_HISTORICAL = MOCK.trades.closed;
 
 /* Chart data — CONNECT POINT CP-T-CHARTS */
-const PF_Z90=[3,3,3,4,3,3,4,4,3,3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3];
-const PF_Z10=[4,3,4,4,3,3,3,4,4,4,3,3,3,4,4,4,4,3,3,3,4,4,3,3,3,4,4,4,3,4];
+const PF_SYMS=MOCK.trades.open.map(t=>t.sym);
+const PF_Z90=MOCK.avg(PF_SYMS,'a').map(MOCK.pos);
+const PF_Z10=MOCK.avg(PF_SYMS,'b').map(MOCK.pos);
 
 /* ════════════════════════════════════════════════════════════
    LOAD FROM LOCALSTORAGE
@@ -467,12 +454,7 @@ function setSharing(val) {
    ════════════════════════════════════════════════════════════ */
 Chart.defaults.color='#5a7a9a'; Chart.defaults.borderColor='rgba(255,255,255,0.06)';
 
-function genDates30(){
-  const out=[],cur=new Date();let n=0;
-  while(n<30){if(cur.getDay()!==0&&cur.getDay()!==6){out.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}cur.setDate(cur.getDate()-1);}
-  return out;
-}
-const D30=genDates30();
+const D30=MOCK.dates.slice(-30);
 
 const ZONE_Y={
   min:0.3,max:6.5,
@@ -488,7 +470,7 @@ const X_AXIS={ticks:{maxRotation:45,autoSkip:true,maxTicksLimit:10,color:'#5a7a9
 
 function buildChart90(){
   const ctx=document.getElementById('chart-90');if(!ctx)return;
-  new Chart(ctx,{type:'bar',data:{labels:D30,datasets:[{label:'90-Day Portfolio Zone',data:PF_Z90,backgroundColor:PF_Z90.map(z=>ZCL[z-1]+'99'),borderColor:PF_Z90.map(z=>ZCL[z-1]),borderWidth:1}]},
+  new Chart(ctx,{type:'bar',data:{labels:D30,datasets:[{label:'90-Day Portfolio Zone',data:PF_Z90,backgroundColor:PF_Z90.map(z=>ZCL[Math.round(z)-1]+'99'),borderColor:PF_Z90.map(z=>ZCL[Math.round(z)-1]),borderWidth:1}]},
     options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:2,right:4,top:4,bottom:2}},
       plugins:{legend:{display:true,position:'top',labels:{color:'#5a7a9a',font:{family:"'Courier New',monospace",size:9},boxWidth:12,padding:8}}},
       scales:{y:ZONE_Y,x:X_AXIS}}});

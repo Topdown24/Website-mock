@@ -98,6 +98,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 </style>
 <style>.sidebar-scroll::after{content:"";display:block;height:44px;margin:10px 8px 6px;border:1px solid var(--border,#1a2d44);border-radius:3px;background:rgba(255,255,255,0.02)}/*tdp-sbfoot*/</style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -272,86 +274,11 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 // ═══════════════════════════════════════════════════════════
 
 const WITH_DATA = [
-  {t:'FCG',  name:'Natural Gas ETF',                         ir90: 88,ir10: 82,ir90_3mo: 65,ir10_3mo: 58},
-  {t:'FMTL', name:'Indxx Critical Metals ETF',               ir90: 78,ir10: 72,ir90_3mo: 55,ir10_3mo: 48},
-  {t:'FAN',  name:'Global Wind Energy ETF',                  ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'FPWR', name:'EIP Power Solutions ETF',                 ir90: 58,ir10: 52,ir90_3mo: 36,ir10_3mo: 28},
-  {t:'FIW',  name:'Water ETF',                               ir90: 52,ir10: 46,ir90_3mo: 30,ir10_3mo: 22},
-  {t:'FTXN', name:'Nasdaq Oil & Gas ETF',                    ir90: 42,ir10: 36,ir90_3mo: 20,ir10_3mo: 12},
-  {t:'AIRR', name:'RBA American Industrial Renaissance ETF', ir90: 38,ir10: 32,ir90_3mo: 16,ir10_3mo:  8},
-  {t:'DGLO', name:'RBA Deglobalization ETF',                  ir90: 34,ir10: 28,ir90_3mo: 12,ir10_3mo:  4},
-  {t:'FRI',  name:'S&P REIT Index Fund',                     ir90: 28,ir10: 22,ir90_3mo:  6,ir10_3mo: -2},
-  {t:'FXO',  name:'Financials AlphaDEX Fund',                ir90: 25,ir10: 19,ir90_3mo:  3,ir10_3mo: -5},
-  {t:'FXG',  name:'Consumer Staples AlphaDEX Fund',          ir90: 22,ir10: 16,ir90_3mo:  0,ir10_3mo: -8},
-  {t:'FTXG', name:'Nasdaq Food & Beverage ETF',              ir90: 18,ir10: 12,ir90_3mo: -4,ir10_3mo:-12},
-  {t:'MISL', name:'Indxx Aerospace & Defense Fund',          ir90: 15,ir10:  9,ir90_3mo: -7,ir10_3mo:-14},
-  {t:'DVOL', name:'DW Momentum & Low Volatility ETF',        ir90: 12,ir10:  6,ir90_3mo:-10,ir10_3mo:-18},
-  {t:'FXR',  name:'Industrials AlphaDEX Fund',               ir90: -5,ir10: -9,ir90_3mo:-25,ir10_3mo:-30},
-  {t:'FXH',  name:'Health Care AlphaDEX Fund',               ir90: -8,ir10:-12,ir90_3mo:-28,ir10_3mo:-34},
-  {t:'DVLU', name:'DW Momentum & Value ETF',                 ir90:-10,ir10:-14,ir90_3mo:-30,ir10_3mo:-36},
-  {t:'FV',   name:'DW Focus 5 ETF',                          ir90:-12,ir10:-16,ir90_3mo:-32,ir10_3mo:-38},
-  {t:'FVC',  name:'DW Dynamic Focus 5 ETF',                  ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-40},
-  {t:'DALI', name:'DW DALI Equity ETF',                      ir90:-18,ir10:-22,ir90_3mo:-38,ir10_3mo:-44},
-  {t:'EDOW', name:'Dow 30 Equal Weight ETF',                 ir90: -5,ir10: -9,ir90_3mo:-25,ir10_3mo:-30},
-  {t:'DOGG', name:'DJIA Dogs 10 Target Income ETF',          ir90:-22,ir10:-26,ir90_3mo:-42,ir10_3mo:-48},
-  {t:'BNGE', name:'S-Network Streaming & Gaming ETF',        ir90:-35,ir10:-38,ir90_3mo:-55,ir10_3mo:-62},
-  {t:'QQEW', name:'Nasdaq-100 Select Equal Weight ETF',      ir90:-38,ir10:-42,ir90_3mo:-58,ir10_3mo:-65},
-  {t:'ISHP', name:'S-Network E-Commerce ETF',                ir90:-42,ir10:-46,ir90_3mo:-62,ir10_3mo:-69},
-  {t:'FTXR', name:'Nasdaq Transportation ETF',               ir90:-38,ir10:-42,ir90_3mo:-58,ir10_3mo:-65},
-  {t:'FTXH', name:'Nasdaq Pharmaceuticals ETF',              ir90:-45,ir10:-48,ir90_3mo:-65,ir10_3mo:-72},
-  {t:'NXTG', name:'Indxx NextG ETF',                         ir90:-42,ir10:-46,ir90_3mo:-62,ir10_3mo:-69},
-  {t:'CARZ', name:'S-Network Future Vehicles & Tech ETF',    ir90:-48,ir10:-52,ir90_3mo:-68,ir10_3mo:-75},
-  {t:'MDEV', name:'Indxx Medical Devices ETF',               ir90:-48,ir10:-52,ir90_3mo:-68,ir10_3mo:-75},
-  {t:'QQXT', name:'Nasdaq-100 Ex-Technology Index Fund',     ir90:-45,ir10:-48,ir90_3mo:-65,ir10_3mo:-72},
-  {t:'FDN',  name:'Dow Jones Internet Index Fund',           ir90:-55,ir10:-58,ir90_3mo:-75,ir10_3mo:-82},
-  {t:'XPND', name:'Expanded Technology ETF',                 ir90:-55,ir10:-58,ir90_3mo:-75,ir10_3mo:-82},
-  {t:'FTXO', name:'Nasdaq Bank ETF',                         ir90:-62,ir10:-66,ir90_3mo:-82,ir10_3mo:-88},
-  {t:'SKYY', name:'Cloud Computing ETF',                     ir90:-68,ir10:-72,ir90_3mo:-88,ir10_3mo:-92},
-  {t:'FAI',  name:'Bloomberg Artificial Intelligence ETF',   ir90:-72,ir10:-76,ir90_3mo:-90,ir10_3mo:-94},
-  {t:'EKG',  name:'Nasdaq Lux Digital Health Solutions ETF', ir90:-75,ir10:-78,ir90_3mo:-90,ir10_3mo:-94},
-  {t:'FTXL', name:'Nasdaq Semiconductor ETF',                ir90:-78,ir10:-82,ir90_3mo:-92,ir10_3mo:-96},
-  {t:'CIBR', name:'Nasdaq Cybersecurity ETF',                ir90:-85,ir10:-88,ir90_3mo:-95,ir10_3mo:-98},
-  {t:'ROBT', name:'Nasdaq AI & Robotics ETF',                ir90:-88,ir10:-92,ir90_3mo:-95,ir10_3mo:-98}
+  ...MOCK.rows('FCG FMTL FAN FPWR FIW FTXN AIRR DGLO FRI FXO FXG FTXG MISL DVOL FXR FXH DVLU FV FVC DALI EDOW DOGG BNGE QQEW ISHP FTXR FTXH NXTG CARZ MDEV QQXT FDN XPND FTXO SKYY FAI EKG FTXL CIBR ROBT')
 ];
 
 const WITHOUT_DATA = [
-  {t:'IGLD', name:'Gold Strategy Target Income ETF',         ir90: 82,ir10: 76,ir90_3mo: 58,ir10_3mo: 50},
-  {t:'FLN',  name:'Latin America AlphaDEX Fund',             ir90: 76,ir10: 70,ir90_3mo: 52,ir10_3mo: 44},
-  {t:'FEM',  name:'Emerging Markets AlphaDEX Fund',          ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'FEMS', name:'Emerging Markets Small Cap AlphaDEX Fund',ir90: 62,ir10: 55,ir90_3mo: 40,ir10_3mo: 32},
-  {t:'NFTY', name:'India NIFTY 50 Equal Weight ETF',         ir90: 58,ir10: 52,ir90_3mo: 36,ir10_3mo: 28},
-  {t:'FCA',  name:'China AlphaDEX Fund',                     ir90: 55,ir10: 48,ir90_3mo: 34,ir10_3mo: 26},
-  {t:'FPA',  name:'Asia Pacific ex-Japan AlphaDEX Fund',     ir90: 50,ir10: 44,ir90_3mo: 28,ir10_3mo: 20},
-  {t:'FJP',  name:'Japan AlphaDEX Fund',                     ir90: 46,ir10: 40,ir90_3mo: 24,ir10_3mo: 16},
-  {t:'WCMW', name:'WCM Developing World Equity ETF',         ir90: 42,ir10: 36,ir90_3mo: 20,ir10_3mo: 12},
-  {t:'EMOT', name:'S&P 500 Economic Moat ETF',               ir90: 38,ir10: 32,ir90_3mo: 16,ir10_3mo:  8},
-  {t:'FDNI', name:'Dow Jones International Internet ETF',    ir90: 38,ir10: 32,ir90_3mo: 16,ir10_3mo:  8},
-  {t:'FDT',  name:'Developed Markets ex-US AlphaDEX Fund',   ir90: 32,ir10: 26,ir90_3mo: 10,ir10_3mo:  3},
-  {t:'FDTS', name:'Dev Markets ex-US Small Cap AlphaDEX Fund',ir90: 28,ir10: 22,ir90_3mo:  6,ir10_3mo: -2},
-  {t:'WCMI', name:'WCM International Equity ETF',            ir90: 22,ir10: 16,ir90_3mo:  0,ir10_3mo: -8},
-  {t:'FEP',  name:'Europe AlphaDEX Fund',                    ir90: 22,ir10: 16,ir90_3mo:  0,ir10_3mo: -8},
-  {t:'FEUZ', name:'Eurozone AlphaDEX ETF',                   ir90: 18,ir10: 12,ir90_3mo: -4,ir10_3mo:-12},
-  {t:'FGM',  name:'Germany AlphaDEX Fund',                   ir90: 16,ir10: 10,ir90_3mo: -6,ir10_3mo:-13},
-  {t:'FAB',  name:'Multi-Cap Value AlphaDEX Fund',           ir90: 14,ir10:  8,ir90_3mo: -8,ir10_3mo:-15},
-  {t:'FKU',  name:'United Kingdom AlphaDEX Fund',            ir90: 12,ir10:  6,ir90_3mo:-10,ir10_3mo:-17},
-  {t:'FSZ',  name:'Switzerland AlphaDEX Fund',               ir90: 10,ir10:  4,ir90_3mo:-12,ir10_3mo:-18},
-  {t:'FTA',  name:'Large Cap Value AlphaDEX Fund',           ir90:  8,ir10:  2,ir90_3mo:-14,ir10_3mo:-20},
-  {t:'FNK',  name:'Mid Cap Value AlphaDEX Fund',             ir90:  5,ir10: -1,ir90_3mo:-17,ir10_3mo:-23},
-  {t:'BUFQ', name:'Laddered Nasdaq Buffer ETF',              ir90: -5,ir10: -9,ir90_3mo:-25,ir10_3mo:-30},
-  {t:'FTLS', name:'Long/Short Equity ETF',                   ir90: -8,ir10:-12,ir90_3mo:-28,ir10_3mo:-34},
-  {t:'FEX',  name:'Large Cap Core AlphaDEX Fund',            ir90: -8,ir10:-12,ir90_3mo:-28,ir10_3mo:-34},
-  {t:'FTHI', name:'BuyWrite Income ETF',                     ir90:-10,ir10:-14,ir90_3mo:-30,ir10_3mo:-36},
-  {t:'FNX',  name:'Mid Cap Core AlphaDEX Fund',              ir90:-12,ir10:-16,ir90_3mo:-32,ir10_3mo:-38},
-  {t:'FTQI', name:'Nasdaq BuyWrite Income ETF',              ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-40},
-  {t:'FAD',  name:'Multi Cap Growth AlphaDEX Fund',          ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-40},
-  {t:'FYX',  name:'Small Cap Core AlphaDEX Fund',            ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-40},
-  {t:'AFMC', name:'Active Factor Mid Cap ETF',               ir90:-18,ir10:-22,ir90_3mo:-38,ir10_3mo:-44},
-  {t:'FTKI', name:'Small Cap BuyWrite Income ETF',           ir90:-20,ir10:-24,ir90_3mo:-40,ir10_3mo:-46},
-  {t:'FTC',  name:'Large Cap Growth AlphaDEX Fund',          ir90:-20,ir10:-24,ir90_3mo:-40,ir10_3mo:-46},
-  {t:'FYT',  name:'Small Cap Value AlphaDEX Fund',           ir90:-22,ir10:-26,ir90_3mo:-42,ir10_3mo:-48},
-  {t:'FNY',  name:'Mid Cap Growth AlphaDEX Fund',            ir90:-25,ir10:-28,ir90_3mo:-45,ir10_3mo:-52},
-  {t:'FYC',  name:'Small Cap Growth AlphaDEX Fund',          ir90:-28,ir10:-32,ir90_3mo:-48,ir10_3mo:-55},
-  {t:'FXD',  name:'Consumer Discretionary AlphaDEX Fund',    ir90:-38,ir10:-42,ir90_3mo:-58,ir10_3mo:-65}
+  ...MOCK.rows('IGLD FLN FEM FEMS NFTY FCA FPA FJP WCMW EMOT FDNI FDT FDTS WCMI FEP FEUZ FGM FAB FKU FSZ FTA FNK BUFQ FTLS FEX FTHI FNX FTQI FAD FYX AFMC FTKI FTC FYT FNY FYC FXD')
 ];
 
 // Combine — WITH first so dedup keeps WITH entry if ticker appears in both

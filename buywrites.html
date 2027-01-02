@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 :root {
   --bg:        #08111e;
@@ -288,73 +290,38 @@ function hexRgba(hex,a){ const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slic
    BW LIST DATA
 ═══════════════════════════════════════════════════════════════ */
 const BW_DATA = [
-  {symbol:'RYLD',name:'Russell 2000 Covered Call Index',               ir_90:88, ir_10:72 },
-  {symbol:'IWMW',name:'iShares Russell 2000 BuyWrite ETF',             ir_90:82, ir_10:68 },
-  {symbol:'FTKI',name:'First Trust Small Cap BuyWrite Income ETF',     ir_90:75, ir_10:61 },
-  {symbol:'PHDG',name:'Invesco S&P 500 Downside Hedged ETF',           ir_90:62, ir_10:55 },
-  {symbol:'PBP', name:'Invesco S&P 500 Index BuyWrite ETF',            ir_90:55, ir_10:48 },
-  {symbol:'FTHI',name:'First Trust BuyWrite Income ETF',               ir_90:48, ir_10:42 },
-  {symbol:'XYLD',name:'S&P 500 Covered Call ETF',                      ir_90:42, ir_10:35 },
-  {symbol:'IVVW',name:'iShares S&P 500 BuyWrite ETF',                  ir_90:38, ir_10:30 },
-  {symbol:'QYLD',name:'Nasdaq Covered Call ETF',                       ir_90:28, ir_10:22 },
-  {symbol:'FTQI',name:'First Trust Nasdaq BuyWrite Income ETF',        ir_90:22, ir_10:15 },
-  {symbol:'BUFQ',name:'FT Vest Laddered Nasdaq Buffer ETF',            ir_90:15, ir_10:10 },
-  {symbol:'DJIA',name:'Global X Dow 30 Covered Call ETF',               ir_90: 8, ir_10: 5 },
-  {symbol:'TLTW',name:'iShares 20+ Yr Treasury BuyWrite ETF',          ir_90:-5, ir_10:-8 },
-  {symbol:'LQD', name:'LQD BuyWrite Index',                            ir_90:-12,ir_10:-18},
-  {symbol:'BXHB',name:'HYG BuyWrite Index',                            ir_90:-18,ir_10:-22},
-  {symbol:'HYGW',name:'iShares High Yield Corp BuyWrite ETF',          ir_90:-24,ir_10:-28},
-  {symbol:'BCCC',name:'Global X Bitcoin Covered Call ETF',              ir_90:-38,ir_10:-42},
-  {symbol:'IGLD',name:'FT Vest Gold Strategy Target Income ETF',       ir_90:-45,ir_10:-48},
-  {symbol:'XLCI',name:'State Street Comm Services SPDR Prem Inc ETF',  ir_90:-52,ir_10:-55},
-  {symbol:'XLYI',name:'State Street Cons Discr SPDR Prem Inc ETF',     ir_90:-58,ir_10:-62},
-  {symbol:'XLSI',name:'State Street Cons Staples SPDR Prem Inc ETF',   ir_90:-68,ir_10:-72},
-  {symbol:'XLEI',name:'State Street Energy SPDR Premium Income ETF',   ir_90:-72,ir_10:-75},
-  {symbol:'XLFI',name:'State Street Financial SPDR Prem Inc ETF',      ir_90:-78,ir_10:-80},
-  {symbol:'XLVI',name:'State Street Health Care SPDR Prem Inc ETF',    ir_90:-82,ir_10:-85},
-  {symbol:'XLII',name:'State Street Industrial SPDR Prem Inc ETF',     ir_90:-85,ir_10:-88},
-  {symbol:'XLBI',name:'State Street Materials SPDR Prem Inc ETF',      ir_90:-88,ir_10:-90},
-  {symbol:'XLRI',name:'State Street Real Estate SPDR Prem Inc ETF',    ir_90:-92,ir_10:-88},
-  {symbol:'XLKI',name:'State Street Technology SPDR Prem Inc ETF',     ir_90:-95,ir_10:-92},
-  {symbol:'XLUI',name:'State Street Utilities SPDR Prem Inc ETF',      ir_90:-98,ir_10:-95},
+  ...MOCK.rows('RYLD IWMW FTKI PHDG PBP FTHI XYLD IVVW QYLD FTQI BUFQ DJIA TLTW LQD BXHB HYGW BCCC IGLD XLCI XLYI XLSI XLEI XLFI XLVI XLII XLBI XLRI XLKI XLUI'),
 ];
 
 /* ═══════════════════════════════════════════════════════════════
-   MATCHUP CHART DATA — 30 trading days ending Apr 24 2026
+   MATCHUP CHART DATA — last 30 trading days
    Bars = underlying zone | Line = buy/write zone
-   BW ETFs lag 1-2 zones vs underlying (covered call dampening)
    Zone 1=top (oversold/BUY) · Zone 6=bottom (overbought/SELL)
 ═══════════════════════════════════════════════════════════════ */
-const DATES = [
-  '3/13','3/14','3/17','3/18','3/19','3/20','3/21',
-  '3/24','3/25','3/26','3/27','3/28','3/31',
-  '4/1','4/2','4/3','4/4','4/7','4/8','4/9',
-  '4/10','4/11','4/14','4/15','4/16','4/17','4/18',
-  '4/22','4/23','4/24'
-];
+const DATES = MOCK.dates.slice(-30);
 
-// Russell 2000: small caps crushed from zone 5 → zone 1
-const Z_IWM  = [5,5,5,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1];
-const Z_RYLD = [5,5,5,5,4,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,1,1,1,1,1];
-const Z_IWMW = [5,5,5,5,4,4,4,4,4,4,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,1,1,1,1];
+// Russell 2000
+const Z_IWM = MOCK.z('IWM','a');
+const Z_RYLD = MOCK.z('RYLD','a');
+const Z_IWMW = MOCK.z('IWMW','a');
 
-// S&P 500: large caps zone 4 → zone 2
-const Z_SPX  = [4,4,4,4,4,4,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2];
-const Z_PBP  = [4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2];
-const Z_IVVW = [4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2];
+// S&P 500
+const Z_SPX = MOCK.z('SPX','a');
+const Z_PBP = MOCK.z('PBP','a');
+const Z_IVVW = MOCK.z('IVVW','a');
 
-// Nasdaq 100: zone 4 → zone 3 (tech less beaten up)
-const Z_NDX  = [4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3];
-const Z_QYLD = [4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3];
-const Z_FTQI = [5,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3];
+// Nasdaq 100
+const Z_NDX = MOCK.z('NDX','a');
+const Z_QYLD = MOCK.z('QYLD','a');
+const Z_FTQI = MOCK.z('FTQI','a');
 
-// Bitcoin: volatile zone 3–5 (crypto gyrating, recently neutral)
-const Z_CBTX = [3,3,4,4,3,4,4,4,5,5,4,4,4,5,5,5,5,4,4,5,5,5,5,5,4,4,4,5,5,4];
-const Z_BCCC = [3,4,4,4,4,4,4,4,5,5,5,4,4,4,5,5,5,5,4,5,5,5,5,5,5,4,4,4,5,5];
+// Bitcoin
+const Z_CBTX = MOCK.z('CBTX','a');
+const Z_BCCC = MOCK.z('BCCC','a');
 
-// Gold: strong run from zone 4 → zone 6 (GLD overbought)
-const Z_GLD  = [4,4,4,4,4,4,3,4,4,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6];
-const Z_IGLD = [4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6];
+// Gold
+const Z_GLD = MOCK.z('GLD','a');
+const Z_IGLD = MOCK.z('IGLD','a');
 
 /* ═══════════════════════════════════════════════════════════════
    CHART FACTORY
@@ -365,8 +332,8 @@ function makeMatchupChart(id, barZones, lineZones) {
   const ctx = document.getElementById(id).getContext('2d');
 
   // Z1 at bottom, Z6 at top. Bars start at neutral (zonechart.js).
-  const barBg     = barZones.map(v => hexRgba(ZONE_COLORS[v], 0.72));
-  const barBorder = barZones.map(v => ZONE_COLORS[v]);
+  const barBg     = barZones.map(v => hexRgba(ZONE_COLORS[Math.round(v)], 0.72));
+  const barBorder = barZones.map(v => ZONE_COLORS[Math.round(v)]);
 
   new Chart(ctx, {
     type: 'bar',
@@ -424,7 +391,7 @@ function makeMatchupChart(id, barZones, lineZones) {
             callback: v => (v >= 1 && v <= 6) ? `Z${v}` : '',
             color: ctx => {
               const v = ctx.tick.value;
-              return (v >= 1 && v <= 6) ? ZONE_COLORS[v] : 'transparent';
+              return (v >= 1 && v <= 6) ? ZONE_COLORS[Math.round(v)] : 'transparent';
             },
             font: { family:"'Courier New',monospace", size:9 },
             padding: 4

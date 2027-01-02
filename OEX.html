@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 :root {
   --bg:#08111e; --panel:#0d1829; --panel-alt:#0a1420;
@@ -164,22 +166,22 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;ov
       <h1 class="histo-title">S&amp;P 100 Index (OEX) — 90-Day Implied Risk Histogram</h1>
       <div class="histo-desc">The S&amp;P 100 Index is a capitalization-weighted index of 100 large-cap U.S. stocks drawn from the S&amp;P 500, with options trading on the Chicago Board Options Exchange as American-exercise, cash-settled contracts.</div>
       <div class="histo-range-label">Expected 90-Day Trading Range</div>
-      <div class="histo-range-values"><span class="r-low">$140</span><span class="r-sep">—</span><span class="r-high">$215</span></div>
+      <div class="histo-range-values"><span class="r-low" data-mock="OEX low"></span><span class="r-sep">—</span><span class="r-high" data-mock="OEX high"></span></div>
       <div class="histo-svg-box">
         <svg id="mainHisto" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
       </div>
     </div>
 
-    <div class="daily-status">The S&amp;P 100 Index (OEX) is in <b class="hl">Zone 4</b> with a 90-day Implied Risk (IR) reading of <b class="hl">-6</b> and a 10-day Implied Risk (IR) reading of <b class="hl">-4</b>.</div>
+    <div class="daily-status">The S&amp;P 100 Index (OEX) is in <b class="hl" data-mock="OEX zone90"></b> with a 90-day Implied Risk (IR) reading of <b class="hl" data-mock="OEX ir90"></b> and a 10-day Implied Risk (IR) reading of <b class="hl" data-mock="OEX ir10"></b>.</div>
 
     <div class="comment-box">
-      <div class="comment-date">Posted May 3, 2026</div>
-      <div class="comment-text">The S&amp;P 100 Index (OEX) sits in Zone 4 at −6, just slightly above 90-day neutral. The index reads −4 on a 10-day basis. Energy components ExxonMobil (XOM) and Chevron (CVX) are pushing deeper into overbought territory, both anchored in Zone 6. Technology leaders Apple (AAPL) and Tesla (TSLA) remain in Zone 1, anchoring the index's reversion-to-mean opportunity at the other extreme.</div>
+      <div class="comment-date">Posted December 31, 2026</div>
+      <div class="comment-text">The S&amp;P 100 Index (OEX) is overbought, but not stretched. It reads <span data-mock="OEX ir90"></span> over 90 days and <span data-mock="OEX ir10"></span> over 10 days, both in <span data-mock="OEX zone90"></span>. Technology is pulling it up, with Nvidia (NVDA) at <span data-mock="NVDA ir90"></span> in Zone 6 and Apple (AAPL) at <span data-mock="AAPL ir90"></span> in Zone 5. Exxon Mobil (XOM), at <span data-mock="XOM ir90"></span>, is stronger still. Drug stocks are on the other side, with AbbVie (ABBV) at <span data-mock="ABBV ir90"></span> and Eli Lilly (LLY) at <span data-mock="LLY ir90"></span>, both in Zone 1.</div>
     </div>
 
     <div class="stats-row">
-      <span><span class="stat-label">Close:</span>$182.40</span>
-      <span><span class="stat-label">Implied Volatility:</span>12.8%</span>
+      <span><span class="stat-label">Close:</span><span data-mock="OEX close"></span></span>
+      <span><span class="stat-label">Implied Volatility:</span><span data-mock="OEX iv"></span></span>
     </div>
 
     <div class="section-heading">Market Data</div>
@@ -229,113 +231,10 @@ function trunc(s,n){return s.length>n?s.slice(0,n)+'…':s;}
 
 const MEMBERS=[
   // Zone 1 — extreme oversold
-  {sym:'NVDA',name:'NVIDIA Corp',          ir90:+88,ir10:+82,mo3:-45},
-  {sym:'AMD', name:'Advanced Micro Dev',   ir90:+82,ir10:+76,mo3:-40},
-  {sym:'INTC',name:'Intel Corp',           ir90:+78,ir10:+72,mo3:-35},
-  {sym:'UNH', name:'UnitedHealth Group',   ir90:+74,ir10:+68,mo3:-30},
-  {sym:'BA',  name:'Boeing Co',            ir90:+72,ir10:+66,mo3:-28},
-  {sym:'ZOM', name:'Zomedica Corp',        ir90:+70,ir10:+64,mo3:-25},
-  {sym:'TSLA',name:'Tesla Inc',            ir90:+68,ir10:+62,mo3:-22},
-  {sym:'UBER',name:'Uber Technologies',    ir90:+67,ir10:+61,mo3:-20},
-  // Zone 2 — oversold
-  {sym:'PLTR',name:'Palantir Technologies',ir90:+62,ir10:+56,mo3:-18},
-  {sym:'CRM', name:'Salesforce Inc',       ir90:+58,ir10:+52,mo3:-15},
-  {sym:'QCOM',name:'Qualcomm Inc',         ir90:+54,ir10:+48,mo3:-12},
-  {sym:'SBUX',name:'Starbucks Corp',       ir90:+50,ir10:+44,mo3: -8},
-  {sym:'DIS', name:'Walt Disney Co',       ir90:+48,ir10:+42,mo3: -6},
-  {sym:'NFLX',name:'Netflix Inc',          ir90:+46,ir10:+40,mo3: -4},
-  {sym:'PYPL',name:'PayPal Holdings',      ir90:+44,ir10:+38,mo3: -2},
-  {sym:'GM',  name:'General Motors',       ir90:+42,ir10:+36,mo3:  0},
-  {sym:'BMY', name:'Bristol-Myers Squibb', ir90:+40,ir10:+35,mo3: +2},
-  {sym:'PFE', name:'Pfizer Inc',           ir90:+38,ir10:+33,mo3: +4},
-  {sym:'NKE', name:'Nike Inc',             ir90:+36,ir10:+31,mo3: +6},
-  {sym:'TGT', name:'Target Corp',          ir90:+36,ir10:+30,mo3: +8},
-  {sym:'T',   name:'AT&T Inc',             ir90:+34,ir10:+28,mo3:+10},
-  {sym:'GILD',name:'Gilead Sciences',      ir90:+34,ir10:+28,mo3:+10},
-  {sym:'CVS', name:'CVS Health',           ir90:+34,ir10:+27,mo3:+12},
-  {sym:'USB', name:'US Bancorp',           ir90:+34,ir10:+27,mo3:+12},
-  {sym:'MDT', name:'Medtronic PLC',        ir90:+34,ir10:+26,mo3:+14},
-  // Zone 3 — slightly oversold
-  {sym:'CMCSA',name:'Comcast Corp',        ir90:+28,ir10:+22,mo3:+16},
-  {sym:'NOW', name:'ServiceNow Inc',       ir90:+26,ir10:+20,mo3:+18},
-  {sym:'ADBE',name:'Adobe Inc',            ir90:+24,ir10:+18,mo3:+20},
-  {sym:'AVGO',name:'Broadcom Inc',         ir90:+22,ir10:+16,mo3:+22},
-  {sym:'ABBV',name:'AbbVie Inc',           ir90:+20,ir10:+14,mo3:+24},
-  {sym:'IBM', name:'IBM Corp',             ir90:+20,ir10:+14,mo3:+24},
-  {sym:'MMM', name:'3M Co',               ir90:+18,ir10:+12,mo3:+26},
-  {sym:'GE',  name:'GE Aerospace',         ir90:+18,ir10:+12,mo3:+26},
-  {sym:'NEE', name:'NextEra Energy',       ir90:+16,ir10:+10,mo3:+28},
-  {sym:'INTU',name:'Intuit Inc',           ir90:+16,ir10:+10,mo3:+28},
-  {sym:'SO',  name:'Southern Co',          ir90:+14,ir10: +8,mo3:+30},
-  {sym:'DUK', name:'Duke Energy',          ir90:+14,ir10: +8,mo3:+30},
-  {sym:'C',   name:'Citigroup Inc',        ir90:+12,ir10: +6,mo3:+32},
-  {sym:'ABT', name:'Abbott Laboratories',  ir90:+12,ir10: +6,mo3:+32},
-  {sym:'TXN', name:'Texas Instruments',    ir90:+10,ir10: +4,mo3:+34},
-  {sym:'DE',  name:'Deere & Co',           ir90:+10,ir10: +4,mo3:+34},
-  {sym:'CSCO',name:'Cisco Systems',        ir90: +8,ir10: +2,mo3:+36},
-  {sym:'RTX', name:'RTX Corp',             ir90: +8,ir10: +2,mo3:+36},
-  {sym:'SCHW',name:'Charles Schwab',       ir90: +8,ir10: +2,mo3:+36},
-  {sym:'UPS', name:'United Parcel Svc',    ir90: +8,ir10: +2,mo3:+37},
-  {sym:'BAC', name:'Bank of America',      ir90: +6,ir10: +1,mo3:+38},
-  {sym:'AMGN',name:'Amgen Inc',            ir90: +6,ir10: +1,mo3:+38},
-  {sym:'CAT', name:'Caterpillar Inc',      ir90: +6,ir10: +1,mo3:+38},
-  {sym:'TMO', name:'Thermo Fisher Sci',    ir90: +4,ir10: +1,mo3:+40},
-  {sym:'ACN', name:'Accenture PLC',        ir90: +4,ir10: +1,mo3:+40},
-  {sym:'DHR', name:'Danaher Corp',         ir90: +4,ir10: +1,mo3:+40},
-  {sym:'SMUS',name:'SMUS Security',        ir90: +2,ir10: +1,mo3:+42},
-  {sym:'BK',  name:'Bank of New York',     ir90: +2,ir10: +1,mo3:+42},
-  {sym:'EMR', name:'Emerson Electric',     ir90: +2,ir10: +1,mo3:+42},
+  ...MOCK.rows('NVDA AMD INTC UNH BA TSLA UBER PLTR CRM QCOM SBUX DIS NFLX PYPL GM BMY PFE NKE TGT T GILD CVS USB MDT CMCSA NOW ADBE AVGO ABBV IBM MMM GE NEE INTU SO DUK C ABT TXN DE CSCO RTX SCHW UPS BAC AMGN CAT TMO ACN DHR BK EMR'),
   // Zone 4 — slightly overbought (OEX white symbol here)
-  {sym:'OEX', name:'S&P 100 Index',        ir90: -6,ir10: -4,mo3:+18,isIndex:true},
-  {sym:'BKNG',name:'Booking Holdings',     ir90: -2,ir10: -1,mo3:+44},
-  {sym:'LIN', name:'Linde PLC',            ir90: -2,ir10: -1,mo3:+44},
-  {sym:'MDLZ',name:'Mondelez Intl',        ir90: -2,ir10: -1,mo3:+44},
-  {sym:'GD',  name:'General Dynamics',     ir90: -4,ir10: -2,mo3:+45},
-  {sym:'GOOGL',name:'Alphabet Inc Cl A',   ir90: -4,ir10: -2,mo3:+45},
-  {sym:'GOOG',name:'Alphabet Inc Cl C',    ir90: -4,ir10: -2,mo3:+45},
-  {sym:'ISRG',name:'Intuitive Surgical',   ir90: -6,ir10: -4,mo3:+46},
-  {sym:'MRK', name:'Merck & Co',           ir90: -8,ir10: -6,mo3:+48},
-  {sym:'MO',  name:'Altria Group',         ir90: -8,ir10: -6,mo3:+48},
-  {sym:'MCD', name:"McDonald's Corp",      ir90:-10,ir10: -8,mo3:+50},
-  {sym:'PEP', name:'PepsiCo Inc',          ir90:-10,ir10: -8,mo3:+50},
-  {sym:'KO',  name:'Coca-Cola Co',         ir90:-10,ir10: -8,mo3:+50},
-  {sym:'HON', name:'Honeywell Intl',       ir90:-12,ir10:-10,mo3:+52},
-  {sym:'PG',  name:'Procter & Gamble',     ir90:-12,ir10:-10,mo3:+52},
-  {sym:'CL',  name:'Colgate-Palmolive',    ir90:-14,ir10:-12,mo3:+54},
-  {sym:'PM',  name:'Philip Morris Intl',   ir90:-14,ir10:-12,mo3:+54},
-  {sym:'LMT', name:'Lockheed Martin',      ir90:-16,ir10:-14,mo3:+55},
-  {sym:'ORCL',name:'Oracle Corp',          ir90:-16,ir10:-14,mo3:+55},
-  {sym:'AXP', name:'American Express',     ir90:-18,ir10:-16,mo3:+56},
-  {sym:'JNJ', name:'Johnson & Johnson',    ir90:-20,ir10:-18,mo3:+57},
-  {sym:'HD',  name:'Home Depot',           ir90:-20,ir10:-18,mo3:+57},
-  {sym:'LOW', name:"Lowe's Cos",           ir90:-22,ir10:-20,mo3:+58},
-  {sym:'UNP', name:'Union Pacific',        ir90:-22,ir10:-20,mo3:+58},
-  {sym:'AAPL',name:'Apple Inc',            ir90:-24,ir10:-22,mo3:+59},
-  {sym:'MSFT',name:'Microsoft Corp',       ir90:-24,ir10:-22,mo3:+59},
-  {sym:'WFC', name:'Wells Fargo',          ir90:-26,ir10:-24,mo3:+60},
-  {sym:'COF', name:'Capital One Finl',     ir90:-26,ir10:-24,mo3:+60},
-  {sym:'SPG', name:'Simon Property Grp',   ir90:-28,ir10:-26,mo3:+61},
-  {sym:'AMT', name:'American Tower',       ir90:-28,ir10:-26,mo3:+61},
-  {sym:'AIG', name:'American Intl Grp',    ir90:-30,ir10:-28,mo3:+62},
-  {sym:'MET', name:'MetLife Inc',          ir90:-30,ir10:-28,mo3:+62},
-  {sym:'USD', name:'USD Security',         ir90:-32,ir10:-30,mo3:+63},
-  // Zone 5 — overbought
-  {sym:'META',name:'Meta Platforms',       ir90:-38,ir10:-35,mo3:+65},
-  {sym:'COP', name:'ConocoPhillips',       ir90:-40,ir10:-38,mo3:+66},
-  {sym:'WMT', name:'Walmart Inc',          ir90:-42,ir10:-40,mo3:+67},
-  {sym:'COST',name:'Costco Wholesale',     ir90:-44,ir10:-42,mo3:+68},
-  {sym:'MA',  name:'Mastercard Inc',       ir90:-45,ir10:-43,mo3:+68},
-  {sym:'BRKB',name:'Berkshire Hathaway B', ir90:-46,ir10:-44,mo3:+69},
-  {sym:'MS',  name:'Morgan Stanley',       ir90:-48,ir10:-46,mo3:+70},
-  {sym:'V',   name:'Visa Inc',             ir90:-50,ir10:-48,mo3:+71},
-  {sym:'FDX', name:'FedEx Corp',           ir90:-52,ir10:-50,mo3:+72},
-  {sym:'BLK', name:'BlackRock Inc',        ir90:-54,ir10:-52,mo3:+73},
-  {sym:'AMZN',name:'Amazon.com Inc',       ir90:-56,ir10:-54,mo3:+74},
-  // Zone 6 — extreme overbought
-  {sym:'GS',  name:'Goldman Sachs',        ir90:-68,ir10:-66,mo3:+78},
-  {sym:'LLY', name:'Eli Lilly & Co',       ir90:-70,ir10:-68,mo3:+79},
-  {sym:'JPM', name:'JPMorgan Chase',       ir90:-72,ir10:-70,mo3:+80},
-  {sym:'CVX', name:'Chevron Corp',         ir90:-75,ir10:-73,mo3:+82},
+  MOCK.row('OEX',{isIndex:true}),
+  ...MOCK.rows('BKNG LIN MDLZ GD GOOGL GOOG ISRG MRK MO MCD PEP KO HON PG CL PM LMT ORCL AXP JNJ HD LOW UNP AAPL MSFT WFC COF SPG AMT AIG MET META COP WMT COST MA BRKB MS V FDX BLK AMZN GS LLY JPM CVX'),
 ];
 
 (function(){const ir=-6;const b=document.getElementById('alert-badge');if(Math.abs(ir)>=67){b.textContent=ir>0?'⚡ Trading Alert — Buy Zone':'⚡ Trading Alert — Sell Zone';b.className='alert-badge '+(ir>0?'alert-buy':'alert-sell');}})();
@@ -346,7 +245,7 @@ function handleLHSort(f){if(lhSortField===f)lhSortDir*=-1;else{lhSortField=f;lhS
 function filterLH(v){lhFilter=v.toLowerCase();renderLH();}
 
 function renderLH(){
-  const irF=lhPeriod==='90'?'ir90':'ir10',sF=lhSortField==='ir'?irF:'mo3';
+  const irF=lhPeriod==='90'?'ir90':'ir10',moF=lhPeriod==='90'?'mo90':'mo10',sF=lhSortField==='ir'?irF:moF;
   ['ir','3mo'].forEach(f=>{
     const th=document.getElementById(`lh-th-${f}`),arr=document.getElementById(`lh-arr-${f}`);
     const on=(f==='ir'&&lhSortField==='ir')||(f==='3mo'&&lhSortField==='3mo');
@@ -357,7 +256,7 @@ function renderLH(){
   const data=[...MEMBERS].filter(m=>!lhFilter||m.sym.toLowerCase().includes(lhFilter)||m.name.toLowerCase().includes(lhFilter)).sort((a,b)=>(b[sF]-a[sF])*lhSortDir);
   document.getElementById('lh-tbody').innerHTML=data.map(m=>{
     const ir=m[irF],z=irToZone(ir),ts=m.isIndex?'style="color:#ffffff;font-weight:bold;"':'';
-    return `<tr><td class="lh-tick" ${ts} onclick="navTo('${DEMO_PAGE(m.sym)}','symbolWindow')">${m.sym}</td><td class="lh-name">${trunc(m.name,14)}</td><td class="lh-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="lh-zn">${zoneBadge(z)}</td><td class="lh-3mo"><span class="${irCls(m.mo3)}">${irFmt(m.mo3)}</span></td></tr>`;
+    return `<tr><td class="lh-tick" ${ts} onclick="navTo('${DEMO_PAGE(m.sym)}','symbolWindow')">${m.sym}</td><td class="lh-name">${trunc(m.name,14)}</td><td class="lh-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="lh-zn">${zoneBadge(z)}</td><td class="lh-3mo"><span class="${irCls(m[moF])}">${irFmt(m[moF])}</span></td></tr>`;
   }).join('');
 }
 
@@ -407,9 +306,9 @@ function buildHistogram(){
   const ranges=['+99 to +67','+66 to +34','+33 to +1','−1 to −33','−34 to −66','−67 to −99'];
   for(let zi=0;zi<6;zi++){const cx=BX+zi*ZW+ZW/2;s+=`<text x="${cx}" y="${BY+18}" text-anchor="middle" font-family="Courier New,monospace" font-size="8.5" fill="rgba(255,255,255,0.48)">${ranges[zi]}</text><text x="${cx}" y="${BY+31}" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="10.5" font-weight="bold" fill="${ZCL[zi]}">Zone ${zi+1}</text>`;}
   // Trading range values — row below Zone bold labels, left=low green, right=high red
-  s+=`<text x="${BX+6}" y="${BY+47}" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#00cc55">$140</text>`;
-  s+=`<text x="${BX+BW-6}" y="${BY+47}" text-anchor="end" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#e83535">$215</text>`;
-  s+=`<text x="${BX+BW/2}" y="${BY+47}" text-anchor="middle" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#cfe6ff">$178</text>`;
+  s+=`<text x="${BX+6}" y="${BY+47}" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#00cc55">${MOCK.usd(MOCK.get('OEX').low)}</text>`;
+  s+=`<text x="${BX+BW-6}" y="${BY+47}" text-anchor="end" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#e83535">${MOCK.usd(MOCK.get('OEX').high)}</text>`;
+  s+=`<text x="${BX+BW/2}" y="${BY+47}" text-anchor="middle" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#cfe6ff">${MOCK.usd((MOCK.get('OEX').low+MOCK.get('OEX').high)/2)}</text>`;
   s+=`<text x="${BX+4}" y="${H-5}" font-family="Trebuchet MS,sans-serif" font-size="7.5" fill="rgba(0,212,160,0.40)">← Weak / Oversold</text>`;
   s+=`<text x="${BX+BW-4}" y="${H-5}" text-anchor="end" font-family="Trebuchet MS,sans-serif" font-size="7.5" fill="rgba(232,53,53,0.40)">Overbought / Strong →</text>`;
   svg.innerHTML=s;
@@ -418,13 +317,12 @@ function buildHistogram(){
   svg.addEventListener('mouseleave',()=>{tip.style.display='none';});
 }
 
-function genDates30(){const d=[];let cur=new Date(),n=0;while(n<30){if(cur.getDay()!==0&&cur.getDay()!==6){d.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}cur.setDate(cur.getDate()-1);}return d;}
-const DATES30=genDates30();
+const DATES30=MOCK.dates.slice(-30);
 Chart.defaults.color='#5a7a9a';Chart.defaults.borderColor='rgba(255,255,255,0.06)';
 
 function buildZoneChart(id,z90,z10){
   const ctx=document.getElementById(id);if(!ctx)return;
-  new Chart(ctx,{type:'bar',data:{labels:DATES30,datasets:[{type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[z-1]+'99'),borderColor:z90.map(z=>ZCL[z-1]),borderWidth:1,order:2},{type:'line',label:'10-Day Zone',data:z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2.5,pointHoverRadius:4,borderWidth:1.8,fill:false,tension:0.3,order:1}]},
+  new Chart(ctx,{type:'bar',data:{labels:DATES30,datasets:[{type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[Math.round(z)-1]+'99'),borderColor:z90.map(z=>ZCL[Math.round(z)-1]),borderWidth:1,order:2},{type:'line',label:'10-Day Zone',data:z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2.5,pointHoverRadius:4,borderWidth:1.8,fill:false,tension:0.3,order:1}]},
   options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:2,right:4,top:4,bottom:2}},plugins:{legend:{display:true,position:'top',labels:{color:'#5a7a9a',font:{family:"'Courier New',monospace",size:9},boxWidth:12,padding:8}}},
   scales:{y:{min:0.3,max:6.5,title:{display:true,text:'Zone',color:'#5a7a9a',font:{family:"'Courier New',monospace",size:9},padding:{bottom:4}},ticks:{stepSize:1,callback:v=>(v>=1&&v<=6)?String(Math.round(v)):'',color:c=>{const v=Math.round(c.tick.value);return(v>=1&&v<=6)?ZCL[v-1]:'#5a7a9a';},font:{family:"'Courier New',monospace",size:9},padding:3},grid:{color:ctx=>(ctx.tick.value===3||ctx.tick.value===4)?'rgba(255,255,255,0.12)':'rgba(255,255,255,0.05)',lineWidth:ctx=>(ctx.tick.value===3||ctx.tick.value===4)?1.2:0.6},border:{color:'#243c58'}},x:{ticks:{maxRotation:45,autoSkip:true,maxTicksLimit:10,color:'#5a7a9a',font:{family:"'Courier New',monospace",size:8}},grid:{color:'rgba(255,255,255,0.03)'},border:{color:'#243c58'}}}}});
 }
@@ -436,14 +334,14 @@ function buildPriceChart(id,prices,means){
   scales:{y:{ticks:{color:'#5a7a9a',font:{family:"'Courier New',monospace",size:9}},grid:{color:'rgba(255,255,255,0.05)'},border:{color:'#243c58'}},x:{ticks:{maxRotation:45,autoSkip:true,maxTicksLimit:10,color:'#5a7a9a',font:{family:"'Courier New',monospace",size:8}},grid:{color:'rgba(255,255,255,0.03)'},border:{color:'#243c58'}}}}});
 }
 
-const OEX_Z90=[3,3,3,4,4,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4];
-const OEX_Z10=[3,4,4,3,3,4,4,5,4,4,3,4,4,4,5,4,4,4,3,4,4,5,4,4,4,4,3,4,4,4];
-const OEX_PRICES=[174.2,175.1,173.8,176.4,177.2,175.9,178.3,179.1,177.8,180.2,178.6,181.0,179.4,182.1,180.5,183.2,181.7,184.0,182.3,183.8,181.9,183.4,182.0,184.2,183.1,182.6,184.5,183.2,182.7,182.4];
-const OEX_MEANS=[172.0,172.2,172.4,172.6,172.8,173.0,173.2,173.4,173.6,173.8,174.0,174.2,174.4,174.6,174.8,175.0,175.2,175.4,175.6,175.8,176.0,176.1,176.2,176.2,176.3,176.2,176.3,176.2,176.2,176.2];
-const XEO_Z90=[3,3,3,3,4,4,4,4,4,4,4,4,4,5,4,4,4,4,4,5,5,5,4,4,4,4,5,5,4,5];
-const XEO_Z10=[3,3,4,4,3,4,4,5,5,4,4,5,5,5,4,4,5,5,4,5,5,4,4,4,5,5,4,5,5,5];
-const XEO_PRICES=[171.0,172.0,170.8,173.2,174.0,172.7,175.1,175.9,174.6,177.0,175.4,177.8,176.2,178.9,177.3,179.0,178.4,181.0,179.1,180.6,179.7,180.2,178.8,181.0,179.9,179.4,181.3,179.9,179.3,178.2];
-const XEO_MEANS=[168.5,168.7,168.9,169.1,169.3,169.5,169.7,169.9,170.1,170.3,170.5,170.7,170.9,171.1,171.3,171.5,171.7,171.9,172.0,172.1,172.2,172.3,172.4,172.4,172.5,172.4,172.5,172.4,172.4,172.5];
+const OEX_Z90=MOCK.z('OEX','a');
+const OEX_Z10=MOCK.z('OEX','b');
+const OEX_PRICES=MOCK.last('OEX','p',30);
+const OEX_MEANS=MOCK.last('OEX','m',30);
+const XEO_Z90=MOCK.z('XEO','a');
+const XEO_Z10=MOCK.z('XEO','b');
+const XEO_PRICES=MOCK.last('XEO','p',30);
+const XEO_MEANS=MOCK.last('XEO','m',30);
 
 renderLH();buildHistogram();
 buildZoneChart('chart-oex-zone',OEX_Z90,OEX_Z10);buildPriceChart('chart-oex-price',OEX_PRICES,OEX_MEANS);

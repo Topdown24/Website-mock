@@ -101,6 +101,8 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;
 .scroll-table::-webkit-scrollbar-thumb{background:#243c58;border-radius:2px}
 </style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -185,25 +187,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;
 // ============================================================
 //  SEEDED RNG
 // ============================================================
-function mkRng(seed) {
-  let s = (seed ^ 0xdeadbeef) >>> 0;
-  return () => {
-    s = Math.imul(s ^ (s >>> 16), 0x45d9f3b) >>> 0;
-    s = Math.imul(s ^ (s >>> 16), 0x45d9f3b) >>> 0;
-    return s / 4294967296;
-  };
-}
-function strHash(str) {
-  let h = 5381;
-  for (let i = 0; i < str.length; i++) h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
-  return h;
-}
-function genIR(sym, salt) {
-  const r = mkRng(strHash(sym + (salt || '')));
-  r(); r(); // warm up
-  const v = (r() + r() + r() + r()) / 4; // average → more central distribution
-  return Math.max(-99, Math.min(99, Math.round((v * 2 - 1) * 88)));
-}
 function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 // ============================================================
@@ -226,7 +209,7 @@ const NAMES = {
   KXI:'Global Consumer Staples ETF', VEGI:'MSCI Agriculture Producers ETF',
   ERET:'Environmentally Aware RE ETF', TEXN:'Texas Equity ETF',
   SOXX:'Semiconductor ETF', ICF:'Select U.S. REIT ETF',
-  IDRIV:'Self-Driving EV and Tech ETF', IBAT:'Energy Storage & Materials ETF',
+  IDRV:'Self-Driving EV and Tech ETF', IBAT:'Energy Storage & Materials ETF',
   IBLC:'Blockchain and Tech ETF', ARTY:'Future AI and Tech ETF',
   IHAK:'Cybersecurity and Tech ETF', IDNA:'Genomics Immunology Healthcare ETF',
   ICOP:'Copper and Metals Mining ETF', ILIT:'Lithium Miners and Producers ETF',
@@ -266,7 +249,7 @@ const NAMES = {
   SMOG:'Low Carbon Energy ETF', REMX:'Rare Earth & Strategic Metals ETF',
   MOO:'Agribusiness ETF', CRAK:'Oil Refiners ETF',
   GDXJ:'Junior Gold Miners ETF', RTH:'Retail ETF',
-  SDMHX:'Fabless Semiconductor ETF', SMH:'Semiconductor ETF',
+  SMHX:'Fabless Semiconductor ETF', SMH:'Semiconductor ETF',
   PPH:'Pharmaceutical ETF', NODE:'Onchain Economy ETF',
   IBOT:'Robotics ETF', EVX:'Environmental Services ETF',
   DAPP:'Digital Transformation ETF', BBH:'Biotech ETF',
@@ -327,11 +310,11 @@ const NAMES = {
 // ============================================================
 const GRPS = {
   ish_us: ['IYH','IYG','IYC','ITA','ITB','IHI','IYR','IYE','IYU','IAI','IYT','IAK','IEO','IYM','IAT','IHF','IEZ','IDGT'],
-  ish:    ['USRT','REZ','REM','IBB','KXI','VEGI','ERET','TEXN','SOXX','ICF','IDRIV','IBAT','IBLC','ARTY','IHAK','IDNA','ICOP','ILIT'],
+  ish:    ['USRT','REZ','REM','IBB','KXI','VEGI','ERET','TEXN','SOXX','ICF','IDRV','IBAT','IBLC','ARTY','IHAK','IDNA','ICOP','ILIT'],
   ss_sel: ['XLC','XLY','XLP','XLE','XLF','XLV','XLI','XLK','XLB','XLRE','XLU'],
   ss_sp:  ['XTN','XTL','XSW','XSD','XRT','KRE','XPH','XOP','XES','XME','KIE','XHB','XHS','XHE','KCE','XBI','KBE','XAR'],
   gx:     ['COPX','BOTZ','RNRG','HERO','HYDR','AIQ','DTCR','BUG','DRIV','BKCH','FINX','CLOU','SNSR','SOCL','KRMA','MILN','AGNG','GNOM','HEAL','AQWA','CTEC','CHPX','KROP','SHLD','AUAU','LIT','URA','SIL','GOEX','LNGX'],
-  ve:     ['ESPO','BJK','EMET','SLX','SMOG','REMX','MOO','CRAK','GDXJ','RTH','SDMHX','SMH','PPH','NODE','IBOT','EVX','DAPP','BBH','DESK','GDX','HAP','NLR','DIH','RAXX'],
+  ve:     ['ESPO','BJK','EMET','SLX','SMOG','REMX','MOO','CRAK','GDXJ','RTH','SMHX','SMH','PPH','NODE','IBOT','EVX','DAPP','BBH','DESK','GDX','HAP','NLR','DIH','RAXX'],
   inv:    ['PXJ','PJP','PBE','PEJ','PSI','PKB','PXE','FDIQ','KBWP','KBWB','PBJ','LGPT','IBBQ'],
   van:    ['VEA','VWO','VGK','VPL','VOX','VCR','VDC','VDE','VHT','VIS','VGT','VNQ','VPU'],
   dw:     ['PTH','PYZ','PXI','PUI','PEZ','PFI','PTF','PSL','PFT','PIZ','PIE','QQQA','GXDW','DVLU','DVOL','FV','FVC','DALI'],
@@ -351,23 +334,12 @@ const PAIR_DEFS = [
 ];
 
 // ============================================================
-//  GENERATE MOCK DATA
+//  DATA (names and readings from mockdata.js)
 // ============================================================
 const DATA = {};
-Object.keys(NAMES).forEach(sym => {
-  const ir90 = genIR(sym, 'ir90');
-  const ir10 = genIR(sym, 'ir10');
-  const r3a = mkRng(strHash(sym + '3mo90')); r3a(); r3a();
-  const r3b = mkRng(strHash(sym + '3mo10')); r3b(); r3b();
-  DATA[sym] = {
-    sym, name: NAMES[sym],
-    ir_90: ir90, ir_10: ir10,
-    ir_90_3mo: clamp(Math.round(-ir90 * 0.65 + (r3a() - 0.5) * 46), -99, 99),
-    ir_10_3mo: clamp(Math.round(-ir10 * 0.65 + (r3b() - 0.5) * 46), -99, 99),
-  };
-});
+Object.keys(NAMES).forEach(sym => { const r = MOCK.row(sym); if (r) DATA[sym] = r; });
 
-const ALL_SYMS = Object.keys(NAMES);
+const ALL_SYMS = Object.keys(DATA);
 
 // ============================================================
 //  ZONE / SLOT HELPERS

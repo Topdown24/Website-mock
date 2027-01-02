@@ -191,6 +191,7 @@ a:hover{text-decoration:underline;}
 }
 </style>
 <link rel="stylesheet" href="header.css">
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -285,49 +286,8 @@ a:hover{text-decoration:underline;}
 
 <script>
 /* ════════════════════════════════════════════
-   SEEDED RNG — deterministic demo data
-   ════════════════════════════════════════════ */
-function mkRng(seed) {
-  let s = seed >>> 0;
-  return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
-}
-
-/* ════════════════════════════════════════════
-   TICKER POOL (100 representative stocks)
-   ════════════════════════════════════════════ */
-const TPOOL = [
-  ['AAPL','Apple Inc'],['MSFT','Microsoft Corp'],['GOOGL','Alphabet Inc'],['AMZN','Amazon.com'],
-  ['NVDA','NVIDIA Corp'],['META','Meta Platforms'],['TSLA','Tesla Inc'],['JPM','JPMorgan Chase'],
-  ['JNJ','Johnson & Johnson'],['V','Visa Inc'],['PG','Procter & Gamble'],['MA','Mastercard'],
-  ['HD','Home Depot'],['CVX','Chevron Corp'],['MRK','Merck & Co'],['ABBV','AbbVie Inc'],
-  ['LLY','Eli Lilly & Co'],['PFE','Pfizer Inc'],['KO','Coca-Cola Co'],['PEP','PepsiCo Inc'],
-  ['COST','Costco Wholesale'],['TMO','Thermo Fisher'],['DHR','Danaher Corp'],['MCD','McDonald\'s'],
-  ['WMT','Walmart Inc'],['DIS','Walt Disney Co'],['CRM','Salesforce Inc'],['ADBE','Adobe Inc'],
-  ['NFLX','Netflix Inc'],['INTC','Intel Corp'],['AMD','Advanced Micro Devices'],['QCOM','QUALCOMM'],
-  ['TXN','Texas Instruments'],['AVGO','Broadcom Inc'],['MU','Micron Technology'],['AMAT','Applied Materials'],
-  ['GS','Goldman Sachs'],['MS','Morgan Stanley'],['BAC','Bank of America'],['WFC','Wells Fargo'],
-  ['C','Citigroup Inc'],['BLK','BlackRock Inc'],['AXP','American Express'],['USB','US Bancorp'],
-  ['UNH','UnitedHealth Grp'],['CVS','CVS Health Corp'],['CI','Cigna Group'],['HUM','Humana Inc'],
-  ['XOM','Exxon Mobil'],['SLB','SLB Corp'],['EOG','EOG Resources'],['COP','ConocoPhillips'],
-  ['CAT','Caterpillar Inc'],['DE','Deere & Company'],['HON','Honeywell Intl'],['RTX','RTX Corp'],
-  ['LMT','Lockheed Martin'],['AMT','American Tower'],['PLD','Prologis Inc'],['NEE','NextEra Energy'],
-  ['DUK','Duke Energy Corp'],['T','AT&T Inc'],['VZ','Verizon Comm'],['TMUS','T-Mobile US'],
-  ['NKE','Nike Inc'],['SBUX','Starbucks Corp'],['MO','Altria Group'],['PM','Philip Morris'],
-  ['FCX','Freeport-McMoRan'],['NEM','Newmont Corp'],['FDX','FedEx Corp'],['UPS','United Parcel'],
-  ['DAL','Delta Air Lines'],['MRNA','Moderna Inc'],['BIIB','Biogen Inc'],['GILD','Gilead Sciences'],
-  ['REGN','Regeneron Pharma'],['ZM','Zoom Video Comm'],['SNOW','Snowflake Inc'],['PLTR','Palantir Tech'],
-  ['UBER','Uber Technologies'],['LYFT','Lyft Inc'],['ROKU','Roku Inc'],['SQ','Block Inc'],
-  ['PYPL','PayPal Holdings'],['COIN','Coinbase Global'],['RIVN','Rivian Automotive'],['F','Ford Motor Co'],
-  ['GM','General Motors'],['SHOP','Shopify Inc'],['SE','Sea Limited'],['MELI','MercadoLibre'],
-  ['NIO','NIO Inc'],['WBA','Walgreens Boots'],['DG','Dollar General'],['DLTR','Dollar Tree'],
-  ['EL','Estee Lauder'],['ULTA','Ulta Beauty'],['LULU','Lululemon Athletica'],['RL','Ralph Lauren'],
-  ['TJX','TJX Companies'],['ROST','Ross Stores'],['LVS','Las Vegas Sands'],['MGM','MGM Resorts'],
-];
-
-/* ════════════════════════════════════════════
    ZONE SYSTEM
    ════════════════════════════════════════════ */
-const ZONE_RANGES = {1:[67,99],2:[34,66],3:[1,33],4:[-33,-1],5:[-66,-34],6:[-99,-67]};
 const ZONE_COLORS = {1:'#00cc55',2:'#88cc44',3:'#7a9aaa',4:'#aa9a7a',5:'#ddcc00',6:'#e83535'};
 const ZONE_LABEL_COLORS = {1:'var(--z1)',2:'var(--z2)',3:'var(--z3)',4:'var(--z4)',5:'var(--z5)',6:'var(--z6)'};
 
@@ -335,98 +295,24 @@ function irToZone(ir){
   if(ir>=67)return 1;if(ir>=34)return 2;if(ir>=1)return 3;
   if(ir>=-33)return 4;if(ir>=-66)return 5;return 6;
 }
-function clamp(v){return Math.max(-99,Math.min(99,Math.round(v)));}
 
 /* ════════════════════════════════════════════
-   DATA GENERATORS
+   DATA — every stock and reading comes from mockdata.js
    ════════════════════════════════════════════ */
-function genZoneData(zoneNum, seedBase) {
-  const rng = mkRng(seedBase);
-  const [lo, hi] = ZONE_RANGES[zoneNum];
-  const range = Math.abs(hi - lo);
-  const positive = hi > 0;
-
-  // Shuffle pool deterministically
-  const pool = [...TPOOL].sort(() => rng() - 0.5).slice(0, 30);
-
-  // Weakest 15 — most extreme end of this zone
-  const weakest = pool.slice(0, 15).map(t => {
-    const ir = positive
-      ? clamp(hi - rng() * range * 0.44)   // near top of positive zone
-      : clamp(lo + rng() * range * 0.44);  // near bottom of negative zone
-    const mo3 = clamp(ir + (rng() - 0.5) * 24);
-    return {sym:t[0], name:t[1], ir, zone:zoneNum, mo3};
-  });
-  // Sort weakest: highest IR first (always — descending puts most extreme oversold at top)
-  weakest.sort((a, b) => b.ir - a.ir);
-
-  // Strongest 15 — boundary end of this zone
-  const strongest = pool.slice(15, 30).map(t => {
-    const ir = positive
-      ? clamp(lo + rng() * range * 0.44)   // near bottom of positive zone
-      : clamp(hi - rng() * range * 0.44);  // near top of negative zone
-    const mo3 = clamp(ir + (rng() - 0.5) * 24);
-    return {sym:t[0], name:t[1], ir, zone:zoneNum, mo3};
-  });
-  // Sort strongest: ascending (most negative IR first = most extreme overbought at top)
-  strongest.sort((a, b) => a.ir - b.ir);
-
-  return {weakest, strongest};
+const ALL = MOCK.stocks();
+function split15(rows, k, m) {
+  const a = rows.map(r => ({sym:r.sym, name:r.name, ir:r[k], zone:irToZone(r[k]), mo3:r[m]})).sort((x, y) => y.ir - x.ir);
+  return {weakest: a.slice(0, 15), strongest: a.slice(-15).reverse()};
 }
-
-function genIndexData(seedBase) {
-  const rng = mkRng(seedBase);
-  const pool = [...TPOOL].sort(() => rng() - 0.5).slice(0, 30);
-
-  const weakest = pool.slice(0, 15).map(t => {
-    const ir = clamp(52 + rng() * 45);
-    const mo3 = clamp(ir + (rng() - 0.5) * 26);
-    return {sym:t[0], name:t[1], ir, zone:irToZone(ir), mo3};
-  }).sort((a,b) => b.ir - a.ir);
-
-  const strongest = pool.slice(15, 30).map(t => {
-    const ir = clamp(-52 - rng() * 45);
-    const mo3 = clamp(ir + (rng() - 0.5) * 26);
-    return {sym:t[0], name:t[1], ir, zone:irToZone(ir), mo3};
-  }).sort((a,b) => a.ir - b.ir);
-
-  return {weakest, strongest};
-}
-
-function genMoData(isBreakout, seed) {
-  const rng = mkRng(seed);
-  const pool = [...TPOOL].sort(() => rng() - 0.5).slice(0, 15);
-  return pool.map(t => {
-    let ir90, ir10;
-    if (isBreakout) {
-      ir90 = clamp(67 + rng() * 31);   // Zone 1: +67 to +98
-      ir10 = clamp(-2 - rng() * 30);   // Flipped negative
-    } else {
-      ir90 = clamp(-67 - rng() * 31);  // Zone 6: -67 to -98
-      ir10 = clamp(2 + rng() * 30);    // Flipped positive
-    }
-    return {sym:t[0], name:t[1], ir90, ir10};
-  }).sort((a, b) => isBreakout ? b.ir90 - a.ir90 : a.ir90 - b.ir90);
-}
-
-/* ════════════════════════════════════════════
-   PRE-GENERATE ALL DATA
-   ════════════════════════════════════════════ */
 const T1W = {};
-for (let z = 1; z <= 6; z++) {
-  T1W[`z${z}-90`] = genZoneData(z, z * 1000 + 90);
-  T1W[`z${z}-10`] = genZoneData(z, z * 1000 + 10);
-}
-T1W['spx-90'] = genIndexData(5090);
-T1W['spx-10'] = genIndexData(5010);
-T1W['mid-90'] = genIndexData(4090);
-T1W['mid-10'] = genIndexData(4010);
-T1W['sml-90'] = genIndexData(6090);
-T1W['sml-10'] = genIndexData(6010);
-
+[['90','ir90','mo90'], ['10','ir10','mo10']].forEach(([p, k, m]) => {
+  for (let z = 1; z <= 6; z++) T1W[`z${z}-${p}`] = split15(ALL.filter(r => irToZone(r[k]) === z), k, m);
+  [['spx',1], ['mid',2], ['sml',3]].forEach(([id, n]) => T1W[`${id}-${p}`] = split15(MOCK.stocks(o => o.stock === n), k, m));
+});
+// Zone 1 or Zone 6 on a 90-day basis, with the 10-day reading already across neutral
 const MO = {
-  breakout: genMoData(true,  9001),
-  pullback:  genMoData(false, 9002),
+  breakout: ALL.filter(r => r.ir90 >= 67 && r.ir10 < 0).sort((a, b) => b.ir90 - a.ir90).slice(0, 15),
+  pullback: ALL.filter(r => r.ir90 <= -67 && r.ir10 > 0).sort((a, b) => a.ir90 - b.ir90).slice(0, 15),
 };
 
 /* ════════════════════════════════════════════
@@ -603,14 +489,15 @@ renderMoBox('mo-pullback',  MO.pullback);
 // Sample daily comments (pushed from database in production)
 const breakoutComment = document.getElementById('mo-breakout-comment');
 const pullbackComment  = document.getElementById('mo-pullback-comment');
-if (breakoutComment) breakoutComment.textContent =
-  'Intel (INTC) is now above the mean on a 10-day basis at \u221212 in Zone 4. ' +
-  'The strength has pulled the stock\u2019s 90-day reading up to the edge of Zone 1 at +68. ' +
-  'Watch for follow-through — sustained 10-day strength here may indicate early-stage mean reversion.';
-if (pullbackComment) pullbackComment.textContent =
-  'Disney (DIS) leads the list of Momentum Pullbacks today, with the issue\u2019s 10-day Implied Risk ' +
-  'slipping to +9 in Zone 3. The weakness has drawn DIS down to \u221274 in Zone 6 on a 90-day basis. ' +
-  'A confirmed sign flip on the 10-day opens the door for a reversion trade setup.';
+{
+  const b = MOCK.get('CVS'), p = MOCK.get('AVGO');
+  if (breakoutComment) breakoutComment.textContent =
+    `CVS Health (CVS) has crossed above its 10-day average, with a 10-day reading of ${MOCK.fmt(b.ir10)} in Zone ${irToZone(b.ir10)}. ` +
+    `It is still deeply oversold at ${MOCK.fmt(b.ir90)} in Zone ${irToZone(b.ir90)} on a 90-day basis. If the short-term strength holds, it may be the start of a move back toward the 90-day average.`;
+  if (pullbackComment) pullbackComment.textContent =
+    `Broadcom (AVGO) has slipped below its 10-day average, with a 10-day reading of ${MOCK.fmt(p.ir10)} in Zone ${irToZone(p.ir10)}. ` +
+    `It is still deeply overbought at ${MOCK.fmt(p.ir90)} in Zone ${irToZone(p.ir90)} on a 90-day basis. If the short-term weakness continues, it may be the start of a move back toward the 90-day average.`;
+}
 
 /* ════════════════════════════════════════════
    SUBSCRIBER GATE

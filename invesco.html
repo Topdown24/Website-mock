@@ -91,6 +91,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 </style>
 <style>.sidebar-scroll::after{content:"";display:block;height:44px;margin:10px 8px 6px;border:1px solid var(--border,#1a2d44);border-radius:3px;background:rgba(255,255,255,0.02)}/*tdp-sbfoot*/</style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -243,72 +245,12 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 
 // WITHOUT MEMBERS (33):
 const WITHOUT_DATA = [
-  {t:'BTCO', name:'Galaxy Bitcoin ETF',                    ir90: 92,ir10: 88,ir90_3mo: 68,ir10_3mo: 62},
-  {t:'QSOL', name:'Galaxy Solana ETF',                     ir90: 88,ir10: 82,ir90_3mo: 62,ir10_3mo: 55},
-  {t:'QETH', name:'Galaxy Ethereum ETF',                   ir90: 85,ir10: 78,ir90_3mo: 58,ir10_3mo: 52},
-  {t:'DBO',  name:'DB Oil Fund',                           ir90: 78,ir10: 72,ir90_3mo: 55,ir10_3mo: 48},
-  {t:'DBP',  name:'DB Precious Metals Fund',               ir90: 75,ir10: 68,ir90_3mo: 52,ir10_3mo: 45},
-  {t:'DBE',  name:'DB Energy Fund',                        ir90: 72,ir10: 65,ir90_3mo: 48,ir10_3mo: 42},
-  {t:'DBA',  name:'DB Agricultural Fund',                  ir90: 68,ir10: 62,ir90_3mo: 45,ir10_3mo: 38},
-  {t:'DBB',  name:'DB Base Metals Fund',                   ir90: 67,ir10: 60,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'DBC',  name:'DB Commodity Index',                    ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'FXY',  name:'CurrencyShares Japanese Yen Trust',     ir90: 62,ir10: 55,ir90_3mo: 38,ir10_3mo: 32},
-  {t:'UDN',  name:'DB US Dollar Index Bearish',            ir90: 58,ir10: 52,ir90_3mo: 35,ir10_3mo: 28},
-  {t:'FXA',  name:'CurrencyShares Australian Dollar Trust',ir90: 55,ir10: 48,ir90_3mo: 32,ir10_3mo: 25},
-  {t:'FXB',  name:'CurrencyShares British Pound Trust',    ir90: 52,ir10: 45,ir90_3mo: 28,ir10_3mo: 22},
-  {t:'FXC',  name:'CurrencyShares Canadian Dollar Trust',  ir90: 48,ir10: 42,ir90_3mo: 25,ir10_3mo: 18},
-  {t:'FXF',  name:'CurrencyShares Swiss Franc Trust',      ir90: 45,ir10: 38,ir90_3mo: 22,ir10_3mo: 15},
-  {t:'FXE',  name:'CurrencyShares Euro Trust',             ir90: 42,ir10: 35,ir90_3mo: 18,ir10_3mo: 12},
-  {t:'PGJ',  name:'Golden Dragon China ETF',               ir90: 38,ir10: 32,ir90_3mo: 15,ir10_3mo:  8},
-  {t:'PIN',  name:'India ETF',                             ir90: 35,ir10: 28,ir90_3mo: 12,ir10_3mo:  5},
-  {t:'CQQQ', name:'China Technology ETF',                  ir90: 32,ir10: 25,ir90_3mo:  8,ir10_3mo:  2},
-  {t:'PIE',  name:'DW Emerging Markets Momentum ETF',      ir90: 28,ir10: 22,ir90_3mo:  5,ir10_3mo: -2},
-  {t:'PIZ',  name:'DW Developed Markets Momentum ETF',     ir90: 25,ir10: 18,ir90_3mo:  2,ir10_3mo: -5},
-  {t:'UUP',  name:'DB US Dollar Index Bullish',            ir90: 22,ir10: 18,ir90_3mo: -2,ir10_3mo: -8},
-  {t:'PBP',  name:'S&P 500 BuyWrite ETF',                  ir90: 18,ir10: 15,ir90_3mo: -5,ir10_3mo:-10},
-  {t:'PHDG', name:'S&P 500 Downside Hedged ETF',           ir90: 15,ir10: 12,ir90_3mo: -8,ir10_3mo:-12},
-  {t:'RZV',  name:'S&P SmallCap 600 Pure Value ETF',       ir90: 12,ir10:  8,ir90_3mo:-12,ir10_3mo:-18},
-  {t:'RPV',  name:'S&P 500 Pure Value ETF',                ir90:  8,ir10:  5,ir90_3mo:-15,ir10_3mo:-20},
-  {t:'RFV',  name:'S&P MidCap 400 Pure Value ETF',         ir90:  5,ir10:  2,ir90_3mo:-18,ir10_3mo:-22},
-  {t:'CZA',  name:'Zacks Mid-Cap ETF',                     ir90:  2,ir10: -2,ir90_3mo:-22,ir10_3mo:-28},
-  {t:'RZG',  name:'S&P SmallCap 600 Pure Growth ETF',      ir90: -5,ir10: -8,ir90_3mo:-25,ir10_3mo:-32},
-  {t:'RPG',  name:'S&P 500 Pure Growth ETF',               ir90: -8,ir10:-12,ir90_3mo:-28,ir10_3mo:-35},
-  {t:'RFG',  name:'S&P MidCap 400 Pure Growth ETF',        ir90:-12,ir10:-15,ir90_3mo:-32,ir10_3mo:-38},
-  {t:'LGPT', name:'AI & Next Gen Software ETF',            ir90:-15,ir10:-18,ir90_3mo:-35,ir10_3mo:-42},
-  {t:'IBBQ', name:'Nasdaq Biotechnology ETF',              ir90:-18,ir10:-22,ir90_3mo:-38,ir10_3mo:-45}
+  ...MOCK.rows('BTCO QSOL QETH DBO DBP DBE DBA DBB DBC FXY UDN FXA FXB FXC FXF FXE PGJ PIN CQQQ PIE PIZ UUP PBP PHDG RZV RPV RFV CZA RZG RPG RFG LGPT IBBQ')
 ];
 
 // WITH MEMBERS (29, note: PFI duplicate resolved — one entry):
 const WITH_DATA = [
-  {t:'PSCU', name:'SmallCap Utilities & Comm Services ETF',ir90: -2,ir10: -5,ir90_3mo:-22,ir10_3mo:-28},
-  {t:'QQQM', name:'Nasdaq 100 ETF',                        ir90:-22,ir10:-25,ir90_3mo:-42,ir10_3mo:-48},
-  {t:'XLG',  name:'S&P 500 Top 50 ETF',                    ir90:-25,ir10:-28,ir90_3mo:-45,ir10_3mo:-52},
-  {t:'PTH',  name:'DW Healthcare Momentum ETF',            ir90:-28,ir10:-32,ir90_3mo:-48,ir10_3mo:-55},
-  {t:'PYZ',  name:'DW Basic Materials Momentum ETF',       ir90:-32,ir10:-35,ir90_3mo:-52,ir10_3mo:-58},
-  {t:'PSCF', name:'S&P SmallCap Financials ETF',           ir90:-35,ir10:-38,ir90_3mo:-55,ir10_3mo:-62},
-  {t:'PXJ',  name:'Oil & Gas Services ETF',                ir90:-38,ir10:-42,ir90_3mo:-58,ir10_3mo:-65},
-  {t:'PUI',  name:'DW Utilities Momentum ETF',             ir90:-42,ir10:-45,ir90_3mo:-62,ir10_3mo:-68},
-  {t:'PJP',  name:'Pharmaceuticals ETF',                   ir90:-45,ir10:-48,ir90_3mo:-65,ir10_3mo:-72},
-  {t:'PBE',  name:'Biotechnology & Genome ETF',            ir90:-48,ir10:-52,ir90_3mo:-68,ir10_3mo:-75},
-  {t:'PEJ',  name:'Leisure & Entertainment ETF',           ir90:-52,ir10:-55,ir90_3mo:-72,ir10_3mo:-78},
-  {t:'PKB',  name:'Building & Construction ETF',           ir90:-55,ir10:-58,ir90_3mo:-75,ir10_3mo:-82},
-  {t:'PSCD', name:'SmallCap Consumer Discretionary ETF',  ir90:-58,ir10:-62,ir90_3mo:-78,ir10_3mo:-85},
-  {t:'PSCE', name:'SmallCap Energy ETF',                  ir90:-62,ir10:-65,ir90_3mo:-82,ir10_3mo:-88},
-  {t:'PSI',  name:'Semiconductors ETF',                    ir90:-65,ir10:-68,ir90_3mo:-85,ir10_3mo:-92},
-  {t:'PXI',  name:'DW Energy Momentum ETF',                ir90:-68,ir10:-72,ir90_3mo:-88,ir10_3mo:-92},
-  {t:'PSCC', name:'SmallCap Consumer Staples ETF',        ir90:-70,ir10:-74,ir90_3mo:-90,ir10_3mo:-95},
-  {t:'PEZ',  name:'DW Consumer Cyclicals Momentum ETF',    ir90:-72,ir10:-75,ir90_3mo:-90,ir10_3mo:-95},
-  {t:'PBJ',  name:'Food & Beverage ETF',                   ir90:-73,ir10:-78,ir90_3mo:-92,ir10_3mo:-96},
-  {t:'PSCT', name:'S&P SmallCap Information Technology ETF',ir90:-75,ir10:-78,ir90_3mo:-92,ir10_3mo:-96},
-  {t:'KBWB', name:'KBW Bank ETF',                          ir90:-78,ir10:-82,ir90_3mo:-95,ir10_3mo:-98},
-  {t:'PSCH', name:'S&P SmallCap Health Care ETF',          ir90:-82,ir10:-85,ir90_3mo:-95,ir10_3mo:-98},
-  {t:'PSCM', name:'S&P SmallCap Materials ETF',            ir90:-85,ir10:-88,ir90_3mo:-92,ir10_3mo:-95},
-  {t:'PFI',  name:'DW Financial Momentum ETF',             ir90:-88,ir10:-92,ir90_3mo:-88,ir10_3mo:-92},
-  {t:'PTF',  name:'DW Industrials Momentum ETF',           ir90:-88,ir10:-92,ir90_3mo:-85,ir10_3mo:-90},
-  {t:'PSL',  name:'DW Consumer Staples Momentum ETF',      ir90:-92,ir10:-95,ir90_3mo:-82,ir10_3mo:-88},
-  {t:'PXE',  name:'Energy Exploration & Production ETF',   ir90:-92,ir10:-95,ir90_3mo:-78,ir10_3mo:-85},
-  {t:'FDIQ', name:'Bloomberg Financial Data Providers ETF',ir90:-95,ir10:-98,ir90_3mo:-75,ir10_3mo:-82},
-  {t:'KBWP', name:'KBW Property & Casualty Insurance ETF', ir90:-95,ir10:-98,ir90_3mo:-72,ir10_3mo:-78}
+  ...MOCK.rows('PSCU QQQM XLG PTH PYZ PSCF PXJ PUI PJP PBE PEJ PKB PSCD PSCE PSI PXI PSCC PEZ PBJ PSCT KBWB PSCH PSCM PFI PTF PSL PXE FDIQ KBWP')
 ];
 
 const ALL_DATA = [...WITHOUT_DATA, ...WITH_DATA];

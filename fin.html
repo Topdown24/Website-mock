@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;overflow:hidden}
@@ -378,123 +380,7 @@ function irCls(v){return v>0?'pos':v<0?'neg':'zer'}
 ═══════════════════════════════════════════════════════════ */
 const FIN_DATA=[
   // TREASURY BONDS
-  {sym:'SGOV',name:'0-3 Month Treasury Bond ETF',                      ir90:  6,ir10:  4,mo90:  9,mo10:  6},
-  {sym:'SHV', name:'Short Treasury Bond ETF',                          ir90:  9,ir10:  6,mo90: 12,mo10:  9},
-  {sym:'SHY', name:'1-3 Year Treasury Bond ETF',                       ir90: 14,ir10:  9,mo90: 19,mo10: 13},
-  {sym:'IEI', name:'3-7 Year Treasury Bond ETF',                       ir90: 22,ir10: 14,mo90: 29,mo10: 19},
-  {sym:'IEF', name:'7-10 Year Treasury Bond ETF',                      ir90: 31,ir10: 20,mo90: 40,mo10: 27},
-  {sym:'TLH', name:'10-20 Year Treasury Bond ETF',                     ir90: 44,ir10: 29,mo90: 55,mo10: 38},
-  {sym:'TLT', name:'20+ Year Treasury Bond ETF',                       ir90: 58,ir10: 39,mo90: 67,mo10: 50},
-  {sym:'GOVT',name:'U.S. Treasury Bond ETF',                           ir90: 18,ir10: 11,mo90: 24,mo10: 16},
-  {sym:'TIPS',name:'TIPS Bond ETF',                                    ir90: 13,ir10:  8,mo90: 17,mo10: 11},
-  // TIPS MUTUAL FUND SHARE CLASSES
-  {sym:'BIIPX',name:'Short-Term TIPS Bond Index Fund — Institutional', ir90:  8,ir10:  5,mo90: 11,mo10:  7},
-  {sym:'BAIPX',name:'Short-Term TIPS Bond Index Fund — Investor A',    ir90:  7,ir10:  4,mo90: 10,mo10:  6},
-  {sym:'BKIPX',name:'Short-Term TIPS Bond Index Fund — Investor K',    ir90:  8,ir10:  5,mo90: 11,mo10:  7},
-  // CORE / BROAD BONDS
-  {sym:'ISTB',name:'Core 1-5 Year USD Bond ETF',                       ir90: 16,ir10: 10,mo90: 22,mo10: 14},
-  {sym:'IMTB',name:'Core 5-10 Year USD Bond ETF',                      ir90: 28,ir10: 18,mo90: 37,mo10: 25},
-  {sym:'ILTB',name:'Core 10+ Year USD Bond ETF',                       ir90: 46,ir10: 30,mo90: 57,mo10: 40},
-  // MBS
-  {sym:'MBB', name:'MBS ETF',                                          ir90: 19,ir10: 12,mo90: 26,mo10: 17},
-  {sym:'SPMB',name:'Portfolio Mortgage Backed Bond ETF',               ir90: 21,ir10: 13,mo90: 28,mo10: 18},
-  // MONEY MARKET
-  {sym:'MMK', name:'Prime Money Market ETF',                           ir90:  4,ir10:  2,mo90:  5,mo10:  3},
-  // CORPORATE BONDS
-  {sym:'SPSB',name:'Portfolio Short Term Corporate Bond ETF',          ir90: 11,ir10:  7,mo90: 15,mo10: 10},
-  {sym:'SPIB',name:'Portfolio Intermediate Term Corporate Bond ETF',   ir90: 22,ir10: 14,mo90: 30,mo10: 19},
-  {sym:'SPBO',name:'Portfolio Corporate Bond ETF',                     ir90: 18,ir10: 11,mo90: 24,mo10: 16},
-  {sym:'SPLB',name:'Portfolio Long Term Corporate Bond ETF',           ir90: 42,ir10: 27,mo90: 53,mo10: 36},
-  {sym:'IGIB',name:'Intermediate-Term Corporate Bond ETF',             ir90: 16,ir10: 10,mo90: 22,mo10: 14},
-  {sym:'IGLB',name:'Long-Term Corporate Bond ETF',                     ir90: 44,ir10: 28,mo90: 55,mo10: 37},
-  {sym:'LQD', name:'iBoxx $ Investment Grade Corporate Bond ETF',      ir90: 14,ir10:  9,mo90: 20,mo10: 13},
-  {sym:'HYG', name:'iBoxx $ High Yield Corporate Bond ETF',            ir90:-18,ir10:-23,mo90:-11,mo10:-15},
-  {sym:'SHYG',name:'0-5 Year High Yield Corporate Bond ETF',           ir90:-22,ir10:-28,mo90:-14,mo10:-18},
-  {sym:'USHY',name:'Broad USD High Yield Corporate Bond ETF',          ir90:-16,ir10:-21,mo90: -9,mo10:-13},
-  // MUNI INDEX MUTUAL FUND CLASSES
-  {sym:'BIDPX',name:'Municipal Bond Index Fund — Investor P',          ir90: 24,ir10: 15,mo90: 32,mo10: 21},
-  {sym:'BIDAX',name:'Municipal Bond Index Fund — Investor A',          ir90: 23,ir10: 15,mo90: 31,mo10: 20},
-  {sym:'BIDIX',name:'Municipal Bond Index Fund — Institutional',       ir90: 25,ir10: 16,mo90: 33,mo10: 22},
-  {sym:'BMOPX',name:'U.S. Aggregate Bond Index Fund — Investor P',     ir90: 17,ir10: 11,mo90: 23,mo10: 16},
-  // STATE MUNI MUTUAL FUND CLASSES
-  {sym:'MKPYX',name:'PA Municipal Bond Fund — Class K',                ir90: 28,ir10: 18,mo90: 37,mo10: 24},
-  {sym:'MKNJX',name:'NJ Municipal Bond Fund — Class K',                ir90: 32,ir10: 20,mo90: 42,mo10: 27},
-  {sym:'MKPJX',name:'NJ Municipal Bond Fund — Class J',                ir90: 31,ir10: 20,mo90: 41,mo10: 27},
-  // NATIONAL MUNI BOND ETFS
-  {sym:'SUB', name:'Short-Term National Muni Bond ETF',                ir90:  8,ir10:  5,mo90: 11,mo10:  7},
-  {sym:'SMB', name:'Short Muni ETF',                                   ir90: 10,ir10:  6,mo90: 14,mo10:  9},
-  {sym:'ITM', name:'AMT-Free Intermediate Muni ETF',                   ir90: 26,ir10: 16,mo90: 35,mo10: 22},
-  {sym:'MLN', name:'AMT-Free Long Muni ETF',                           ir90: 38,ir10: 24,mo90: 48,mo10: 32},
-  {sym:'HYD', name:'High Yield Muni ETF',                              ir90:-14,ir10:-18,mo90: -8,mo10:-11},
-  {sym:'SHYD',name:'Short High Yield Muni ETF',                        ir90:-11,ir10:-15,mo90: -6,mo10: -9},
-  // STATE MUNI BOND ETFS
-  {sym:'CMF', name:'California Muni Bond ETF',                         ir90: 20,ir10: 13,mo90: 27,mo10: 18},
-  {sym:'CALI',name:'Short-Term California Muni Active ETF',            ir90:  9,ir10:  5,mo90: 12,mo10:  8},
-  {sym:'NYF', name:'New York Muni Bond ETF',                           ir90: 22,ir10: 14,mo90: 29,mo10: 19},
-  {sym:'FTMA',name:'Massachusetts Municipal Income ETF',               ir90: 18,ir10: 11,mo90: 24,mo10: 16},
-  {sym:'FTMN',name:'Minnesota Municipal Income ETF',                   ir90: 16,ir10: 10,mo90: 22,mo10: 15},
-  {sym:'FTOH',name:'Ohio Municipal Income ETF',                        ir90: 15,ir10:  9,mo90: 21,mo10: 14},
-  // CURRENCY
-  {sym:'FXA', name:'CurrencyShares Australian Dollar Trust',           ir90:-28,ir10:-36,mo90:-18,mo10:-24},
-  {sym:'FXB', name:'CurrencyShares British Pound Sterling Trust',      ir90:-15,ir10:-20,mo90: -8,mo10:-13},
-  {sym:'FXC', name:'CurrencyShares Canadian Dollar Trust',             ir90:-22,ir10:-29,mo90:-14,mo10:-19},
-  {sym:'FXE', name:'CurrencyShares Euro Currency Trust',               ir90:-19,ir10:-25,mo90:-11,mo10:-16},
-  {sym:'FXF', name:'CurrencyShares Swiss Franc Trust',                 ir90:-12,ir10:-16,mo90: -6,mo10:-10},
-  {sym:'FXY', name:'CurrencyShares Japanese Yen Trust',                ir90: 42,ir10: 54,mo90: 28,mo10: 38},
-  {sym:'UUP', name:'DB US Dollar Index Bullish Fund',                  ir90:-38,ir10:-48,mo90:-24,mo10:-32},
-  {sym:'UDN', name:'DB US Dollar Index Bearish Fund',                  ir90: 36,ir10: 46,mo90: 23,mo10: 31},
-  {sym:'USDU',name:'Bloomberg U.S. Dollar Bullish Fund',               ir90:-32,ir10:-42,mo90:-20,mo10:-27},
-  // PRECIOUS METALS
-  {sym:'IAU', name:'Gold Trust',                                       ir90:-58,ir10:-71,mo90:-36,mo10:-50},
-  {sym:'SLV', name:'Silver Trust',                                     ir90:-44,ir10:-56,mo90:-28,mo10:-38},
-  // BASE METALS
-  {sym:'DBB', name:'DB Base Metals Fund',                              ir90:-35,ir10:-45,mo90:-22,mo10:-30},
-  // BITCOIN SPOT
-  {sym:'IBIT',name:'Bitcoin Trust ETF',                                ir90:-42,ir10:-54,mo90:-26,mo10:-36},
-  {sym:'GBTC',name:'Bitcoin Trust ETF',                                ir90:-46,ir10:-58,mo90:-29,mo10:-40},
-  {sym:'BTC', name:'Bitcoin Mini Trust ETF',                           ir90:-44,ir10:-56,mo90:-28,mo10:-38},
-  {sym:'FBTC',name:'Wise Origin Bitcoin Fund',                         ir90:-43,ir10:-55,mo90:-27,mo10:-37},
-  {sym:'BITB',name:'Bitcoin ETF',                                      ir90:-44,ir10:-56,mo90:-28,mo10:-38},
-  {sym:'ARKB',name:'21Shares Bitcoin ETF',                             ir90:-47,ir10:-59,mo90:-30,mo10:-41},
-  {sym:'BRRR',name:'Bitcoin Fund',                                     ir90:-45,ir10:-57,mo90:-28,mo10:-39},
-  {sym:'EZBC',name:'Bitcoin ETF',                                      ir90:-43,ir10:-55,mo90:-27,mo10:-37},
-  {sym:'BTCW',name:'Bitcoin Fund',                                     ir90:-44,ir10:-56,mo90:-28,mo10:-38},
-  {sym:'HODL',name:'Bitcoin Trust',                                    ir90:-46,ir10:-58,mo90:-29,mo10:-40},
-  // BITCOIN FUTURES/STRATEGY
-  {sym:'BITO',name:'Bitcoin Strategy ETF',                             ir90:-52,ir10:-64,mo90:-33,mo10:-45},
-  {sym:'BTCO',name:'Galaxy Bitcoin ETF',                               ir90:-44,ir10:-55,mo90:-28,mo10:-38},
-  {sym:'BTRN',name:'Bitcoin Trend Strategy ETF',                       ir90:-36,ir10:-46,mo90:-22,mo10:-31},
-  // ETHEREUM SPOT
-  {sym:'ETHA',name:'Ethereum Trust ETF',                               ir90:-61,ir10:-74,mo90:-40,mo10:-54},
-  {sym:'ETHV',name:'Ethereum Trust',                                   ir90:-62,ir10:-75,mo90:-41,mo10:-55},
-  // ETHEREUM STRATEGY
-  {sym:'QETH',name:'Galaxy Ethereum ETF',                              ir90:-58,ir10:-71,mo90:-38,mo10:-52},
-  {sym:'EETH',name:'Ether Strategy ETF',                               ir90:-63,ir10:-76,mo90:-42,mo10:-57},
-  // SOLANA / AVALANCHE
-  {sym:'VSOL',name:'Solana ETF',                                       ir90:-68,ir10:-80,mo90:-46,mo10:-62},
-  {sym:'QSOL',name:'Galaxy Solana ETF',                                ir90:-71,ir10:-83,mo90:-48,mo10:-65},
-  {sym:'VAVX',name:'Avalanche ETF',                                    ir90:-74,ir10:-85,mo90:-50,mo10:-67},
-  // MULTI-ASSET CRYPTO
-  {sym:'KRYP',name:'CoinDesk 20 Crypto ETF',                          ir90:-55,ir10:-67,mo90:-36,mo10:-49},
-  {sym:'BETE',name:'Bitcoin & Ether Equal Weight Strategy ETF',        ir90:-51,ir10:-63,mo90:-32,mo10:-44},
-  {sym:'BETH',name:'Bitcoin & Ether Market Cap Weight ETF',            ir90:-52,ir10:-64,mo90:-33,mo10:-45},
-  {sym:'BITS',name:'Blockchain & Bitcoin Strategy ETF',                ir90:-38,ir10:-49,mo90:-24,mo10:-33},
-  // GRAYSCALE SEC REPORTING (6-MONTH)
-  {sym:'BCHG',name:'Bitcoin Cash Trust',                               ir90:-72,ir10:-83,mo90:-50,mo10:-64},
-  {sym:'ETCG',name:'Ethereum Classic Trust',                           ir90:-69,ir10:-80,mo90:-47,mo10:-61},
-  {sym:'HZEN',name:'Horizen Trust',                                    ir90: 76,ir10: 84,mo90: 55,mo10: 67},
-  {sym:'LTCN',name:'Litecoin Trust',                                   ir90: 72,ir10: 80,mo90: 52,mo10: 64},
-  {sym:'GXLM',name:'Stellar Lumens Trust',                             ir90: 78,ir10: 86,mo90: 57,mo10: 70},
-  {sym:'ZCSH',name:'Zcash Trust',                                      ir90: 74,ir10: 82,mo90: 53,mo10: 65},
-  // GRAYSCALE 12-MONTH HOLD
-  {sym:'GBAT',name:'Basic Attention Token Trust',                      ir90: 88,ir10: 92,mo90: 64,mo10: 76},
-  {sym:'GTAO',name:'Bittensor Trust',                                  ir90: 91,ir10: 95,mo90: 67,mo10: 80},
-  {sym:'MANA',name:'Decentraland Trust',                               ir90: 85,ir10: 90,mo90: 62,mo10: 74},
-  {sym:'DEFG',name:'Decentralized Finance Fund',                       ir90: 82,ir10: 88,mo90: 60,mo10: 72},
-  {sym:'FILG',name:'Filecoin Trust',                                   ir90: 90,ir10: 94,mo90: 66,mo10: 79},
-  {sym:'GLIV',name:'Livepeer Trust',                                   ir90: 86,ir10: 91,mo90: 63,mo10: 75},
-  {sym:'GSNR',name:'Near Trust',                                       ir90: 84,ir10: 89,mo90: 62,mo10: 74},
-  {sym:'STCK',name:'Stacks Trust',                                     ir90: 89,ir10: 93,mo90: 65,mo10: 78},
+  ...MOCK.rows('SGOV SHV SHY IEI IEF TLH TLT GOVT TIP BIIPX BAIPX BKIPX ISTB IMTB ILTB MBB SPMB MMK SPSB SPIB SPBO SPLB IGIB IGLB LQD HYG SHYG USHY BIDPX BIDAX BIDIX BMOPX MKPYX MKNJX MKPJX SUB SMB ITM MLN HYD SHYD CMF CALI NYF FTMA FTMN FTOH FXA FXB FXC FXE FXF FXY UUP UDN USDU IAU SLV DBB IBIT GBTC BTC FBTC BITB ARKB BRRR EZBC BTCW HODL BITO BTCO BTRN ETHA ETHV QETH EETH VSOL QSOL VAVX KRYP BETE BETH BITS BCHG ETCG HZEN LTCN GXLM ZCSH GBAT GTAO MANA DEFG FILG GLIV GSNR STCK'),
 ];
 
 // Fast lookup
@@ -505,7 +391,7 @@ FIN_DATA.forEach(d=>DM[d.sym]=d);
    TOGGLE GROUP MEMBERSHIP
 ═══════════════════════════════════════════════════════════ */
 const GROUPS={
-  govb:['SGOV','TLT','TLH','ILTB','IEF','IEI','IMTB','ISTB','SHY','SHV','GOVT','TIPS','BIIPX','BAIPX','BKIPX','SPMB'],
+  govb:['SGOV','TLT','TLH','ILTB','IEF','IEI','IMTB','ISTB','SHY','SHV','GOVT','TIP','BIIPX','BAIPX','BKIPX','SPMB'],
   corp:['USHY','IGIB','MBB','SUB','LQD','HYG','SHYG','IGLB','BIDPX','BIDAX','BIDIX','BMOPX','MKPYX','MKNJX','MKPJX','CMF','SHYD','SMB','MLN','ITM','HYD','SPSB','SPMB','SPLB','SPIB','SPBO','MMK','FTMA','FTMN','FTOH'],
   curr:['FXA','FXB','FXC','FXE','FXF','FXY','UDN','UUP','USDU'],
   cryp:['BTCO','QETH','QSOL','IBIT','ETHA','GBTC','BTC','GBAT','BCHG','GTAO','MANA','DEFG','ETCG','FILG','HZEN','LTCN','GLIV','GSNR','STCK','GXLM','ZCSH','FBTC','BITB','ARKB','BRRR','EZBC','BTCW','HODL','VSOL','VAVX','ETHV','BITO','EETH','BETH','BETE','KRYP','BITS','BTRN']
@@ -765,19 +651,14 @@ function buildHistogram(svgId, data){
 /* ═══════════════════════════════════════════════════════════
    ZONE COMBO CHARTS — IRX & TNX
 ═══════════════════════════════════════════════════════════ */
-function genDates30(){
-  const d=[];let cur=new Date(),n=0;
-  while(n<30){if(cur.getDay()!==0&&cur.getDay()!==6){d.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}cur.setDate(cur.getDate()-1);}
-  return d;
-}
-const DATES30=genDates30();
+const DATES30=MOCK.dates.slice(-30);
 
 // IRX — Short-term rates, stable Zone 3-4 range
-const IRX_Z90=[3,3,3,3,3,4,4,3,3,3,4,4,4,3,3,3,4,4,3,3,3,3,4,4,4,3,3,4,4,4];
-const IRX_Z10=[3,4,3,3,4,4,3,3,4,5,4,4,3,3,4,4,4,5,4,3,3,4,5,4,4,3,4,5,4,5];
+const IRX_Z90=MOCK.z('IRX','a');
+const IRX_Z10=MOCK.z('IRX','b');
 // TNX — 10-year rates, trending toward Zone 3 (rates rising, bonds oversold)
-const TNX_Z90=[4,4,3,3,3,3,3,3,3,3,3,3,3,3,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3];
-const TNX_Z10=[4,5,4,3,3,4,3,2,3,2,3,3,2,3,2,1,2,3,2,3,3,2,3,3,2,3,3,2,3,2];
+const TNX_Z90=MOCK.z('TNX','a');
+const TNX_Z10=MOCK.z('TNX','b');
 
 function buildZoneChart(canvasId,z90,z10,dates){
   const ctx=document.getElementById(canvasId);
@@ -788,8 +669,8 @@ function buildZoneChart(canvasId,z90,z10,dates){
       labels:dates,
       datasets:[
         {type:'bar',label:'90-Day Zone',data:z90,
-          backgroundColor:z90.map(z=>ZCL[z-1]+'99'),
-          borderColor:z90.map(z=>ZCL[z-1]),
+          backgroundColor:z90.map(z=>ZCL[Math.round(z)-1]+'99'),
+          borderColor:z90.map(z=>ZCL[Math.round(z)-1]),
           borderWidth:1,order:2},
         {type:'line',label:'10-Day Zone',data:z10,
           borderColor:'#c9a227',pointBackgroundColor:'#c9a227',

@@ -29,3 +29,22 @@
     }
   });
 })();
+/* Rollover on every Zone chart: shows the reading and its Zone */
+(function(){
+  if(!window.Chart) return;
+  Chart.register({
+    id:'zoneTips',
+    beforeInit:function(chart){
+      var o=chart.config.options, y=o&&o.scales&&o.scales.y;
+      if(!y||!(y.max===6.5||y.max===6.6||y.max===7)||!(y.min>=0&&y.min<1)) return;
+      o.plugins=o.plugins||{}; var t=o.plugins.tooltip=o.plugins.tooltip||{};
+      t.callbacks=t.callbacks||{};
+      t.callbacks.label=function(c){
+        var v=c.parsed.y, z=Math.max(1,Math.min(6,Math.round(v))), n=c.dataset.label||'';
+        if(v===z) return n+': Zone '+z;
+        var r=Math.round((3.5-v)*33);
+        return n.replace(/ Zone$/,' Implied Risk')+': '+(r>0?'+':r<0?'\u2212':'')+Math.abs(r)+', Zone '+z;
+      };
+    }
+  });
+})();

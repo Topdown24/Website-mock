@@ -224,6 +224,8 @@ body {
 }
 </style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -313,11 +315,10 @@ body {
                 <svg id="mainHisto" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
             </div>
             <div style="margin-top:8px;padding:8px 12px;background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--accent);font-style:italic;font-size:11px;color:var(--muted);line-height:1.6;">
-                World ETFs Daily Comment: Asian and emerging-market ETFs are broadly clustered
-                in Zones 2–3, reflecting recent price weakness relative to 90-day trend lines.
-                European ETFs show wider dispersion, with select country ETFs extending into
-                Zone 1 oversold territory. Latin American names lead in positive Implied Risk readings,
-                suggesting the deepest mean-reversion potential among world equity categories.
+                World ETFs Daily Comment: Most country ETFs are within one Zone of neutral.
+                Latin America is the weakest region, with the FTSE Latin America ETF (FLLA) at <span data-mock="FLLA ir90"></span> in <span data-mock="FLLA zone90"></span>.
+                Three months ago it read <span data-mock="FLLA mo90"></span>. China is a little oversold, with FXI at <span data-mock="FXI ir90"></span>. Japan is the strong side,
+                with EWJ at <span data-mock="EWJ ir90"></span> in <span data-mock="EWJ zone90"></span>, while European ETFs sit close to neutral.
             </div>
         </div>
 
@@ -544,26 +545,8 @@ const NAMES = {
 function etfName(sym) { return NAMES[sym] || sym; }
 
 /* ── PLACEHOLDER DATA ────────────────────────────────────── */
-/* Real symbols; seeded pseudo-random IR values.
-   Production: replace DATA arrays with fetch() from static
-   JSON pushed by database. Field names match spec exactly.  */
-let _seed = 20260421;
-function rand(lo, hi) {
-    _seed = (_seed * 1664525 + 1013904223) & 0xffffffff;
-    return Math.round(lo + ((_seed >>> 0) / 0xffffffff) * (hi - lo));
-}
-function clamp(v) { return Math.max(-99, Math.min(99, v)); }
-
-function mkRecord(sym) {
-    const ir_90 = rand(-85, 85), ir_10 = rand(-85, 85);
-    return {
-        symbol: sym, name: etfName(sym),
-        ir_90, ir_10,
-        ir_90_3mo: clamp(ir_90 + rand(-30, 30)),
-        ir_10_3mo: clamp(ir_10 + rand(-30, 30)),
-    };
-}
-function makeGroup(syms) { return syms.map(mkRecord); }
+/* Names and readings come from mockdata.js */
+function makeGroup(syms) { return syms.map(x=>MOCK.row(x)).filter(Boolean); }
 
 const DATA = {
     world: makeGroup([
@@ -575,14 +558,14 @@ const DATA = {
         'PQJ','PIN','GLIN','DGIN','AFK','VNM','ISRA','IDX','BRF','MXWLD',
         'MXEF','MXEA','MXUSA','MXACW','OOI','DJAT','HCX','CZH','FLAU','FLCA',
         'FLSA','FLGB','FLKR','FLTW','FLEE','FLEU','FLGR','FLSW','FLCH','FLIN',
-        'FLJP','FLJH','FLLA','FLMX','FLBR','ASN','GMF','CHH','MIN','GXC',
-        'VGK','SPEU','MML','VEA','VWO','VPL','EMCB','URHT','DJGY'
+        'FLJP','FLJH','FLLA','FLMX','FLBR','ASN','GMF','MIN','GXC',
+        'VGK','SPEU','VEA','VWO','VPL','EMCB','DJGY'
     ]),
-    chinaindia: makeGroup(['ECNS','FXI','MCHI','PGJ','CQQQ','INDA','INDY','PIN','GLIN','DGIN','HCX','CZH','FLCH','FLIN','CHH','MIN','GXC']),
+    chinaindia: makeGroup(['ECNS','FXI','MCHI','PGJ','CQQQ','INDA','INDY','PIN','GLIN','DGIN','HCX','CZH','FLCH','FLIN','MIN','GXC']),
     asia:       makeGroup(['AIA','IDX','EWY','EWJ','EWT','EOD','EWQ','EPHE','VNM','EWH','EWS','THD','DJAT','FLKR','FLTW','FLJP','FLJH','ASN','GMF']),
     usallies:   makeGroup(['MXUSA','QAT','UAE','EWC','EWW','EWA','EIS','ISRA','EIRL','ENZL','FLAU','FLCA','FLSA','FLGB']),
-    europe:     makeGroup(['IEVR','IEVS','EWG','EPOL','EWI','EWN','NORW','GREK','EWD','EWQ','EDEN','EWO','EFNL','ENOR','EWK','FLEE','FLEU','FLGR','FLSW','IEUR','IEUS','VGK','SPEU']),
-    latam:      makeGroup(['EWF','EWZ','BRF','ECH','ARFT','COLO','EWW','FLLA','FLMX','FLBR','MML']),
+    europe:     makeGroup(['EWG','EPOL','EWI','EWN','NORW','GREK','EWD','EWQ','EDEN','EWO','EFNL','ENOR','EWK','FLEE','FLEU','FLGR','FLSW','IEUR','IEUS','VGK','SPEU']),
+    latam:      makeGroup(['EWZ','BRF','ECH','ARFT','COLO','EWW','FLLA','FLMX','FLBR',]),
 };
 
 /* ── GENERAL TOOLTIP ENGINE ──────────────────────────────── */

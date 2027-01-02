@@ -660,6 +660,8 @@ body {
 }
 .lm-footer-details:hover { opacity: 0.70; }
 </style>
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -715,15 +717,15 @@ body {
     <div class="commentary-wrap">
       <div class="comm-section">
         <div class="comm-title">Market</div>
-        <p class="comm-text">The Phase Chart rests in Zone 5, one standard deviation above the mean on a 90-day basis. The S&amp;P 500 (SPX) reads −36 in Zone 5, while the S&amp;P MidCap (MID) trails at −24 in Zone 4 and the S&amp;P SmallCap registers +4 in Zone 3.</p>
+        <p class="comm-text">The Phase Chart is in Zone 4, a little above neutral on a 90-day basis. The S&amp;P 500 (SPX) reads <span data-mock="SPX ir90"></span> in <span data-mock="SPX zone90"></span>, the S&amp;P MidCap 400 (MID) trails at <span data-mock="MID ir90"></span> in <span data-mock="MID zone90"></span>, and the S&amp;P SmallCap 600 (SML) is at <span data-mock="SML ir90"></span> in <span data-mock="SML zone90"></span>.</p>
       </div>
       <div class="comm-section">
         <div class="comm-title">Sector</div>
-        <p class="comm-text">The Energy sector leads the market higher. The Energy Sector SPDR (XLE) has reached −67 in Zone 6, while the United States Energy Fund (USO) has followed suit. The Utility Sector SPDR (XLU) trails the pack at +6 in Zone 3 on a 90-day basis.</p>
+        <p class="comm-text">Technology leads the market higher. The Information Technology ETF (XLK) has reached <span data-mock="XLK ir90"></span> in <span data-mock="XLK zone90"></span>, and Energy (XLE) follows at <span data-mock="XLE ir90"></span>. The Utilities ETF (XLU) trails the pack at <span data-mock="XLU ir90"></span> in <span data-mock="XLU zone90"></span> on a 90-day basis.</p>
       </div>
       <div class="comm-section">
         <div class="comm-title">Stock</div>
-        <p class="comm-text">Twenty-six percent of issues in our database have reached Zone 5, while 13% are currently in Zone 6 on a 90-day basis. Boeing (BA) and Chevron (CVX) lead the pack. Nvidia (NVDA) and Nike (NKE) are the weakest names, both deep in Zone 6.</p>
+        <p class="comm-text"><span id="pct5"></span> percent of the stocks in our database have reached Zone 5, and <span id="pct6"></span> percent are in Zone 6 on a 90-day basis. Intuit (INTU) and Exxon Mobil (XOM) are the strongest names. AbbVie (ABBV) is one of the weakest, at <span data-mock="ABBV ir90"></span> in Zone 1.</p>
       </div>
     </div>
 
@@ -949,38 +951,12 @@ body {
 /* ══════════════════════════════════════
    DIA MEMBER DATA
 ══════════════════════════════════════ */
+{const a=MOCK.stocks(),pc=z=>Math.round(a.filter(r=>MOCK.zone(r.ir)===z).length*100/a.length);
+ document.getElementById('pct5').textContent=pc(5);document.getElementById('pct6').textContent=pc(6);}
 const DIA_DATA = [
-  { sym:'AAPL', name:'Apple Inc',           ir90: -35, ir10: -28 },
-  { sym:'AMGN', name:'Amgen Inc',           ir90:  55, ir10:  48 },
-  { sym:'AMZN', name:'Amazon.com Inc',      ir90: -12, ir10:  -8 },
-  { sym:'AXP',  name:'American Express',    ir90:  67, ir10:  72 },
-  { sym:'BA',   name:'Boeing Co',           ir90:  91, ir10:  85 },
-  { sym:'CAT',  name:'Caterpillar Inc',     ir90:  78, ir10:  68 },
-  { sym:'CRM',  name:'Salesforce Inc',      ir90: -55, ir10: -48 },
-  { sym:'CSCO', name:'Cisco Systems',       ir90:  42, ir10:  38 },
-  { sym:'CVX',  name:'Chevron Corp',        ir90:  85, ir10:  78 },
-  { sym:'DIA',  name:'DJIA ETF',            ir90: -14, ir10: -10, isWhite: true },
-  { sym:'DIS',  name:'Walt Disney Co',      ir90:   5, ir10:  12 },
-  { sym:'GS',   name:'Goldman Sachs',       ir90:  45, ir10:  38 },
-  { sym:'HD',   name:'Home Depot Inc',      ir90:  34, ir10:  28 },
-  { sym:'HON',  name:'Honeywell Intl',      ir90:  22, ir10:  18 },
-  { sym:'IBM',  name:'Intl Business Mach',  ir90:  62, ir10:  55 },
-  { sym:'JNJ',  name:'Johnson & Johnson',   ir90:  38, ir10:  32 },
-  { sym:'JPM',  name:'JP Morgan Chase',     ir90: -18, ir10: -12 },
-  { sym:'KO',   name:'Coca-Cola Co',        ir90:  18, ir10:  22 },
-  { sym:'MCD',  name:"McDonald's Corp",     ir90:   8, ir10:  14 },
-  { sym:'MMM',  name:'3M Co',               ir90:  48, ir10:  42 },
-  { sym:'MRK',  name:'Merck & Co',          ir90:  72, ir10:  65 },
-  { sym:'MSFT', name:'Microsoft Corp',      ir90: -22, ir10: -15 },
-  { sym:'NKE',  name:'Nike Inc',            ir90: -62, ir10: -55 },
-  { sym:'NVDA', name:'Nvidia Corp',         ir90: -72, ir10: -68 },
-  { sym:'PG',   name:'Procter & Gamble',    ir90:  15, ir10:   8 },
-  { sym:'SHW',  name:'Sherwin-Williams',    ir90: -45, ir10: -38 },
-  { sym:'TRV',  name:'Travelers Cos',       ir90:  28, ir10:  35 },
-  { sym:'UNH',  name:'United Health Grp',   ir90:  12, ir10:  18 },
-  { sym:'V',    name:'Visa Inc',            ir90:  -8, ir10: -14 },
-  { sym:'VZ',   name:'Verizon Commun',      ir90:  68, ir10:  62 },
-  { sym:'WMT',  name:'Walmart Inc',         ir90: -28, ir10: -22 },
+  ...MOCK.rows('AAPL AMGN AMZN AXP BA CAT CRM CSCO CVX'),
+  MOCK.row('DIA',{isWhite:true}),
+  ...MOCK.rows('DIS GS HD HON IBM JNJ JPM KO MCD MMM MRK MSFT NKE NVDA PG SHW TRV UNH V VZ WMT'),
 ];
 
 /* ══════════════════════════════════════

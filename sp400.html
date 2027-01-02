@@ -10,6 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#08111e;color:#b8cce0;font-family:'Rajdhani',sans-serif;font-size:14px}
@@ -327,81 +329,24 @@ function getSlotInfo(ir){
 }
 
 // ── DATA ──────────────────────────────────────────────────────────────
-const MID_IR_90=-15;
+const MID_IR_90=MOCK.get('MID').ir90;
 
 const MKT_DATA=[
-  {symbol:'SPX', name:'S&P 500',                          ir_90:-22,ir_10:-18},
-  {symbol:'XOE', name:'S&P 500 Equal',                    ir_90:-18,ir_10:-24},
-  {symbol:'OEX', name:'S&P 100',                          ir_90:-20,ir_10:-16},
-  {symbol:'MID', name:'S&P MidCap 400',                   ir_90:-15,ir_10:-11,northStar:true},
-  {symbol:'SML', name:'S&P SmallCap 600',                 ir_90:-8, ir_10:-14,smlSpecial:true},
-  {symbol:'RPV', name:'S&P 500 Pure Value ETF',           ir_90:-35,ir_10:-28},
-  {symbol:'RPG', name:'S&P 500 Pure Growth ETF',          ir_90:12, ir_10:8},
-  {symbol:'XOEF',name:'S&P 500 ex S&P 100 ETF',          ir_90:-14,ir_10:-20},
-  {symbol:'RZV', name:'S&P SmallCap 600 Pure Value ETF',  ir_90:-42,ir_10:-38},
-  {symbol:'RZG', name:'S&P SmallCap 600 Pure Growth ETF', ir_90:8,  ir_10:14},
-  {symbol:'RFV', name:'S&P MidCap 400 Pure Value ETF',    ir_90:-38,ir_10:-32},
-  {symbol:'RFG', name:'S&P MidCap 400 Pure Growth ETF',   ir_90:18, ir_10:22},
-  {symbol:'SPMO',name:'S&P 500 Momentum ETF',             ir_90:-28,ir_10:-22},
-  {symbol:'SPHQ',name:'S&P 500 Quality ETF',              ir_90:-19,ir_10:-15},
-  {symbol:'RWL', name:'S&P 500 Revenue ETF',              ir_90:-25,ir_10:-19},
-  {symbol:'SPHD',name:'S&P 500 High Div/Low Vol ETF',     ir_90:5,  ir_10:2},
-  {symbol:'XMMO',name:'S&P MidCap Momentum ETF',          ir_90:-33,ir_10:-26},
-  {symbol:'XMHQ',name:'S&P MidCap Quality ETF',           ir_90:-21,ir_10:-17},
-  {symbol:'RWK', name:'S&P MidCap 400 Revenue ETF',       ir_90:-16,ir_10:-12},
-  {symbol:'XMLV',name:'S&P MidCap Low Volatility ETF',    ir_90:22, ir_10:18},
-  {symbol:'EWMC',name:'S&P MidCap 400 Equal Weight ETF',  ir_90:-12,ir_10:-8},
-  {symbol:'XSHD',name:'S&P SmallCap High Div/Low Vol ETF',ir_90:35, ir_10:28},
-  {symbol:'XSMO',name:'S&P SmallCap Momentum ETF',        ir_90:-30,ir_10:-24},
-  {symbol:'XSHQ',name:'S&P SmallCap Quality ETF',         ir_90:-10,ir_10:-6},
-  {symbol:'RWJ', name:'S&P SmallCap 600 Revenue ETF',     ir_90:-27,ir_10:-22},
-  {symbol:'EQWL',name:'S&P 100 Equal Weight ETF',         ir_90:-17,ir_10:-14},
-  {symbol:'EWSC',name:'S&P SmallCap 600 Equal Weight ETF',ir_90:-5, ir_10:-10},
+  ...MOCK.rows('SPX XOE OEX'),
+  MOCK.row('MID',{northStar:true}),
+  MOCK.row('SML',{smlSpecial:true}),
+  ...MOCK.rows('RPV RPG XOEF RZV RZG RFV RFG SPMO SPHQ RWL SPHD XMMO XMHQ RWK XMLV EWMC XSHD XSMO XSHQ RWJ EQWL EWSC'),
 ];
 
 const SEC_DATA=[
-  {symbol:'MID', name:'S&P MidCap 400',                   ir_90:-15,ir_10:-11,northStar:true},
-  {symbol:'IJH', name:'S&P Mid-Cap ETF',                   ir_90:-22,ir_10:-18},
-  {symbol:'IJK', name:'S&P Mid-Cap 400 Growth ETF',        ir_90:15, ir_10:20},
-  {symbol:'IJJ', name:'S&P Mid-Cap 400 Value ETF',         ir_90:-32,ir_10:-26},
-  {symbol:'SPMD',name:'S&P 400 MidCap ETF',               ir_90:-18,ir_10:-14},
-  {symbol:'MDYV',name:'S&P MidCap 400 Value ETF',          ir_90:-29,ir_10:-24},
-  {symbol:'MDYG',name:'MidCap 400 Growth ETF',             ir_90:8,  ir_10:14},
-  {symbol:'IMCV',name:'Mid-Cap Value ETF',                 ir_90:-35,ir_10:-30},
-  {symbol:'IMCG',name:'Mid-Cap Growth ETF',                ir_90:12, ir_10:18},
-  {symbol:'AMMO',name:'S&P MidCap Momentum ETF',           ir_90:-28,ir_10:-22},
-  {symbol:'RWK', name:'MidCap 400 Revenue ETF',            ir_90:-25,ir_10:-20},
-  {symbol:'RFV', name:'S&P MidCap 400 Pure Value ETF',     ir_90:-38,ir_10:-32},
-  {symbol:'RFG', name:'S&P MidCap 400 Pure Growth ETF',    ir_90:18, ir_10:22},
-  {symbol:'XMMO',name:'S&P MidCap Momentum ETF',           ir_90:-33,ir_10:-26},
-  {symbol:'XMHQ',name:'S&P MidCap Quality ETF',            ir_90:-21,ir_10:-17},
-  {symbol:'XMLV',name:'S&P MidCap Low Volatility ETF',     ir_90:22, ir_10:18},
-  {symbol:'EWMC',name:'S&P MidCap 400 Equal Weight ETF',   ir_90:-12,ir_10:-8},
+  MOCK.row('MID',{northStar:true}),
+  ...MOCK.rows('IJH IJK IJJ SPMD MDYV MDYG IMCV IMCG AMMO RWK RFV RFG XMMO XMHQ XMLV EWMC'),
 ];
 
-// ── STOCK DATA (400 generated) ────────────────────────────────────────
-(function(){
-  let seed=42;
-  function rand(){seed=(seed*1664525+1013904223)&0xffffffff;return(seed>>>0)/0xffffffff;}
-  function gauss(mean,std){
-    let u=0,v=0;while(u===0)u=rand();while(v===0)v=rand();
-    return Math.round(Math.max(-99,Math.min(99,mean+std*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v))));
-  }
-  const tickers=[],used=new Set(['MID']);
-  const alpha='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  outer:for(let a=0;a<26;a++)for(let b=0;b<26;b++)for(let c=0;c<26;c++){
-    const t=alpha[a]+alpha[b]+alpha[c];
-    if(!used.has(t)){used.add(t);tickers.push(t);}
-    if(tickers.length>=400)break outer;
-  }
-  window.STK_DATA=tickers.map(sym=>({
-    symbol:sym,name:sym+' Corp',
-    ir_90:gauss(-10,28),ir_10:gauss(-8,35),ir_90_3mo:gauss(8,18)
-  }));
-  const sorted=[...window.STK_DATA].sort((a,b)=>a.ir_90-b.ir_90);
-  window.STRONGEST_30=sorted.slice(0,30);
-  window.WEAKEST_30=sorted.slice(-30).reverse();
-})();
+// ── STOCK DATA  ────────────────────────────────────────
+window.STK_DATA=MOCK.stocks(o=>o.stock===2);
+window.WEAKEST_30=[...STK_DATA].sort((a,b)=>b.ir_90-a.ir_90).slice(0,30);
+window.STRONGEST_30=[...STK_DATA].sort((a,b)=>a.ir_90-b.ir_90).slice(0,30);
 
 // ── HISTOGRAM BUILDER ─────────────────────────────────────────────────
 function buildHistogram(svgId,members){
@@ -483,8 +428,7 @@ function buildDensityHistogram(svgId,members,indexIR){
   const W=920,OW=28,BX=OW,BW=W-2*OW,ZW=BW/6,SP=BW/24;
   const BY=220,H=BY+63,LY_R=BY+18,LY_Z=BY+31;
   el.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const counts=Array(24).fill(0);
-  members.forEach(m=>{if(m.ir_90>99||m.ir_90<-99)return;const{z,s}=getSlotInfo(m.ir_90);counts[z*4+s]++;});
+  const counts=MOCK.counts.MID;
   const maxC=Math.max(...counts);
   const fid=svgId.replace(/[^a-z0-9]/gi,'');
   let svg=`<defs><filter id="gl${fid}"><feGaussianBlur stdDeviation="2.8" result="b"/>
@@ -602,16 +546,11 @@ function attachTooltip(svgEl){
 
 // ── COMBO CHARTS ────────────────────────────────────────────────────────
 Chart.defaults.color='#5a7a9a';Chart.defaults.borderColor='rgba(255,255,255,0.06)';
-function genDates30(){
-  const d=[];let cur=new Date(),n=0;
-  while(n<30){if(cur.getDay()!==0&&cur.getDay()!==6){d.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}cur.setDate(cur.getDate()-1);}
-  return d;
-}
-const DATES30=genDates30();
+const DATES30=MOCK.dates.slice(-30);
 function buildZoneChart(cid,z90,z10){
   const ctx=document.getElementById(cid);if(!ctx)return;
   new Chart(ctx,{type:'bar',data:{labels:DATES30,datasets:[
-    {type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[z-1]+'99'),borderColor:z90.map(z=>ZCL[z-1]),borderWidth:1,order:2},
+    {type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[Math.round(z)-1]+'99'),borderColor:z90.map(z=>ZCL[Math.round(z)-1]),borderWidth:1,order:2},
     {type:'line',label:'10-Day Zone',data:z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2.5,pointHoverRadius:4,borderWidth:1.8,fill:false,tension:0.3,order:1}
   ]},options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:2,right:4,top:4,bottom:2}},
     plugins:{legend:{display:true,position:'top',labels:{color:'#5a7a9a',font:{family:"'Courier New',monospace",size:9},boxWidth:12,padding:8}}},
@@ -628,18 +567,18 @@ function buildZoneChart(cid,z90,z10){
         grid:{color:'rgba(255,255,255,0.03)'},border:{color:'#243c58'}}
     }}});
 }
-const RFV_Z90=[4,4,5,5,4,4,4,5,5,5,4,4,4,5,5,4,4,4,5,5,4,4,5,5,4,4,4,5,4,4];
-const RFV_Z10=[5,5,4,4,5,5,6,5,5,4,4,5,5,5,4,4,5,6,5,4,4,5,6,5,5,4,4,5,5,4];
-const RFG_Z90=[3,3,4,3,3,3,4,4,3,3,3,4,4,3,3,3,4,4,3,3,4,3,3,4,4,3,3,3,3,4];
-const RFG_Z10=[3,4,4,3,3,4,4,3,3,3,4,4,3,3,4,3,3,4,4,3,3,3,4,4,3,3,4,4,3,3];
-const XMMO_Z90=[3,3,4,4,3,3,4,4,3,3,4,4,3,3,4,4,3,3,3,4,4,3,3,4,4,3,3,3,4,4];
-const XMMO_Z10=[4,4,3,3,4,4,3,3,4,4,3,3,4,4,3,3,4,4,4,3,3,4,4,3,3,4,4,4,3,3];
-const XMHQ_Z90=[3,3,3,4,4,3,3,3,4,4,3,3,3,4,4,3,3,4,4,3,3,3,4,4,3,3,3,3,4,4];
-const XMHQ_Z10=[4,3,3,3,4,4,3,3,3,4,4,3,3,4,3,3,4,4,3,3,3,4,4,3,3,3,4,4,3,3];
-const IJH_Z90 =[4,4,4,3,3,4,4,4,4,3,3,4,4,4,4,3,3,4,4,4,4,3,3,3,4,4,4,3,3,4];
-const IJH_Z10 =[4,5,4,4,3,3,4,5,5,4,4,3,3,4,5,4,4,3,3,4,5,4,4,3,3,4,4,4,3,4];
-const EWMC_Z90=[4,4,4,4,3,3,3,4,4,4,4,3,3,4,4,4,4,3,3,4,4,3,3,3,4,4,4,3,3,4];
-const EWMC_Z10=[5,4,4,4,3,3,3,5,5,4,3,3,3,5,5,4,4,3,3,3,5,4,4,3,3,4,5,4,3,4];
+const RFV_Z90=MOCK.z('RFV','a');
+const RFV_Z10=MOCK.z('RFV','b');
+const RFG_Z90=MOCK.z('RFG','a');
+const RFG_Z10=MOCK.z('RFG','b');
+const XMMO_Z90=MOCK.z('XMMO','a');
+const XMMO_Z10=MOCK.z('XMMO','b');
+const XMHQ_Z90=MOCK.z('XMHQ','a');
+const XMHQ_Z10=MOCK.z('XMHQ','b');
+const IJH_Z90=MOCK.z('IJH','a');
+const IJH_Z10=MOCK.z('IJH','b');
+const EWMC_Z90=MOCK.z('EWMC','a');
+const EWMC_Z10=MOCK.z('EWMC','b');
 
 // ── INIT ────────────────────────────────────────────────────────────────
 window.addEventListener('DOMContentLoaded',()=>{

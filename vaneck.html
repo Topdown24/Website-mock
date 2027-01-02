@@ -92,6 +92,8 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 </style>
 <style>.sidebar-scroll::after{content:"";display:block;height:44px;margin:10px 8px 6px;border:1px solid var(--border,#1a2d44);border-radius:3px;background:rgba(255,255,255,0.02)}/*tdp-sbfoot*/</style>
 <link rel="stylesheet" href="header.css">
+
+<script src="mockdata.js"></script>
 </head>
 <body>
 
@@ -272,48 +274,10 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-ui);font-size
 // Zone 6 (-67–99): NODE,IBOT,DAPP,BBH,SDMHX
 
 const ALL_DATA = [
-  {t:'HODL', name:'Bitcoin Trust',                    ir90: 88,ir10: 82,ir90_3mo: 62,ir10_3mo: 55},
-  {t:'VSOL', name:'Solana ETF',                       ir90: 85,ir10: 78,ir90_3mo: 58,ir10_3mo: 52},
-  {t:'VVAX', name:'Avalanche ETF',                    ir90: 78,ir10: 72,ir90_3mo: 52,ir10_3mo: 45},
-  {t:'GDX',  name:'Gold Miners ETF',                  ir90: 72,ir10: 68,ir90_3mo: 48,ir10_3mo: 42},
-  {t:'GDXJ', name:'Junior Gold Miners ETF',           ir90: 68,ir10: 65,ir90_3mo: 45,ir10_3mo: 38},
-  {t:'ETHV', name:'Ethereum ETF',                     ir90: 65,ir10: 58,ir90_3mo: 42,ir10_3mo: 35},
-  {t:'REMX', name:'Rare Earth & Strategic Metals ETF',ir90: 62,ir10: 55,ir90_3mo: 38,ir10_3mo: 32},
-  {t:'SLX',  name:'Steel ETF',                        ir90: 55,ir10: 48,ir90_3mo: 32,ir10_3mo: 25},
-  {t:'EMET', name:'Copper & Green Metals ETF',        ir90: 52,ir10: 45,ir90_3mo: 28,ir10_3mo: 22},
-  {t:'NLR',  name:'Uranium & Nuclear ETF',            ir90: 48,ir10: 42,ir90_3mo: 25,ir10_3mo: 18},
-  {t:'MOO',  name:'Agribusiness ETF',                 ir90: 42,ir10: 38,ir90_3mo: 18,ir10_3mo: 12},
-  {t:'CRAK', name:'Oil Refiners ETF',                 ir90: 38,ir10: 35,ir90_3mo: 15,ir10_3mo:  8},
-  {t:'HAP',  name:'Natural Resources ETF',            ir90: 32,ir10: 28,ir90_3mo: 12,ir10_3mo:  5},
-  {t:'SMOG', name:'Low Carbon Energy ETF',            ir90: 28,ir10: 22,ir90_3mo:  8,ir10_3mo:  2},
-  {t:'AFK',  name:'Africa Index ETF',                 ir90: 22,ir10: 18,ir90_3mo:  5,ir10_3mo: -2},
-  {t:'BRF',  name:'Brazil Small-Cap ETF',             ir90: 18,ir10: 15,ir90_3mo:  2,ir10_3mo: -5},
-  {t:'HYD',  name:'High Yield Muni ETF',              ir90: 15,ir10: 12,ir90_3mo: -2,ir10_3mo: -8},
-  {t:'VNM',  name:'Vietnam ETF',                      ir90: 12,ir10:  8,ir90_3mo: -5,ir10_3mo:-12},
-  {t:'SHYD', name:'Short High Yield Muni ETF',        ir90:  8,ir10:  5,ir90_3mo: 22,ir10_3mo: 18},
-  {t:'MLN',  name:'Long Muni ETF',                    ir90:  5,ir10:  2,ir90_3mo: 18,ir10_3mo: 15},
-  {t:'ITM',  name:'Intermediate Muni ETF',            ir90: -5,ir10: -8,ir90_3mo: 12,ir10_3mo:  8},
-  {t:'IDX',  name:'Indonesia Index ETF',              ir90: -8,ir10:-12,ir90_3mo:  8,ir10_3mo:  5},
-  {t:'BJK',  name:'Gaming ETF',                       ir90:-12,ir10:-15,ir90_3mo:  5,ir10_3mo:  2},
-  {t:'ESPO', name:'Video Gaming & eSports ETF',       ir90:-15,ir10:-18,ir90_3mo:  2,ir10_3mo: -2},
-  {t:'ISRA', name:'Israel ETF',                       ir90:-22,ir10:-25,ir90_3mo: -5,ir10_3mo:-10},
-  {t:'GLIN', name:'India Growth Leaders ETF',         ir90:-25,ir10:-28,ir90_3mo:-10,ir10_3mo:-15},
-  {t:'RTH',  name:'Retail ETF',                       ir90:-28,ir10:-32,ir90_3mo:-15,ir10_3mo:-20},
-  {t:'DGIN', name:'Digital India ETF',                ir90:-32,ir10:-35,ir90_3mo:-18,ir10_3mo:-22},
-  {t:'PPH',  name:'Pharmaceutical ETF',               ir90:-35,ir10:-38,ir90_3mo:-22,ir10_3mo:-28},
-  {t:'EVX',  name:'Environmental Services ETF',       ir90:-42,ir10:-45,ir90_3mo:-28,ir10_3mo:-32},
-  {t:'SMH',  name:'Semiconductor ETF',                ir90:-45,ir10:-48,ir90_3mo:-32,ir10_3mo:-38},
-  {t:'RAXX', name:'Real Assets ETF',                  ir90:-48,ir10:-52,ir90_3mo:-35,ir10_3mo:-42},
-  {t:'DESK', name:'Office & Commercial REIT ETF',     ir90:-55,ir10:-58,ir90_3mo:-42,ir10_3mo:-48},
-  {t:'DIH',  name:'Oil Services ETF',                 ir90:-62,ir10:-65,ir90_3mo:-48,ir10_3mo:-55},
-  {t:'NODE', name:'Onchain Economy ETF',              ir90:-68,ir10:-72,ir90_3mo:-55,ir10_3mo:-62},
-  {t:'IBOT', name:'Robotics ETF',                     ir90:-72,ir10:-75,ir90_3mo:-58,ir10_3mo:-65},
-  {t:'DAPP', name:'Digital Transformation ETF',       ir90:-78,ir10:-82,ir90_3mo:-62,ir10_3mo:-68},
-  {t:'BBH',  name:'Biotech ETF',                      ir90:-82,ir10:-85,ir90_3mo:-65,ir10_3mo:-72},
-  {t:'SDMHX',name:'Fabless Semiconductor ETF',        ir90:-88,ir10:-92,ir90_3mo:-72,ir10_3mo:-78}
+  ...MOCK.rows('HODL VSOL VVAX GDX GDXJ ETHV REMX SLX EMET NLR MOO CRAK HAP SMOG AFK BRF HYD VNM SHYD MLN ITM IDX BJK ESPO ISRA GLIN RTH DGIN PPH EVX SMH RAXX DESK DIH NODE IBOT DAPP BBH SMHX')
 ];
 
-const WITH_TICKERS  = ['RTH','SDMHX','SMH','PPH','NODE','IBOT','EVX','DAPP','BBH','DESK','GDX','HAP','NLR','DIH','RAXX'];
+const WITH_TICKERS  = ['RTH','SMHX','SMH','PPH','NODE','IBOT','EVX','DAPP','BBH','DESK','GDX','HAP','NLR','DIH','RAXX'];
 const WITH_DATA     = ALL_DATA.filter(d => WITH_TICKERS.includes(d.t));
 const WITHOUT_DATA  = ALL_DATA.filter(d => !WITH_TICKERS.includes(d.t));
 
@@ -400,7 +364,7 @@ const HISTO_ZONES = [
       [{tr:'DAP',full:'DAPP',name:'Digital Transformation ETF',ir90:-78},
        {tr:'BBH',full:'BBH', name:'Biotech ETF',ir90:-82}],
       // S3 -83 to -90: SDMHX(-88)
-      [{tr:'SDM',full:'SDMHX',name:'Fabless Semiconductor ETF',ir90:-88}],
+      [{tr:'SDM',full:'SMHX',name:'Fabless Semiconductor ETF',ir90:-88}],
       // S4 empty
       []
     ]}

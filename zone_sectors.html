@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
+<script src="mockseries.js"></script>
 <style>
 :root {
   --bg:          #08111e;
@@ -244,87 +246,50 @@ function trunc(s, n)   { return s.length > n ? s.slice(0,n)+'…' : s; }
 function navTo(url, w) { if (window.innerWidth < 768) location.href = url; else window.open(url, w); }
 
 // ── Dates ──
-function genDates30() {
-  const d = []; let c = new Date(); let n = 0;
-  while (n < 30) { if (c.getDay()!==0&&c.getDay()!==6){d.unshift(c.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;} c.setDate(c.getDate()-1); }
-  return d;
-}
-const DATES30 = genDates30();
+const DATES30 = MOCK.dates.slice(-30);
 
 // ── Phase Chart ──
-const PHASE_IR = 14;
-const PHASE_COMMENT = 'The Phase Chart is in Zone 3 with a reading of +14. The market remains slightly oversold on the 120-point scale, consistent with measured bullish positioning. Monitor for a move toward Zone 4 as the mean is approached.';
+// This page uses the 60-point scale. MOCK.r60 puts a reading on it and keeps it in the same Zone.
+const PHASE_IR = MOCK.r60(MOCK.s.PHASE.a.slice(-1)[0]);
+const PHASE_COMMENT = `The Phase Chart is in Zone ${irToZone120(PHASE_IR)} with a reading of ${MOCK.fmt(PHASE_IR)}. The market is a little overbought, which is normal when prices are rising, and it is still well short of Zone 6.`;
 
-// ── Sector data ──
+// ── Sector data: each sector is the average of its own stocks ──
 const SECTOR_DATA = [
-  {id:'aerospace', name:'Aerospace/Defense',        ir: 32, mo3:-18},
-  {id:'autos',     name:'Autos/EVs',                ir: 51, mo3:-38},
-  {id:'biotech',   name:'Biotechnology',             ir: 44, mo3:-11},
-  {id:'building',  name:'Building/Construction',    ir: 28, mo3: 39},
-  {id:'chemicals', name:'Chemicals/Materials',      ir: 38, mo3:-22},
-  {id:'cloud',     name:'Cloud/Internet',           ir:-22, mo3: 31},
-  {id:'consumer',  name:'Consumer Staples',         ir: -8, mo3: 17},
-  {id:'renew',     name:'Energy (Renewable)',       ir: 55, mo3:-42},
-  {id:'trad',      name:'Energy (Traditional)',     ir: 47, mo3:-31},
-  {id:'finance',   name:'Financials',               ir:-34, mo3: 28},
-  {id:'industrial',name:'Industrials/Machinery',    ir:  8, mo3: -4},
-  {id:'leisure',   name:'Leisure/Entertainment',    ir:-15, mo3: 22},
-  {id:'metals',    name:'Metals/Mining',            ir: 42, mo3:-35},
-  {id:'misc',      name:'Miscellaneous',            ir:-11, mo3:  8},
-  {id:'pharma',    name:'Pharmaceuticals',          ir:-28, mo3: 24},
-  {id:'retail',    name:'Retail/E-commerce',        ir:-18, mo3: 14},
-  {id:'semis',     name:'Semiconductors/Hardware',  ir:-38, mo3: 46},
-  {id:'software',  name:'Software/Services',        ir:-24, mo3: 35},
-  {id:'transport', name:'Transportation/Logistics', ir: 23, mo3: -8},
-  {id:'utilities', name:'Utilities',                ir: 14, mo3: 31}
-];
+  {id:'aerospace', name:'Aerospace/Defense', groups:'def'},
+  {id:'autos', name:'Autos/EVs', groups:'auto'},
+  {id:'biotech', name:'Biotechnology', groups:'bio'},
+  {id:'building', name:'Building/Construction', groups:'build home'},
+  {id:'chemicals', name:'Chemicals/Materials', groups:'mat'},
+  {id:'cloud', name:'Cloud/Internet', groups:'net'},
+  {id:'consumer', name:'Consumer Staples', groups:'stap tob'},
+  {id:'renew', name:'Energy (Renewable)', groups:'renew'},
+  {id:'trad', name:'Energy (Traditional)', groups:'oil oils gas'},
+  {id:'finance', name:'Financials', groups:'bank rbank cap ins pay crypto'},
+  {id:'industrial', name:'Industrials/Machinery', groups:'ind'},
+  {id:'leisure', name:'Leisure/Entertainment', groups:'leis rest'},
+  {id:'metals', name:'Metals/Mining', groups:'steel miner cmine lith'},
+  {id:'misc', name:'Miscellaneous', groups:'hc hmo tel reit'},
+  {id:'pharma', name:'Pharmaceuticals', groups:'drug'},
+  {id:'retail', name:'Retail/E-commerce', groups:'retail'},
+  {id:'semis', name:'Semiconductors/Hardware', groups:'semi hard netw'},
+  {id:'software', name:'Software/Services', groups:'soft'},
+  {id:'transport', name:'Transportation/Logistics', groups:'trans air'},
+  {id:'utilities', name:'Utilities', groups:'util'}
+].map(s => {
+  const g = s.groups.split(' '), rows = MOCK.stocks(o => g.includes(o.group));
+  const line = MOCK.avg(rows.map(r => r.sym), 'a');
+  s.ir = MOCK.r60(line[29]); s.mo3 = MOCK.r60(MOCK.mean(rows.map(r => r.mo90)));
+  s.zones30 = line.map(MOCK.pos);
+  const a = rows.map(r => ({sym:r.sym, name:r.name, ir:MOCK.r60(r.ir90), mo3:MOCK.r60(r.mo90)})).sort((x, y) => y.ir - x.ir);
+  s.stocks = {weakest:a.slice(0, 15), strongest:a.slice(-15).reverse()};
+  return s;
+});
 
-const SR_COMMENT = 'This week\'s rotation shows a pronounced energy-versus-technology divergence. Energy sectors (Renewable +55, Traditional +47) lead the oversold rankings while Semiconductors (−38) and Financials (−34) anchor the overbought end. The 3Mo Ago column documents the reversal in progress — every current oversold leader was overbought last quarter. Rotation of this magnitude typically resolves across 6–10 weeks on the 120-point scale.';
-
-// ── Ticker pools ──
-const TPOOL = {
-  aerospace:['LMT','RTX','NOC','GD','BA','HII','TDG','L3H','KTOS','AJRD','SPCE','AXON','CACI','BWXT','VVX'],
-  autos:    ['TSLA','GM','F','RIVN','LCID','NIO','XPEV','LI','HMC','TM','STLA','RACE','PCAR','BLNK','EVGO'],
-  biotech:  ['MRNA','BNTX','REGN','VRTX','BIIB','GILD','ILMN','BEAM','CRSP','EDIT','NTLA','SANA','ALNY','ARGX','INCY'],
-  building: ['DHI','LEN','PHM','TOL','NVR','MDC','TMHC','KBH','BZH','MHO','SKY','LGIH','CVCO','LEGH','GRBK'],
-  chemicals:['LYB','DOW','DD','EMN','ALB','CF','MOS','IFF','RPM','PPG','SHW','OLN','TROX','FUL','HUN'],
-  cloud:    ['AMZN','MSFT','GOOGL','CRM','NOW','SNOW','DDOG','NET','CFLT','GTLB','BILL','ZS','OKTA','MDB','HUBS'],
-  consumer: ['PG','KO','PEP','COST','WMT','MCD','YUM','HSY','GIS','K','CPB','SJM','CHD','CLX','CL'],
-  renew:    ['FSLR','ENPH','SEDG','ARRY','SPWR','RUN','MAXN','CSIQ','NOVA','STEM','BLDP','PLUG','BE','HASI','CWEN'],
-  trad:     ['XOM','CVX','COP','EOG','PXD','DVN','MPC','PSX','VLO','HES','APA','FANG','OXY','HAL','SLB'],
-  finance:  ['JPM','GS','MS','BAC','WFC','C','BLK','SCHW','ICE','CME','COIN','HOOD','LPLA','RJF','AMP'],
-  industrial:['CAT','DE','HON','GE','EMR','ETN','PH','ROK','DOV','XYL','GNRC','RRX','CARR','OTIS','AME'],
-  leisure:  ['DIS','NFLX','LYV','BKNG','EXPE','ABNB','MAR','HLT','MGM','LVS','CZR','WYNN','PENN','DKNG','PLNT'],
-  metals:   ['NEM','FCX','AA','STLD','NUE','X','CLF','MP','RGLD','WPM','PAAS','HL','CDE','EGO','AG'],
-  misc:     ['BRK','CVS','UNH','ABBV','ABT','MDT','BSX','EW','BAX','STE','ISRG','HOLX','PKI','MASI','ALGN'],
-  pharma:   ['JNJ','PFE','MRK','LLY','AZN','BMY','AMGN','ABBV','SNY','GSK','NVS','RHHBY','TAK','VTRS','PRGO'],
-  retail:   ['TGT','COST','HD','LOW','TJX','ROST','DLTR','DG','NKE','UAA','LULU','COLM','CROX','SKX','BOOT'],
-  semis:    ['NVDA','AMD','INTC','QCOM','AVGO','TXN','MU','LRCX','AMAT','KLAC','MRVL','ON','SWKS','QRVO','WOLF'],
-  software: ['MSFT','ORCL','SAP','ADBE','INTU','ANSS','CDNS','SNPS','CTSH','EPAM','GLOB','PRFT','MTSI','CDAY','PCTY'],
-  transport:['UPS','FDX','CSX','NSC','UNP','DAL','UAL','AAL','LUV','JBLU','JBHT','CHRW','XPO','SAIA','ODFL'],
-  utilities:['NEE','DUK','SO','AEP','EXC','SRE','XEL','PPL','ED','EIX','AEE','CNP','NI','LNT','PNW']
-};
-
-function genSectorZones(cur, mo3) {
-  const endZ = irToZone120(cur), startIR = mo3 + (cur-mo3)*0.67, zones=[];
-  for (let i=0;i<30;i++){const t=i/29,iIR=startIR+(cur-startIR)*t;let z=irToZone120(iIR);if(Math.random()<.28)z=Math.max(1,Math.min(6,z+(Math.random()<.5?1:-1)));zones.push(Math.max(1,Math.min(6,z)));}
-  zones[29]=endZ; return zones;
-}
-
-function genStocks(id, ir) {
-  const t=TPOOL[id]||[], wB=Math.min(58,Math.max(22,ir+8)), sB=Math.max(-58,Math.min(-12,-Math.abs(ir)+5));
-  const w=[],s=[];
-  for(let i=0;i<15;i++){
-    const wIR=Math.round(wB+(Math.random()*18-9)),wM=Math.round(-wB+(Math.random()*16-8));
-    w.push({sym:t[i]||`W${i+1}`,name:'Issue Name '+(i+1),ir:Math.min(60,Math.max(1,wIR)),mo3:Math.max(-60,Math.min(-1,wM))});
-    const sIR=Math.round(sB-(Math.random()*12)),sM=Math.round(-sB+(Math.random()*12));
-    s.push({sym:t[i]?'S'+t[i].slice(0,3):`S${i+1}`,name:'Issue Name '+(i+16),ir:Math.max(-60,Math.min(-1,sIR)),mo3:Math.min(60,Math.max(1,sM))});
-  }
-  w.sort((a,b)=>b.ir-a.ir); s.sort((a,b)=>a.ir-b.ir);
-  return {weakest:w,strongest:s};
-}
-
-SECTOR_DATA.forEach(s=>{s.zones30=genSectorZones(s.ir,s.mo3);s.stocks=genStocks(s.id,s.ir);});
+const SR_COMMENT = (() => {
+  const a = [...SECTOR_DATA].sort((x, y) => y.ir - x.ir), t = s => `${s.name} (${MOCK.fmt(s.ir)})`, n = a.length;
+  return `${t(a[0])}, ${t(a[1])} and ${t(a[2])} are the weakest sectors. ${t(a[n-1])}, ${t(a[n-2])} and ${t(a[n-3])} are the strongest. ` +
+    `Three months ago it was the other way around: ${a[0].name} read ${MOCK.fmt(a[0].mo3)} and ${a[n-1].name} read ${MOCK.fmt(a[n-1].mo3)}.`;
+})();
 
 // ── THERMOMETER ──
 // Zone 6 (red/overbought) at TOP · Zone 1 (green/oversold) at BOTTOM
@@ -527,7 +492,7 @@ function renderT1W(id) {
 function buildSectorChart(cid, zones, dates) {
   const ctx=document.getElementById(cid); if(!ctx)return;
   new Chart(ctx,{type:'bar',data:{labels:dates,datasets:[{data:zones,
-    backgroundColor:zones.map(z=>ZCL[z-1]+'99'),borderColor:zones.map(z=>ZCL[z-1]),borderWidth:1}]},
+    backgroundColor:zones.map(z=>ZCL[Math.round(z)-1]+'99'),borderColor:zones.map(z=>ZCL[Math.round(z)-1]),borderWidth:1}]},
     options:{responsive:true,maintainAspectRatio:false,
       layout:{padding:{left:2,right:4,top:4,bottom:2}},
       plugins:{legend:{display:false}},
