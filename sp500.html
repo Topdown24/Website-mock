@@ -10,6 +10,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
 <script src="mockdata.js"></script>
+<script src="strategy.js"></script>
+<script src="mockiv.js"></script>
 <script src="mockseries.js"></script>
 
 <style>
@@ -318,25 +320,25 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
   <div class="sp-sec-hdr">
     <div class="sec-title-box">
       <div class="sec-title">S&amp;P 500 (SPX) Option Strategies</div>
-      <div class="sec-desc">Follow SPX option index action by comparing the Implied Risk rating of the SPX to the activity of the SPX Option Strategy Indexes</div>
+      <div class="sec-desc">See where SPX options are expensive or cheap, and which strategy fits each sector</div>
     </div>
   </div>
   <div class="gate-note">⚠ PRODUCTION NOTE — This section is gated for Options Tier subscribers only. Content rendered fully for development and review.</div>
   <div class="sp-body">
     <div class="sp-lh">
       <div class="lh-hdr">
-        <div class="lh-title-row"><span class="lh-title">Option Strategy Indexes</span></div>
+        <div class="lh-title-row"><span class="lh-title">SPX Stocks by Implied Volatility</span></div>
         <div class="lh-btns">
-          <button class="lh-btn active" data-grp="strat" data-period="90" onclick="handleLHPeriod(this)">90-Day</button>
-          <button class="lh-btn"        data-grp="strat" data-period="10" onclick="handleLHPeriod(this)">10-Day</button>
+          <button class="lh-btn active" data-iv="h" onclick="stockIV(this)">30 Highest</button>
+          <button class="lh-btn"        data-iv="l" onclick="stockIV(this)">30 Lowest</button>
         </div>
       </div>
       <div class="lh-scroll">
         <table class="lh-table">
           <thead><tr>
             <th>Ticker</th><th>Name</th>
-            <th class="sortable sort-active" id="strat-lh-th" onclick="handleLHSort('strat')" style="text-align:center">IR <span class="sort-arrow active" id="strat-lh-arr">↓</span></th>
-            <th style="text-align:center">Zn</th>
+            <th style="text-align:center">IV</th>
+            <th style="text-align:center">Score</th>
           </tr></thead>
           <tbody id="strat-lh-tbody"></tbody>
         </table>
@@ -344,25 +346,22 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
     </div>
     <div class="sp-right">
       <div>
-        <div class="hl">SPX Option Strategy Indexes — 90-Day Implied Risk Histogram</div>
+        <div class="hl">SPX and Sector ETFs — 90-Day Implied Risk Histogram</div>
         <div class="hsb"><svg id="histo-strat" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg></div>
       </div>
       <div class="two-rt">
         <div class="rt-wrap">
           <div class="rt-hdr">
-            <span class="rt-title">Strategy Indexes</span>
-            <div class="rt-btns">
-              <button class="rt-btn active" data-grp="strat-a" data-period="90" onclick="handleRTPeriod(this)">90-Day</button>
-              <button class="rt-btn"        data-grp="strat-a" data-period="10" onclick="handleRTPeriod(this)">10-Day</button>
-            </div>
+            <span class="rt-title">High and Low Implied Volatility</span><span style="font-size:10px;color:#5a7a9a">100 = expensive, 0 = cheap</span>
           </div>
-          <div class="rt-scroll">
+          <div class="rt-scroll" style="max-height:270px">
             <table class="ir-table">
               <thead><tr>
                 <th>Ticker</th><th>Name</th>
-                <th class="sortable sort-active" id="strat-a-rt-th-ir"  onclick="handleRTSort('strat-a','ir')"  style="text-align:center">IR <span class="sort-arrow active" id="strat-a-rt-arr-ir">↓</span></th>
-                <th style="text-align:center">Zn</th>
-                <th class="sortable" id="strat-a-rt-th-3mo" onclick="handleRTSort('strat-a','3mo')" style="text-align:center;padding-left:14px">3Mo Ago <span class="sort-arrow" id="strat-a-rt-arr-3mo">↕</span></th>
+                <th class="sortable" id="hv-th-iv" onclick="sortHV('iv')" style="text-align:center">IV <span class="sort-arrow" id="hv-arr-iv">↕</span></th>
+                <th style="text-align:center">1-Yr Range</th>
+                <th class="sortable sort-active" id="hv-th-sc" onclick="sortHV('sc')" style="text-align:center">Score <span class="sort-arrow active" id="hv-arr-sc">↓</span></th>
+                <th class="sortable" id="hv-th-vs" onclick="sortHV('vs')" style="text-align:center">vs. SPX <span class="sort-arrow" id="hv-arr-vs">↕</span></th>
               </tr></thead>
               <tbody id="strat-a-rt-tbody"></tbody>
             </table>
@@ -370,19 +369,16 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
         </div>
         <div class="rt-wrap">
           <div class="rt-hdr">
-            <span class="rt-title">Premium Income ETFs</span>
-            <div class="rt-btns">
-              <button class="rt-btn active" data-grp="strat-b" data-period="90" onclick="handleRTPeriod(this)">90-Day</button>
-              <button class="rt-btn"        data-grp="strat-b" data-period="10" onclick="handleRTPeriod(this)">10-Day</button>
-            </div>
+            <span class="rt-title">Sector Option Strategies</span>
           </div>
           <div class="rt-scroll">
             <table class="ir-table">
               <thead><tr>
                 <th>Ticker</th><th>Name</th>
-                <th class="sortable sort-active" id="strat-b-rt-th-ir"  onclick="handleRTSort('strat-b','ir')"  style="text-align:center">IR <span class="sort-arrow active" id="strat-b-rt-arr-ir">↓</span></th>
+                <th class="sortable sort-active" id="os-th-ir" onclick="sortOS('ir90')" style="text-align:center">IR <span class="sort-arrow active" id="os-arr-ir90">↓</span></th>
                 <th style="text-align:center">Zn</th>
-                <th class="sortable" id="strat-b-rt-th-3mo" onclick="handleRTSort('strat-b','3mo')" style="text-align:center;padding-left:14px">3Mo Ago <span class="sort-arrow" id="strat-b-rt-arr-3mo">↕</span></th>
+                <th class="sortable" id="os-th-iv" onclick="sortOS('iv')" style="text-align:center">IV <span class="sort-arrow" id="os-arr-iv">↕</span></th>
+                <th>Top Strategy</th>
               </tr></thead>
               <tbody id="strat-b-rt-tbody"></tbody>
             </table>
@@ -436,15 +432,8 @@ const DATA_SEC_FACTOR=[
 ];
 const DATA_SEC_FULL=[...DATA_SEC,...DATA_SEC_FACTOR];
 
-const DATA_STRAT_HISTO=[
-  ...MOCK.rows('SPX BXMN BXM PUT XCLR BFLY RXM SPRO XYLD IVVW PBP PHDG VIN VIF XLCI XLYI XLSI XLEI XLFI XLVI XLII XLBI XLRI XLKI XLUI'),
-];
-const DATA_STRAT_TOGGLE=[
-  ...DATA_STRAT_HISTO,
-  ...MOCK.rows('SXVY VXMT VIXY'),
-];
-const DATA_STRAT_A=[...DATA_STRAT_HISTO.slice(0,14),...DATA_STRAT_TOGGLE.slice(-3)];
-const DATA_STRAT_B=DATA_STRAT_HISTO.slice(14);
+const DATA_STRAT_B=MOCK.rows('XLC XLY XLP XLE XLF XLV XLI XLB XLRE XLK XLU');
+const DATA_STRAT_HISTO=[MOCK.row('SPX'),...DATA_STRAT_B];
 
 /* the 30 weakest and 30 strongest stocks for each period */
 const pickStocks=k=>{const a=MOCK.stocks(o=>o.stock===1).map(r=>({sym:r.sym,name:r.name,ir:r[k]})).sort((x,y)=>y.ir-x.ir);return {w:a.slice(0,30),s:a.slice(-30).reverse()};};
@@ -478,7 +467,7 @@ function getGlobalSlot(ir){
 
 // ── LH TOGGLE ────────────────────────────────────────────────
 const lhSort={},lhPer={};
-const LH_DATA={mkt:DATA_MKT,sec:DATA_SEC_FULL,strat:DATA_STRAT_TOGGLE};
+const LH_DATA={mkt:DATA_MKT,sec:DATA_SEC_FULL};
 function handleLHPeriod(btn){
   const g=btn.dataset.grp;
   btn.closest('.lh-btns').querySelectorAll('.lh-btn').forEach(b=>b.classList.remove('active'));
@@ -541,6 +530,31 @@ function renderRT(g){
     return `<tr><td class="ck">${r.sym}</td><td style="color:#5a7a9a;font-size:10px">${nm}</td><td class="ci"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="cz">${zoneBadge(z)}</td><td style="text-align:center;font-size:10px;padding-left:14px"><span class="${irCls(mo)}">${irFmt(mo)}</span></td></tr>`;
   }).join('');
   updateRTArrows(g);
+}
+// ── IMPLIED VOLATILITY: HIGH AND LOW ────────────────────────
+const SCC=v=>v>=80?'#ddcc00':v<=20?'#88cc44':'#9fb3c8';
+const scTag=v=>`<b style="color:${SCC(v)}">${v}</b>`;
+const IVX=s=>{const o=MOCK.get(s),x=MOCK.ivs[s];return {sym:s,name:o.name,iv:o.iv,sc:x[0],lo:x[1],hi:x[2],vs:x[3]};};
+const STK_IV=MOCK.stocks(o=>o.stock===1).filter(r=>MOCK.ivs[r.sym]).map(r=>IVX(r.sym)).sort((a,b)=>b.sc-a.sc||b.iv-a.iv);
+function stockIV(btn){
+  if(btn){btn.closest('.lh-btns').querySelectorAll('.lh-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+  const low=btn&&btn.dataset.iv==='l',l=low?STK_IV.slice(-30).reverse():STK_IV.slice(0,30);
+  document.getElementById('strat-lh-tbody').innerHTML=l.map(r=>`<tr><td class="ck">${r.sym}</td><td class="cn">${r.name.length>22?r.name.slice(0,22)+'…':r.name}</td><td class="ci">${r.iv}%</td><td class="cz">${scTag(r.sc)}</td></tr>`).join('');
+}
+const hvSort={k:'sc',dir:1};
+function sortHV(k){if(hvSort.k===k)hvSort.dir*=-1;else{hvSort.k=k;hvSort.dir=1;}renderHV();}
+function renderHV(){
+  const {k,dir}=hvSort,rows='SPY XLC XLY XLP XLE XLF XLV XLI XLK XLB XLRE XLU'.split(' ').map(IVX).sort((a,b)=>(b[k]-a[k])*dir);
+  document.getElementById('strat-a-rt-tbody').innerHTML=rows.map(r=>`<tr><td class="ck">${r.sym}</td><td style="color:#5a7a9a;font-size:10px">${r.sym==='SPY'?'S&P 500 ETF':r.name}</td><td style="text-align:center">${r.iv}%</td><td style="text-align:center;color:#5a7a9a">${r.lo}–${r.hi}%</td><td style="text-align:center">${scTag(r.sc)}</td><td style="text-align:center">${r.sym==='SPY'?'—':irFmt(r.vs)+'%'}</td></tr>`).join('');
+  ['iv','sc','vs'].forEach(f=>{const on=f===k,a=document.getElementById('hv-arr-'+f);a.textContent=on?(dir===1?'↓':'↑'):'↕';a.classList.toggle('active',on);document.getElementById('hv-th-'+f).classList.toggle('sort-active',on);});
+}
+// ── SECTOR OPTION STRATEGIES ─────────────────────────────────
+const osSort={k:'ir90',dir:1};
+function sortOS(k){if(osSort.k===k)osSort.dir*=-1;else{osSort.k=k;osSort.dir=1;}renderOS();}
+function renderOS(){
+  const {k,dir}=osSort,rows=DATA_STRAT_B.map(r=>{const o=MOCK.get(r.sym);return {sym:r.sym,name:r.name,ir90:o.ir90,iv:o.iv,st:STRATEGY(o.ir90,MOCK.all[r.sym][1])};}).sort((a,b)=>(b[k]-a[k])*dir);
+  document.getElementById('strat-b-rt-tbody').innerHTML=rows.map(r=>`<tr><td class="ck">${r.sym}</td><td style="color:#5a7a9a;font-size:10px">${r.name}</td><td class="ci"><span class="${irCls(r.ir90)}">${irFmt(r.ir90)}</span></td><td class="cz">${zoneBadge(irToZone(r.ir90))}</td><td style="text-align:center">${r.iv}%</td><td>${r.st}</td></tr>`).join('');
+  [['ir90','os-th-ir'],['iv','os-th-iv']].forEach(([f,id])=>{const on=f===k,a=document.getElementById('os-arr-'+f);a.textContent=on?(dir===1?'↓':'↑'):'↕';a.classList.toggle('active',on);document.getElementById(id).classList.toggle('sort-active',on);});
 }
 function updateRTArrows(g){
   const {field,dir}=rtSort[g];
@@ -714,14 +728,15 @@ function buildZoneChart(canvasId,z90,z10,dates){
 }
 
 // ── INIT ─────────────────────────────────────────────────────
-['mkt','sec','strat'].forEach(g=>{lhSort[g]={dir:1};lhPer[g]='90';renderLH(g);});
+['mkt','sec'].forEach(g=>{lhSort[g]={dir:1};lhPer[g]='90';renderLH(g);});
 renderStockLH();
 RT_DATA['sec-a']=DATA_SEC_A;RT_DATA['sec-b']=DATA_SEC_B;
-RT_DATA['strat-a']=DATA_STRAT_A;RT_DATA['strat-b']=DATA_STRAT_B;
-['sec-a','sec-b','strat-a','strat-b'].forEach(g=>{rtSort[g]={field:'ir',dir:1};rtPer[g]='90';renderRT(g);});
+
+['sec-a','sec-b'].forEach(g=>{rtSort[g]={field:'ir',dir:1};rtPer[g]='90';renderRT(g);});
 buildHistogram('histo-mkt',DATA_MKT);
 buildHistogram('histo-sec',DATA_SEC_FULL);
 buildHistogram('histo-strat',DATA_STRAT_HISTO);
+renderOS();renderHV();stockIV();
 buildDensityHistogram('histo-stk',DENSITY_COUNTS);
 buildZoneChart('chart-spy',SPY_Z90,SPY_Z10,DATES30);
 buildZoneChart('chart-rsp',RSP_Z90,RSP_Z10,DATES30);
