@@ -603,7 +603,7 @@
         <div class="card portfolio-section" data-help="histogram">
             <div class="portfolio-title" id="portfolioTitle">OEX Portfolio · Histogram</div>
             <svg id="portfolioHistogram" viewBox="0 0 680 155" width="100%" height="155" style="display:block;"></svg>
-            <div class="portfolio-comment" id="portfolioComment">OEX is in Zone 3 with a reading of +18</div>
+            <div class="portfolio-comment" id="portfolioComment">OEX is in <span data-mock="OEX zone90"></span> with a reading of <span data-mock="OEX ir90"></span></div>
         </div>
 
         <!-- ─────────────────────────────────────
@@ -879,6 +879,7 @@
      9. Initialization
 
      ══════════════════════════════════════════════════════════════ -->
+<script src="mockdata.js"></script>
 <script>
 
 // ──────────────────────────────────────────────
@@ -928,96 +929,28 @@ function zoneBadge(ir) {
 
 
 // ──────────────────────────────────────────────
-// 2. PLACEHOLDER DATA
-// Replace with live database feed in production.
-// Structure: { t: ticker, ir90: number, ir10: number, name?: string }
+// 2. DATA — every reading comes from mockdata.js
 // ──────────────────────────────────────────────
+const row = o => ({t:o.sym, name:o.name, ir90:o.ir90, ir10:o.ir10});
+const pick = list => list.split(' ').map(t => MOCK.get(t)).filter(Boolean).map(row);
 
 // S&P 100 (OEX) — 25 representative stocks
-const OEX_DATA = [
-    {t:'AAPL',  ir90:-24, ir10:-18}, {t:'MSFT',  ir90:-31, ir10:-45},
-    {t:'AMZN',  ir90: 12, ir10: 28}, {t:'NVDA',  ir90:-67, ir10:-82},
-    {t:'GOOGL', ir90:  8, ir10: 15}, {t:'META',  ir90:-44, ir10:-38},
-    {t:'TSLA',  ir90: 55, ir10: 71}, {t:'BRK.B', ir90: 22, ir10: 18},
-    {t:'JPM',   ir90:-15, ir10: -8}, {t:'UNH',   ir90: 78, ir10: 65},
-    {t:'XOM',   ir90: 44, ir10: 38}, {t:'JNJ',   ir90: 18, ir10: 22},
-    {t:'V',     ir90:-28, ir10:-35}, {t:'PG',    ir90: 35, ir10: 28},
-    {t:'MA',    ir90:-19, ir10:-25}, {t:'HD',    ir90: 62, ir10: 55},
-    {t:'CVX',   ir90: 52, ir10: 48}, {t:'ABBV',  ir90:-55, ir10:-61},
-    {t:'MRK',   ir90: 88, ir10: 72}, {t:'LLY',   ir90: 71, ir10: 58},
-    {t:'COST',  ir90: -8, ir10: 12}, {t:'BAC',   ir90:-32, ir10:-18},
-    {t:'WMT',   ir90: 28, ir10: 42}, {t:'CRM',   ir90:-48, ir10:-55},
-    {t:'ADBE',  ir90:-72, ir10:-68}
-];
+const OEX_DATA = pick('AAPL MSFT AMZN NVDA GOOGL META TSLA BRKB JPM UNH XOM JNJ V PG MA HD CVX ABBV MRK LLY COST BAC WMT CRM ADBE');
 
 // Nasdaq 100 (NDX) — 25 representative stocks
-const NDX_DATA = [
-    {t:'AAPL',  ir90:-24, ir10:-18}, {t:'MSFT',  ir90:-31, ir10:-45},
-    {t:'AMZN',  ir90: 12, ir10: 28}, {t:'NVDA',  ir90:-67, ir10:-82},
-    {t:'GOOGL', ir90:  8, ir10: 15}, {t:'META',  ir90:-44, ir10:-38},
-    {t:'TSLA',  ir90: 55, ir10: 71}, {t:'AVGO',  ir90:-38, ir10:-44},
-    {t:'ADBE',  ir90:-72, ir10:-68}, {t:'CSCO',  ir90: 14, ir10:  8},
-    {t:'INTC',  ir90: 82, ir10: 76}, {t:'AMD',   ir90:-58, ir10:-71},
-    {t:'QCOM',  ir90: 38, ir10: 44}, {t:'TXN',   ir90: 25, ir10: 18},
-    {t:'NFLX',  ir90:-18, ir10:-28}, {t:'PYPL',  ir90: 68, ir10: 72},
-    {t:'AMGN',  ir90: 42, ir10: 35}, {t:'GILD',  ir90: 31, ir10: 45},
-    {t:'SBUX',  ir90: 75, ir10: 62}, {t:'MDLZ',  ir90: 18, ir10: 28},
-    {t:'MRNA',  ir90: 88, ir10: 81}, {t:'REGN',  ir90:-12, ir10: -5},
-    {t:'BIIB',  ir90: 55, ir10: 62}, {t:'MELI',  ir90:-22, ir10:-35},
-    {t:'LULU',  ir90: 72, ir10: 65}
-];
+const NDX_DATA = pick('AAPL MSFT AMZN NVDA GOOGL META TSLA AVGO ADBE CSCO INTC AMD QCOM TXN NFLX PYPL AMGN GILD SBUX MDLZ MRNA REGN BIIB MELI LULU');
 
 // Broadbased Russell ETFs (5 members)
-const RUSSELL_DATA = [
-    {t:'IWV',  name:'Russell 3000 ETF',    ir90: 14, ir10: 22},
-    {t:'SMMD', name:'Russell 2500 ETF',    ir90: 28, ir10: 38},
-    {t:'IWM',  name:'Russell 2000 ETF',    ir90: 42, ir10: 48},
-    {t:'IWB',  name:'Russell 1000 ETF',    ir90:  8, ir10: 15},
-    {t:'IWL',  name:'Russell Top 200 ETF', ir90:-12, ir10: -8}
-];
+const RUSSELL_DATA = pick('IWV SMMD IWM IWB IWL');
 
 // Major ETFs and Indexes (17 members)
-const MAJOR_DATA = [
-    {t:'OEX',  ir90: 18, ir10: 12}, {t:'DJX',  ir90: -8, ir10:-15},
-    {t:'NDX',  ir90:-22, ir10:-35}, {t:'CBTX', ir90:-55, ir10:-72},
-    {t:'VIX',  ir90: 45, ir10: 68}, {t:'IRX',  ir90: 12, ir10:  8},
-    {t:'LTX',  ir90: 38, ir10: 44}, {t:'MGTN', ir90:-18, ir10:-28},
-    {t:'XII',  ir90:  5, ir10: 18}, {t:'IVV',  ir90: 15, ir10: 22},
-    {t:'TOPT', ir90:-12, ir10: -5}, {t:'QTOP', ir90:-28, ir10:-42},
-    {t:'QNXT', ir90:  8, ir10: 15}, {t:'FVL',  ir90: 32, ir10: 38},
-    {t:'XLG',  ir90: -5, ir10:  8}, {t:'QQEW', ir90: 22, ir10: 35},
-    {t:'QQXT', ir90: 42, ir10: 28}
-];
+const MAJOR_DATA = pick('OEX DJX NDX CBTX VIX IRX LTX MGTN XII IVV TOPT QTOP QNXT FVL XLG QQEW QQXT');
 
 // S&P Select Sector ETFs + GLD + SLV (13 members)
-const SELECT_DATA = [
-    {t:'XLC',  name:'Communication Svcs',  ir90:-18, ir10:-28},
-    {t:'XLY',  name:'Consumer Discret.',   ir90: 12, ir10: 22},
-    {t:'XLP',  name:'Consumer Staples',    ir90: 38, ir10: 32},
-    {t:'XLE',  name:'Energy',              ir90: 55, ir10: 62},
-    {t:'XLF',  name:'Financial',           ir90: -8, ir10:-15},
-    {t:'XLV',  name:'Healthcare',          ir90: 72, ir10: 65},
-    {t:'XLI',  name:'Industrials',         ir90: 28, ir10: 35},
-    {t:'XLK',  name:'Info Technology',     ir90:-35, ir10:-48},
-    {t:'XLB',  name:'Materials',           ir90: 42, ir10: 38},
-    {t:'XLRE', name:'Real Estate',         ir90: 65, ir10: 58},
-    {t:'XLU',  name:'Utilities',           ir90: 48, ir10: 42},
-    {t:'GLD',  name:'Gold ETF',            ir90:-72, ir10:-85},
-    {t:'SLV',  name:'Silver ETF',          ir90:-45, ir10:-58}
-];
+const SELECT_DATA = pick('XLC XLY XLP XLE XLF XLV XLI XLK XLB XLRE XLU GLD SLV');
 
 // S&P SPDR Sector ETFs (18 members)
-const SPDR_DATA = [
-    {t:'XTN', ir90: 22, ir10: 35}, {t:'XTL', ir90:-12, ir10:-22},
-    {t:'XSW', ir90:-28, ir10:-38}, {t:'XSD', ir90:-55, ir10:-68},
-    {t:'XRT', ir90: 35, ir10: 28}, {t:'KRE', ir90:-18, ir10: -8},
-    {t:'XPH', ir90: 48, ir10: 55}, {t:'XOP', ir90: 62, ir10: 55},
-    {t:'XES', ir90: 72, ir10: 65}, {t:'XME', ir90: 45, ir10: 52},
-    {t:'KIE', ir90: -5, ir10: 12}, {t:'XHB', ir90: 38, ir10: 28},
-    {t:'XHS', ir90: 58, ir10: 65}, {t:'XHE', ir90: 42, ir10: 35},
-    {t:'KCE', ir90:-22, ir10:-15}, {t:'XBI', ir90: 78, ir10: 72},
-    {t:'KBE', ir90:-15, ir10: -8}, {t:'XAR', ir90: 28, ir10: 42}
-];
+const SPDR_DATA = pick('XTN XTL XSW XSD XRT KRE XPH XOP XES XME KIE XHB XHS XHE KCE XBI KBE XAR');
 
 
 // ──────────────────────────────────────────────
@@ -1088,21 +1021,8 @@ function renderToggleTable(group, period) {
 // 4. RANKED LISTS — Weakest & Strongest
 // ──────────────────────────────────────────────
 
-// Build a combined, de-duplicated stock universe from OEX + NDX
-const ALL_STOCKS = [...OEX_DATA];
-NDX_DATA.forEach(s => {
-    if (!ALL_STOCKS.find(a => a.t === s.t)) ALL_STOCKS.push(s);
-});
-// Extra stocks to ensure full range of zones in top/bottom lists
-[
-    {t:'SHOP', ir90: 91, ir10: 85}, {t:'SMCI', ir90: 94, ir10: 89},
-    {t:'ARM',  ir90:-89, ir10:-93}, {t:'PLTR', ir90:-79, ir10:-86},
-    {t:'COIN', ir90:-66, ir10:-79}, {t:'ROKU', ir90: 83, ir10: 76},
-    {t:'SNAP', ir90: 79, ir10: 84}, {t:'LYFT', ir90:-84, ir10:-73},
-    {t:'UBER', ir90:-38, ir10:-46}, {t:'SPOT', ir90:-49, ir10:-59}
-].forEach(s => {
-    if (!ALL_STOCKS.find(a => a.t === s.t)) ALL_STOCKS.push(s);
-});
+// Every stock in the data
+const ALL_STOCKS = Object.values(MOCK.i).filter(o => o.stock).map(row);
 
 /**
  * Renders a ranked stock list (Weakest or Strongest).
@@ -1153,15 +1073,12 @@ function drawPortfolioHistogram() {
         {from:0,to:-34,z:4},{from:-34,to:-67,z:5},{from:-67,to:-99,z:6}
     ];
 
-    // Placeholder distribution bars (count of stocks near each IR value)
-    // Normal-ish distribution slightly skewed toward positive (more oversold stocks)
-    const BARS = [
-        {ir:-90,n:2},{ir:-75,n:4},{ir:-60,n:5},{ir:-45,n:7},{ir:-30,n:10},
-        {ir:-15,n:12},{ir:0,n:15},{ir:15,n:14},{ir:30,n:11},
-        {ir:45,n:7},{ir:60,n:5},{ir:75,n:3},{ir:90,n:1}
-    ];
+    // How many S&P 100 stocks fall in each half of a Zone, so no bar crosses a Zone line
+    const LOW = [83,67,50,34,17,1,-17,-33,-50,-66,-83,-99];
+    const BARS = LOW.map((lo, i) => ({ir:90.75 - 16.5 * i, n:0}));
+    MOCK.lists.OEX.filter(t => t !== 'OEX').forEach(t => BARS[LOW.findIndex(lo => MOCK.get(t).ir90 >= lo)].n++);
     const maxN = Math.max(...BARS.map(b => b.n));
-    const bW = cW / 14.5;
+    const bW = cW / 12;
 
     let h = '';
 
@@ -1226,17 +1143,8 @@ function drawComboChart(svgId, variant) {
     const cW = W-pL-pR, cH = H-pT-pB;
     const days = 90;
 
-    // Generate 90 days of placeholder IR data
-    // 90-Day Implied Risk: slow oscillation; 10-day: more volatile overlay
-    const off = variant === 'ndx' ? 1.5 : 0;
-    const ir90 = [], ir10 = [];
-    for (let i = 0; i < days; i++) {
-        const t = i / days;
-        const v90 = Math.round(28 * Math.sin(t * Math.PI * 2.2 + off) + 8 * Math.cos(t * Math.PI * 5) + 6);
-        const v10 = Math.round(v90 + 18 * Math.sin(t * Math.PI * 9 + off + 1.2));
-        ir90.push(Math.max(-99, Math.min(99, v90)));
-        ir10.push(Math.max(-99, Math.min(99, v10)));
-    }
+    const src = MOCK.s[variant === 'ndx' ? 'NDX' : 'OEX'];
+    const ir90 = src.a, ir10 = src.b;
 
     const irY  = v => pT + ((99 + v) / 198) * cH;
     const dayX = i => pL + (i / (days - 1)) * cW;
@@ -1312,15 +1220,13 @@ function drawZoneHistogram() {
     const W=680, H=185, pL=48, pR=18, pT=18, pB=48;
     const cW = W-pL-pR, cH = H-pT-pB;
 
-    // Placeholder: % of stocks in each zone on 90-day basis (sums to 100)
-    const ZONES_PCT = [
-        {z:1, from:120,to:100, pct: 8},   // extreme oversold
-        {z:2, from:100,to:80,  pct:18},   // oversold
-        {z:3, from:80, to:60,  pct:30},   // slightly oversold
-        {z:4, from:60, to:40,  pct:22},   // slightly overbought
-        {z:5, from:40, to:20,  pct:14},   // overbought
-        {z:6, from:20, to:0,   pct: 8}    // extreme overbought
-    ];
+    // % of stocks in each Zone on a 90-day basis, rounded so the six add to 100
+    const cnt = [0,0,0,0,0,0];
+    ALL_STOCKS.forEach(o => cnt[getZone(o.ir90) - 1]++);
+    const raw = cnt.map(n => n * 100 / ALL_STOCKS.length), pct = raw.map(Math.floor);
+    raw.map((v, i) => [v - pct[i], i]).sort((a, b) => b[0] - a[0])
+       .slice(0, 100 - pct.reduce((a, b) => a + b, 0)).forEach(x => pct[x[1]]++);
+    const ZONES_PCT = [0,1,2,3,4,5].map(i => ({z:i+1, from:120-20*i, to:100-20*i, pct:pct[i]}));
     const maxPct = 35;
     const zW = cW / 6;
 
@@ -1360,9 +1266,8 @@ function drawZoneHistogram() {
         h += `<text x="${x+(zW-6)/2}" y="${labelY}" text-anchor="middle" font-size="10" font-weight="bold" fill="${labelFill}" font-family="Rajdhani,sans-serif">${z.pct}%</text>`;
     });
 
-    // Current Phase Chart reading marker (placeholder: 72)
-    // In production: pull Phase Chart reading from DB
-    const PC_TODAY = 72;
+    // Current Phase Chart reading, on the 0 to 120 scale
+    const PC_TODAY = Math.round(60 + MOCK.s.PHASE.a.slice(-1)[0] * 60 / 99);
     const pcMx = pcX(PC_TODAY);
     h += `<line x1="${pcMx}" y1="${pT}" x2="${pcMx}" y2="${pT+cH}" stroke="#00c8e0" stroke-width="1.5"/>`;
     h += `<polygon points="${pcMx-4},${pT+cH} ${pcMx+4},${pT+cH} ${pcMx},${pT+cH-7}" fill="#00c8e0"/>`;

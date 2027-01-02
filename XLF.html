@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
 <style>
 :root {
   --bg:#1a1a2e; --panel:#1f1f3a; --panel-alt:#161628;
@@ -164,22 +165,22 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;ov
       <h1 class="histo-title">Financial Select Sector SPDR (XLF) — 90-Day Implied Risk Histogram</h1>
       <div class="histo-desc">The Financial Select Sector Index seeks to provide precise exposure to companies in the financial services; insurance; banks; capital markets; mortgage real estate investment trusts (REITs); and consumer finance.</div>
       <div class="histo-range-label">Expected 90-Day Trading Range</div>
-      <div class="histo-range-values"><span class="r-low">$28</span><span class="r-sep">—</span><span class="r-high">$48</span></div>
+      <div class="histo-range-values"><span class="r-low" data-mock="XLF low"></span><span class="r-sep">—</span><span class="r-high" data-mock="XLF high"></span></div>
       <div class="histo-svg-box">
         <svg id="mainHisto" width="100%" preserveAspectRatio="xMidYMid meet" style="display:block"></svg>
       </div>
     </div>
 
-    <div class="daily-status">The Financial Select Sector SPDR (XLF) is in <b class="hl">Zone 4</b> with a 90-day Implied Risk (IR) reading of <b class="hl">-14</b> and a 10-day Implied Risk (IR) reading of <b class="hl">-10</b>.</div>
+    <div class="daily-status">The Financial Select Sector SPDR (XLF) is in <b class="hl" data-mock="XLF zone90"></b> with a 90-day Implied Risk (IR) reading of <b class="hl" data-mock="XLF ir90"></b> and a 10-day Implied Risk (IR) reading of <b class="hl" data-mock="XLF ir10"></b>.</div>
 
     <div class="comment-box">
-      <div class="comment-date">Posted May 3, 2026</div>
-      <div class="comment-text">The Financial Select Sector SPDR (XLF) holds Zone 4 at −14 on a 90-day basis, positioned modestly above the mean. The 10-day reading is −10. JPMorgan (JPM) and Goldman Sachs (GS) are anchored deep in Zone 6 at the overbought extreme. Offsetting that pressure, regional names Huntington Bancshares (HBAN) and Regions Financial (RF) sit in Zone 1, offering the ETF's strongest reversion-to-mean setups.</div>
+      <div class="comment-date">Posted December 31, 2026</div>
+      <div class="comment-text">The Financial Select Sector SPDR (XLF) is close to neutral. It reads <span data-mock="XLF ir90"></span> over 90 days, in <span data-mock="XLF zone90"></span>, and <span data-mock="XLF ir10"></span> over 10 days, in <span data-mock="XLF zone10"></span>. Brokers and exchanges are the strong side of the fund, with Interactive Brokers (IBKR) at <span data-mock="IBKR ir90"></span> and Charles Schwab (SCHW) and CME Group (CME) both at <span data-mock="CME ir90"></span>, all in Zone 5. American International Group (AIG) is the weakest member, at <span data-mock="AIG ir90"></span> in Zone 2.</div>
     </div>
 
     <div class="stats-row">
-      <span><span class="stat-label">Close:</span>$38.72</span>
-      <span><span class="stat-label">Implied Volatility:</span>18.4%</span>
+      <span><span class="stat-label">Close:</span><span data-mock="XLF close"></span></span>
+      <span><span class="stat-label">Implied Volatility:</span><span data-mock="XLF iv"></span></span>
     </div>
 
     <div class="section-heading">Market Data</div>
@@ -227,92 +228,11 @@ function irFmt(v){return(v>0?'+':'')+v;}
 function irCls(v){return v>0?'pos':v<0?'neg':'zer';}
 function trunc(s,n){return s.length>n?s.slice(0,n)+'…':s;}
 
-const MEMBERS=[
-  // Zone 1
-  {sym:'HBAN',name:'Huntington Bancshares',ir90:+78,ir10:+72,mo3:-42},
-  {sym:'RF',  name:'Regions Financial',    ir90:+72,ir10:+65,mo3:-38},
-  {sym:'KEY', name:'KeyCorp',              ir90:+69,ir10:+62,mo3:-35},
-  {sym:'FITB',name:'Fifth Third Bancorp',  ir90:+68,ir10:+70,mo3:-32},
-  // Zone 2
-  {sym:'MTB', name:'M&T Bank Corp',        ir90:+62,ir10:+55,mo3:-28},
-  {sym:'TFC', name:'Truist Financial',     ir90:+58,ir10:+52,mo3:-24},
-  {sym:'USB', name:'US Bancorp',           ir90:+55,ir10:+48,mo3:-20},
-  {sym:'CFG', name:'Citizens Financial',   ir90:+52,ir10:+45,mo3:-18},
-  {sym:'PYPL',name:'PayPal Holdings',      ir90:+48,ir10:+52,mo3:-14},
-  {sym:'HOOD',name:'Robinhood Markets',    ir90:+45,ir10:+40,mo3:-10},
-  {sym:'SYF', name:'Synchrony Financial',  ir90:+42,ir10:+38,mo3: -8},
-  {sym:'AFL', name:'Aflac Inc',            ir90:+38,ir10:+35,mo3: -5},
-  {sym:'PFG', name:'Principal Financial',  ir90:+36,ir10:+32,mo3: -2},
-  {sym:'FIS', name:'Fidelity Natl Info',   ir90:+35,ir10:+30,mo3: -1},
-  {sym:'GL',  name:'Globe Life Inc',       ir90:+34,ir10:+28,mo3: +2},
-  // Zone 3
-  {sym:'MET', name:'MetLife Inc',          ir90:+28,ir10:+24,mo3: +5},
-  {sym:'AIG', name:'American Intl Grp',    ir90:+25,ir10:+22,mo3: +8},
-  {sym:'PRU', name:'Prudential Financial', ir90:+22,ir10:+18,mo3:+12},
-  {sym:'HIG', name:'Hartford Financial',   ir90:+18,ir10:+15,mo3:+15},
-  {sym:'IBKR',name:'Interactive Brokers',  ir90:+16,ir10:+20,mo3:+18},
-  {sym:'EG',  name:'Everest Group',        ir90:+15,ir10:+12,mo3:+20},
-  {sym:'L',   name:'Loews Corp',           ir90:+14,ir10:+10,mo3:+22},
-  {sym:'JKHY',name:'Jack Henry & Assoc',   ir90:+12,ir10: +8,mo3:+24},
-  {sym:'WRB', name:'WR Berkley Corp',      ir90:+10,ir10: +6,mo3:+26},
-  {sym:'XYZ', name:'Block Inc',            ir90: +8,ir10:+12,mo3:+28},
-  {sym:'CINF',name:'Cincinnati Financial', ir90: +8,ir10: +5,mo3:+28},
-  {sym:'BRO', name:'Brown & Brown Inc',    ir90: +6,ir10: +4,mo3:+30},
-  {sym:'AIZ', name:'Assurant Inc',         ir90: +5,ir10: +3,mo3:+32},
-  {sym:'IVZ', name:'Invesco Ltd',          ir90: +4,ir10: +2,mo3:+33},
-  {sym:'BEN', name:'Franklin Resources',   ir90: +3,ir10: +1,mo3:+34},
-  {sym:'FDS', name:'FactSet Research',     ir90: +2,ir10: +4,mo3:+35},
-  {sym:'ERIE',name:'Erie Indemnity Co',    ir90: +1,ir10: +3,mo3:+36},
-  // Zone 4 — XLF itself is white
-  {sym:'XLF', name:'Finl Select SPDR',     ir90:-14,ir10:-10,mo3:+22,isETF:true},
-  {sym:'AXP', name:'American Express',     ir90: -5,ir10: -8,mo3:+30},
-  {sym:'COIN',name:'Coinbase Global',      ir90: -8,ir10:-12,mo3:+32},
-  {sym:'NDAQ',name:'Nasdaq Inc',           ir90:-10,ir10: -8,mo3:+28},
-  {sym:'CME', name:'CME Group Inc',        ir90:-12,ir10:-10,mo3:+25},
-  {sym:'CBOE',name:'Cboe Global Markets',  ir90:-15,ir10:-12,mo3:+22},
-  {sym:'GPN', name:'Global Payments',      ir90:-16,ir10:-14,mo3:+20},
-  {sym:'CPAY',name:'Corpay Inc',           ir90:-18,ir10:-16,mo3:+18},
-  {sym:'FISV',name:'Fiserv Inc',           ir90:-20,ir10:-18,mo3:+16},
-  {sym:'ICE', name:'Intercont Exchange',   ir90:-22,ir10:-20,mo3:+14},
-  {sym:'SCHW',name:'Charles Schwab',       ir90:-24,ir10:-22,mo3:+12},
-  {sym:'BK',  name:'Bank of New York',     ir90:-25,ir10:-22,mo3:+10},
-  {sym:'NTRS',name:'Northern Trust',       ir90:-26,ir10:-24,mo3: +8},
-  {sym:'MRSH',name:'Marsh & McLennan',     ir90:-28,ir10:-25,mo3: +6},
-  {sym:'AON', name:'Aon PLC',              ir90:-30,ir10:-28,mo3: +4},
-  {sym:'WTW', name:'Willis Towers Watson', ir90:-31,ir10:-28,mo3: +2},
-  {sym:'AJG', name:'Arthur J Gallagher',   ir90:-32,ir10:-30,mo3: +1},
-  // Zone 5
-  {sym:'PNC', name:'PNC Financial',        ir90:-35,ir10:-32,mo3: -5},
-  {sym:'TRV', name:'Travelers Cos',        ir90:-36,ir10:-34,mo3: -8},
-  {sym:'CB',  name:'Chubb Ltd',            ir90:-38,ir10:-36,mo3:-12},
-  {sym:'ALL', name:'Allstate Corp',        ir90:-40,ir10:-38,mo3:-16},
-  {sym:'PGR', name:'Progressive Corp',     ir90:-42,ir10:-40,mo3:-20},
-  {sym:'AMP', name:'Ameriprise Financial', ir90:-46,ir10:-44,mo3:-24},
-  {sym:'RJF', name:'Raymond James Finl',   ir90:-48,ir10:-45,mo3:-28},
-  {sym:'STT', name:'State Street Corp',    ir90:-52,ir10:-50,mo3:-32},
-  {sym:'MCO', name:"Moody's Corp",         ir90:-55,ir10:-52,mo3:-36},
-  {sym:'TROW',name:'T Rowe Price Group',   ir90:-56,ir10:-54,mo3:-38},
-  {sym:'MSCI',name:'MSCI Inc',             ir90:-58,ir10:-55,mo3:-40},
-  {sym:'ARES',name:'Ares Management',      ir90:-61,ir10:-58,mo3:-44},
-  {sym:'APO', name:'Apollo Global Mgmt',   ir90:-64,ir10:-62,mo3:-48},
-  {sym:'KKR', name:'KKR & Co Inc',         ir90:-65,ir10:-62,mo3:-50},
-  // Zone 6
-  {sym:'BX',  name:'Blackstone Inc',       ir90:-68,ir10:-70,mo3:-52},
-  {sym:'SPGI',name:'S&P Global Inc',       ir90:-70,ir10:-68,mo3:-55},
-  {sym:'BLK', name:'BlackRock Inc',        ir90:-72,ir10:-70,mo3:-58},
-  {sym:'MS',  name:'Morgan Stanley',       ir90:-74,ir10:-72,mo3:-60},
-  {sym:'COF', name:'Capital One Finl',     ir90:-76,ir10:-74,mo3:-62},
-  {sym:'V',   name:'Visa Inc',             ir90:-78,ir10:-76,mo3:-65},
-  {sym:'MA',  name:'Mastercard Inc',       ir90:-80,ir10:-78,mo3:-68},
-  {sym:'C',   name:'Citigroup Inc',        ir90:-82,ir10:-80,mo3:-70},
-  {sym:'WFC', name:'Wells Fargo',          ir90:-84,ir10:-82,mo3:-72},
-  {sym:'BAC', name:'Bank of America',      ir90:-86,ir10:-84,mo3:-74},
-  {sym:'GS',  name:'Goldman Sachs',        ir90:-88,ir10:-86,mo3:-76},
-  {sym:'BRKB',name:'Berkshire Hathaway B', ir90:-90,ir10:-88,mo3:-78},
-  {sym:'JPM', name:'JPMorgan Chase',       ir90:-92,ir10:-90,mo3:-80},
-];
+/* every name and reading comes from mockdata.js */
+const MEMBERS='HBAN RF KEY FITB MTB TFC USB CFG PYPL HOOD SYF AFL PFG FIS GL MET AIG PRU HIG IBKR EG L JKHY WRB XYZ CINF BRO AIZ IVZ BEN FDS ERIE XLF AXP COIN NDAQ CME CBOE GPN CPAY FISV ICE SCHW BK NTRS MRSH AON WTW AJG PNC TRV CB ALL PGR AMP RJF STT MCO TROW MSCI ARES APO KKR BX SPGI BLK MS COF V MA C WFC BAC GS BRKB JPM'.split(' ').map(x=>MOCK.get(x)).filter(Boolean)
+  .map(o=>({sym:o.sym,name:o.name,ir90:o.ir90,ir10:o.ir10,mo90:o.mo90,mo10:o.mo10,isETF:o.sym==='XLF'}));
 
-(function(){const ir=-14;const b=document.getElementById('alert-badge');if(Math.abs(ir)>=67){b.textContent=ir>0?'⚡ Trading Alert — Buy Zone':'⚡ Trading Alert — Sell Zone';b.className='alert-badge '+(ir>0?'alert-buy':'alert-sell');}})();
+(function(){const ir=MOCK.get('XLF').ir90;const b=document.getElementById('alert-badge');if(Math.abs(ir)>=67){b.textContent=ir>0?'⚡ Trading Alert — Buy Zone':'⚡ Trading Alert — Sell Zone';b.className='alert-badge '+(ir>0?'alert-buy':'alert-sell');}})();
 
 let lhPeriod='90',lhSortField='ir',lhSortDir=1,lhFilter='';
 function handlePeriod(btn){document.querySelectorAll('.p-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');lhPeriod=btn.dataset.period;renderLH();}
@@ -320,7 +240,7 @@ function handleLHSort(f){if(lhSortField===f)lhSortDir*=-1;else{lhSortField=f;lhS
 function filterLH(v){lhFilter=v.toLowerCase();renderLH();}
 
 function renderLH(){
-  const irF=lhPeriod==='90'?'ir90':'ir10', sF=lhSortField==='ir'?irF:'mo3';
+  const irF=lhPeriod==='90'?'ir90':'ir10', moF=lhPeriod==='90'?'mo90':'mo10', sF=lhSortField==='ir'?irF:moF;
   ['ir','3mo'].forEach(f=>{
     const th=document.getElementById(`lh-th-${f}`),arr=document.getElementById(`lh-arr-${f}`);
     const on=(f==='ir'&&lhSortField==='ir')||(f==='3mo'&&lhSortField==='3mo');
@@ -331,7 +251,7 @@ function renderLH(){
   const data=[...MEMBERS].filter(m=>!lhFilter||m.sym.toLowerCase().includes(lhFilter)||m.name.toLowerCase().includes(lhFilter)).sort((a,b)=>(b[sF]-a[sF])*lhSortDir);
   document.getElementById('lh-tbody').innerHTML=data.map(m=>{
     const ir=m[irF],z=irToZone(ir),ts=m.isETF?'style="color:#ffffff;font-weight:bold;"':'';
-    return `<tr><td class="lh-tick" ${ts} onclick="navTo('${DEMO_PAGE(m.sym)}','symbolWindow')">${m.sym}</td><td class="lh-name">${trunc(m.name,14)}</td><td class="lh-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="lh-zn">${zoneBadge(z)}</td><td class="lh-3mo"><span class="${irCls(m.mo3)}">${irFmt(m.mo3)}</span></td></tr>`;
+    return `<tr><td class="lh-tick" ${ts} onclick="navTo('${DEMO_PAGE(m.sym)}','symbolWindow')">${m.sym}</td><td class="lh-name">${trunc(m.name,14)}</td><td class="lh-ir"><span class="${irCls(ir)}">${irFmt(ir)}</span></td><td class="lh-zn">${zoneBadge(z)}</td><td class="lh-3mo"><span class="${irCls(m[moF])}">${irFmt(m[moF])}</span></td></tr>`;
   }).join('');
 }
 
@@ -384,9 +304,9 @@ function buildHistogram(){
   const ranges=['+99 to +67','+66 to +34','+33 to +1','−1 to −33','−34 to −66','−67 to −99'];
   for(let zi=0;zi<6;zi++){const cx=BX+zi*ZW+ZW/2;s+=`<text x="${cx}" y="${BY+18}" text-anchor="middle" font-family="Courier New,monospace" font-size="8.5" fill="rgba(255,255,255,0.48)">${ranges[zi]}</text><text x="${cx}" y="${BY+31}" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-size="10.5" font-weight="bold" fill="${ZCL[zi]}">Zone ${zi+1}</text>`;}
   // Trading range values — row below Zone bold labels, left=low green, right=high red
-  s+=`<text x="${BX+6}" y="${BY+47}" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#00cc55">$28</text>`;
-  s+=`<text x="${BX+BW-6}" y="${BY+47}" text-anchor="end" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#e83535">$48</text>`;
-  s+=`<text x="${BX+BW/2}" y="${BY+47}" text-anchor="middle" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#cfe6ff">$38</text>`;
+  s+=`<text x="${BX+6}" y="${BY+47}" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#00cc55">${MOCK.usd(MOCK.get('XLF').low)}</text>`;
+  s+=`<text x="${BX+BW-6}" y="${BY+47}" text-anchor="end" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#e83535">${MOCK.usd(MOCK.get('XLF').high)}</text>`;
+  s+=`<text x="${BX+BW/2}" y="${BY+47}" text-anchor="middle" font-family="Courier New,monospace" font-size="13" font-weight="bold" fill="#cfe6ff">${MOCK.usd((MOCK.get('XLF').low+MOCK.get('XLF').high)/2)}</text>`;
   s+=`<text x="${BX+4}" y="${H-5}" font-family="Trebuchet MS,sans-serif" font-size="7.5" fill="rgba(0,212,160,0.40)">← Weak / Oversold</text>`;
   s+=`<text x="${BX+BW-4}" y="${H-5}" text-anchor="end" font-family="Trebuchet MS,sans-serif" font-size="7.5" fill="rgba(232,53,53,0.40)">Overbought / Strong →</text>`;
   svg.innerHTML=s;
@@ -395,13 +315,12 @@ function buildHistogram(){
   svg.addEventListener('mouseleave',()=>{tip.style.display='none';});
 }
 
-function genDates30(){const d=[];let cur=new Date(),n=0;while(n<30){if(cur.getDay()!==0&&cur.getDay()!==6){d.unshift(cur.toLocaleDateString('en-US',{month:'numeric',day:'numeric'}));n++;}cur.setDate(cur.getDate()-1);}return d;}
-const DATES30=genDates30();
+const DATES30=MOCK.dates.slice(-30);
 Chart.defaults.color='#6a7a9a';Chart.defaults.borderColor='rgba(255,255,255,0.06)';
 
 function buildZoneChart(id,z90,z10){
   const ctx=document.getElementById(id);if(!ctx)return;
-  new Chart(ctx,{type:'bar',data:{labels:DATES30,datasets:[{type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[z-1]+'99'),borderColor:z90.map(z=>ZCL[z-1]),borderWidth:1,order:2},{type:'line',label:'10-Day Zone',data:z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2.5,pointHoverRadius:4,borderWidth:1.8,fill:false,tension:0.3,order:1}]},
+  new Chart(ctx,{type:'bar',data:{labels:DATES30,datasets:[{type:'bar',label:'90-Day Zone',data:z90,backgroundColor:z90.map(z=>ZCL[Math.round(z)-1]+'99'),borderColor:z90.map(z=>ZCL[Math.round(z)-1]),borderWidth:1,order:2},{type:'line',label:'10-Day Zone',data:z10,borderColor:'#c9a227',pointBackgroundColor:'#c9a227',pointRadius:2.5,pointHoverRadius:4,borderWidth:1.8,fill:false,tension:0.3,order:1}]},
   options:{responsive:true,maintainAspectRatio:false,layout:{padding:{left:2,right:4,top:4,bottom:2}},plugins:{legend:{display:true,position:'top',labels:{color:'#6a7a9a',font:{family:"'Courier New',monospace",size:9},boxWidth:12,padding:8}}},
   scales:{y:{min:0.3,max:6.5,title:{display:true,text:'Zone',color:'#6a7a9a',font:{family:"'Courier New',monospace",size:9},padding:{bottom:4}},ticks:{stepSize:1,callback:v=>(v>=1&&v<=6)?String(Math.round(v)):'',color:c=>{const v=Math.round(c.tick.value);return(v>=1&&v<=6)?ZCL[v-1]:'#6a7a9a';},font:{family:"'Courier New',monospace",size:9},padding:3},grid:{color:ctx=>(ctx.tick.value===3||ctx.tick.value===4)?'rgba(255,255,255,0.12)':'rgba(255,255,255,0.05)',lineWidth:ctx=>(ctx.tick.value===3||ctx.tick.value===4)?1.2:0.6},border:{color:'#363660'}},x:{ticks:{maxRotation:45,autoSkip:true,maxTicksLimit:10,color:'#6a7a9a',font:{family:"'Courier New',monospace",size:8}},grid:{color:'rgba(255,255,255,0.03)'},border:{color:'#363660'}}}}});
 }
@@ -413,18 +332,11 @@ function buildPriceChart(id,prices,means){
   scales:{y:{ticks:{color:'#6a7a9a',font:{family:"'Courier New',monospace",size:9}},grid:{color:'rgba(255,255,255,0.05)'},border:{color:'#363660'}},x:{ticks:{maxRotation:45,autoSkip:true,maxTicksLimit:10,color:'#6a7a9a',font:{family:"'Courier New',monospace",size:8}},grid:{color:'rgba(255,255,255,0.03)'},border:{color:'#363660'}}}}});
 }
 
-const XLF_Z90=[3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,4,4,4,4,4];
-const XLF_Z10=[4,4,3,4,4,4,5,4,4,3,4,4,5,4,4,4,4,5,5,4,4,4,4,5,5,4,4,4,4,4];
-const XLF_PRICES=[39.8,40.1,39.6,40.3,40.6,40.1,40.8,41.0,40.4,41.2,40.8,41.4,40.9,41.6,40.8,41.3,40.6,41.0,40.4,40.8,40.2,40.6,39.9,40.2,39.6,40.0,39.4,39.8,39.1,38.72];
-const XLF_MEANS=[40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1,40.1];
-const KRE_Z90=[3,3,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,5];
-const KRE_Z10=[4,4,4,5,5,5,5,5,4,5,5,5,5,6,5,5,5,5,6,5,5,5,5,5,6,5,5,5,6,6];
-const KRE_PRICES=[56.2,56.8,55.9,57.2,57.8,57.0,58.1,58.6,57.8,59.0,58.3,59.4,58.8,60.0,59.2,60.3,59.6,60.8,60.0,61.2,60.4,61.5,60.8,62.0,61.2,62.4,61.6,62.8,62.0,61.8];
-const KRE_MEANS=[52.0,52.2,52.4,52.6,52.8,53.0,53.2,53.4,53.5,53.6,53.8,53.9,54.0,54.1,54.2,54.3,54.4,54.5,54.5,54.6,54.6,54.7,54.7,54.8,54.8,54.8,54.9,54.9,54.9,54.9];
-
 renderLH();buildHistogram();
-buildZoneChart('chart-xlf-zone',XLF_Z90,XLF_Z10);buildPriceChart('chart-xlf-price',XLF_PRICES,XLF_MEANS);
-buildZoneChart('chart-kre-zone',KRE_Z90,KRE_Z10);buildPriceChart('chart-kre-price',KRE_PRICES,KRE_MEANS);
+[['xlf','XLF'],['kre','KRE']].forEach(([id,t])=>{
+  buildZoneChart('chart-'+id+'-zone',MOCK.last(t,'a',30).map(MOCK.pos),MOCK.last(t,'b',30).map(MOCK.pos));
+  buildPriceChart('chart-'+id+'-price',MOCK.last(t,'p',30),MOCK.last(t,'m',30));
+});
 </script>
 <script src="demo-search.js"></script>
 <script src="popout.js"></script>

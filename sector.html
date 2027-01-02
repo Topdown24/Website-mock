@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
 <style>
 /* ── VARIABLES ── */
 :root{
@@ -433,62 +434,10 @@ a:hover{color:var(--text);text-decoration:underline}
 /* ── CONFIG ── */
 const SUBSCRIBER = 'stock';
 
-/* ── RNG ── */
-function mkRng(s){let v=s;return()=>{v=(v*1664525+1013904223)&0xffffffff;return(v>>>0)/0xffffffff;};}
-const rng=mkRng(42);
-function fakeIR(r){return Math.round(r()*198-99);}
-
 /* ── DATA ── */
-const RAW=[
-  ['MXWLD','MSCI World Index'],['MXEF','MSCI Emerging Markets Index'],
-  ['MXEA','MSCI EAFE Index'],['MXUSA','MXUSA Index'],
-  ['SPGM','MSCI Global Stock Market ETF'],['MXACW','MSCI ACWI Index'],
-  ['VEA','FTSE Developed Markets ETF'],['VWO','FTSE Emerging Markets ETF'],
-  ['VGK','FTSE Europe ETF'],['VPL','FTSE Pacific ETF'],['FLLA','FTSE Latin America ETF'],
-  ['SPX','S&P 500'],['MID','S&P MidCap 400'],['SML','S&P SmallCap 600'],
-  ['CBTX','CBOE Bitcoin US ETF Index'],['ZAX','ZAX Microcap'],
-  ['CZA','ZAX Mid-Cap ETF'],['IWC','Micro Cap ETF'],['MGC','Mega Cap ETF'],
-  ['SPTM','S&P Composite ETF'],['XOEF','S&P 500 ex-S&P 100 ETF'],
-  ['XOE','S&P 500 Equal Weighted ETF'],
-  ['XLC','Communication Services'],['XLY','Consumer Discretionary'],
-  ['XLP','Consumer Staples'],['XLE','Energy'],['XLF','Finance'],
-  ['XLV','Health Care'],['XLI','Industrials'],['XLB','Materials'],
-  ['XLRE','Real Estate'],['XLK','Tech'],['XLU','Utilities'],
-  ['GLD','Gold'],['SLV','Silver'],
-  ['NDX','Nasdaq 100 Index'],['FTXL','Nasdaq Semiconductor ETF'],
-  ['FTXH','Nasdaq Pharmaceuticals ETF'],['FTXR','Nasdaq Transportation ETF'],
-  ['FTXN','Nasdaq Oil & Gas ETF'],['FTXG','Nasdaq Food & Beverage ETF'],
-  ['FTXO','Nasdaq Bank ETF'],['EKG','Nasdaq Lux Digital Health ETF'],
-  ['CIBR','Nasdaq Cybersecurity ETF'],['ROBT','Nasdaq AI & Robotics ETF'],
-  ['XCI','Computer Technology'],['XBD','Broker/Dealer'],['XAL','Airline'],
-  ['XNG','Natural Gas'],['XOI','Oil'],['XTC','N. American Telecomm'],
-  ['STLL','Steel'],['DDX','Disk Drive'],['DFI','Defense'],
-  ['DRG','Pharmaceutical'],['GDM','Gold Miners'],['HUI','Gold BUGS'],
-  ['HWI','Computer Hardware'],['BTK','Biotechnology'],['NWX','Networking'],
-  ['ILX','Large Cap Growth ETF'],['ILW','Large Cap Value ETF'],
-  ['PXJ','Oil & Gas Services ETF'],['PSI','Semiconductor ETF'],
-  ['PBJ','Food & Beverage ETF'],['PEJ','Leisure & Entertainment ETF'],
-  ['PBE','Biotechnology & Genome ETF'],['PJP','Pharmaceutical ETF'],
-  ['TLT','20 Year Bond ETF'],['TLH','10-20 Year Bond ETF'],
-  ['IEF','7-10 Year Bond ETF'],['IEI','3-7 Year Bond ETF'],
-  ['SHY','1-3 Year Bond ETF'],['SHV','0-1 Year Bond ETF'],
-  ['IRX','13-week T-bill Index'],['FVX','5-Yr T-note Index'],['TNX','10 Yr T-note Index'],
-  ['USO','US Oil Fund'],['UNG','US Natural Gas Fund'],['BNO','US Brent Oil Fund'],
-  ['UGA','US Gasoline Fund'],['TAGS','Agricultural Fund'],['WEAT','Wheat Fund'],
-  ['CANE','Sugar Fund'],['CORN','Corn Fund'],['SOYB','Soybean Fund'],
-  ['FXB','British Pound Sterling Trust'],['FXC','Canadian Dollar Trust'],
-  ['FXE','Euro Trust'],['FXF','Swiss Franc Trust'],['FXY','Japanese Yen Trust'],
-  ['UDN','Dollar Index Bearish Fund'],['UUP','Dollar Index Bullish Fund'],
-  ['USDU','US Dollar Bullish Fund'],
-  ['GBTC','Bitcoin Trust'],['GBAT','Basic Attention Token Trust'],
-  ['BCHG','Bitcoin Cash Trust'],['GTAO','Bitensor Trust'],
-  ['MANA','Decentraland Trust'],['DEFG','Decentralized Finance Trust'],
-  ['ETCG','Ethereum Classic Trust'],['FILG','Filecoin Trust'],
-  ['HZEN','Horizen Trust'],['LTCN','Litecoin Trust'],
-  ['GLIV','Livepeer Trust'],['GSNR','Near Trust'],
-  ['STCK','Stacks Trust'],['GXLM','Stellar Lumens Trust'],['ZCSH','Zcash Trust']
-];
-const ALL=RAW.map(([sym,name])=>({sym,name,ir_90:fakeIR(rng),ir_10:fakeIR(rng),ir_90_3mo:fakeIR(rng),ir_10_3mo:fakeIR(rng)}));
+/* every name and reading comes from mockdata.js */
+const ALL='MXWLD MXEF MXEA MXUSA SPGM MXACW VEA VWO VGK VPL FLLA SPX MID SML CBTX ZAX CZA IWC MGC SPTM XOEF XOE XLC XLY XLP XLE XLF XLV XLI XLB XLRE XLK XLU GLD SLV NDX FTXL FTXH FTXR FTXN FTXG FTXO EKG CIBR ROBT XCI XBD XAL XNG XOI XTC STLL DDX DFI DRG GDM HUI HWI BTK NWX ILX ILW PXJ PSI PBJ PEJ PBE PJP TLT TLH IEF IEI SHY SHV IRX FVX TNX USO UNG BNO UGA TAGS WEAT CANE CORN SOYB FXB FXC FXE FXF FXY UDN UUP USDU GBTC GBAT BCHG GTAO MANA DEFG ETCG FILG HZEN LTCN GLIV GSNR STCK GXLM ZCSH'.split(' ').map(x=>MOCK.get(x)).filter(Boolean)
+  .map(o=>({sym:o.sym,name:o.name,ir_90:o.ir90,ir_10:o.ir10,ir_90_3mo:o.mo90,ir_10_3mo:o.mo10}));
 const DM={};ALL.forEach(d=>DM[d.sym]=d);
 
 /* ── GROUP DEFINITIONS ── */
@@ -662,10 +611,7 @@ function buildHisto(){
 }
 
 /* ── COMPARISON CHARTS ── */
-function mkRngS(sym,off){return mkRng(sym.split('').reduce((a,c)=>a+c.charCodeAt(0),0)+off);}
-function genSeries(sym,off){const r=mkRngS(sym,off);let v=(r()-0.5)*40;return Array.from({length:30},()=>{v=Math.max(-99,Math.min(99,v+(r()-0.5)*18));return Math.round(v);});}
-function dayLabels(){const now=new Date(),out=[];for(let i=29;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);out.push((d.getMonth()+1)+'/'+(d.getDate()));}return out;}
-const DAYS=dayLabels();
+const DAYS=MOCK.dates.slice(-30);
 
 const zband={id:'zband',beforeDraw(chart){
   const{ctx,chartArea:{top,bottom,left,right},scales:{y}}=chart;
@@ -680,8 +626,8 @@ function makeChart(id,barSym,lineSym){
   new Chart(document.getElementById(id).getContext('2d'),{
     type:'bar',
     data:{labels:DAYS,datasets:[
-      {type:'bar',label:barSym,data:genSeries(barSym,0),backgroundColor:'rgba(136,204,68,.45)',borderColor:'rgba(136,204,68,.8)',borderWidth:1,order:2},
-      {type:'line',label:lineSym,data:genSeries(lineSym,77),borderColor:'#3090d8',backgroundColor:'rgba(48,144,216,.04)',borderWidth:2,pointRadius:0,tension:0.3,fill:false,order:1}
+      {type:'bar',label:barSym,data:MOCK.last(barSym,'a',30),backgroundColor:'rgba(136,204,68,.45)',borderColor:'rgba(136,204,68,.8)',borderWidth:1,order:2},
+      {type:'line',label:lineSym,data:MOCK.last(lineSym,'a',30),borderColor:'#3090d8',backgroundColor:'rgba(48,144,216,.04)',borderWidth:2,pointRadius:0,tension:0.3,fill:false,order:1}
     ]},
     options:{responsive:true,maintainAspectRatio:false,animation:false,
       plugins:{legend:{display:false},tooltip:{backgroundColor:'#0d1829',borderColor:'#3090d8',borderWidth:1,titleColor:'#ddeeff',bodyColor:'#8aaccc',titleFont:{family:"'Courier New',monospace",size:10},bodyFont:{family:"'Courier New',monospace",size:10},callbacks:{label:c=>`${c.dataset.label}: ${c.parsed.y>0?'+':''}${c.parsed.y}`}}},

@@ -8,6 +8,7 @@
 <title>Market Implied Risk | Top Down Trading</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="zonechart.js"></script>
+<script src="mockdata.js"></script>
 <style>
 :root {
   --bg:      #08111e;
@@ -251,9 +252,10 @@ table.tg tr:hover td{background:#111e30;}
     <div class="histo-wrap" id="histoWrap"></div>
     <div class="dc">
       <span class="dcl">Daily Comment —</span>
-      The S&amp;P 100 (OEX) sits at <strong>−18</strong> in <strong>Zone 4</strong> on a 90-day basis, and at <strong>+22</strong> in
-      <strong>Zone 3</strong> over 10 days. Energy leads all sectors with XLE at <strong>−44 (Zone 5)</strong>,
-      while Utilities brings up the rear: UTU at <strong>+14 (Zone 3)</strong>.
+      The S&amp;P 100 (OEX) sits at <strong data-mock="OEX ir90"></strong> in <strong data-mock="OEX zone90"></strong> on a 90-day basis, and at
+      <strong data-mock="OEX ir10"></strong> in <strong data-mock="OEX zone10"></strong> over 10 days. Technology leads the sectors, with XLK at
+      <strong data-mock="XLK ir90"></strong> in <strong data-mock="XLK zone90"></strong>, and Energy is next, with XLE at <strong data-mock="XLE ir90"></strong>.
+      Utilities bring up the rear, with XLU at <strong data-mock="XLU ir90"></strong> in <strong data-mock="XLU zone90"></strong>.
     </div>
   </div>
 
@@ -472,34 +474,10 @@ function irStr(v){ return v>0?'+'+v:String(v); }
 function irCls(v){ return v>0?'pg':v<0?'ng':'nu'; }
 
 /* ═══════════════════════════════════════════
-   DATE LABELS (last 90 trading-ish days)
+   DATES AND READINGS (from mockdata.js)
 ═══════════════════════════════════════════ */
-const DATES = (()=>{
-  const a=[];
-  for(let i=89;i>=0;i--){
-    const d=new Date(); d.setDate(d.getDate()-i);
-    a.push(d.toLocaleDateString('en-US',{month:'short',day:'numeric'}));
-  }
-  return a;
-})();
-
-/* ═══════════════════════════════════════════
-   SEEDED RANDOM + DATA GENERATORS
-═══════════════════════════════════════════ */
-function mkRng(seed){
-  let s=seed;
-  return ()=>{ s=(s*1664525+1013904223)&0xffffffff; return (s>>>0)/4294967295; };
-}
-// Generate 90 zone values (1–6) trending to endZone
-function genZone(endZone,seed,vol=0.45){
-  const r=mkRng(seed);
-  const startZone=Math.max(1,Math.min(6,endZone+(r()-.5)*2.4));
-  return Array.from({length:90},(_,i)=>{
-    const t=i/89;
-    const trend=startZone+(endZone-startZone)*t;
-    return Math.max(1,Math.min(6,trend+(r()-.5)*vol*2));
-  });
-}
+const DATES = MOCK.dates;
+const zonePos = (sym,k) => MOCK.s[sym][k].map(MOCK.pos);
 
 /* ═══════════════════════════════════════════
    CHART.JS PLUGINS
@@ -580,7 +558,7 @@ function barColsByZone(data){
    3.10  PHASE CHART  (zone-colored bars)
 ═══════════════════════════════════════════ */
 (()=>{
-  const d = genZone(4,101,0.55);
+  const d = zonePos('PHASE','a');
   new Chart(document.getElementById('cPhase'),{
     type:'bar',
     data:{labels:DATES,datasets:[{
@@ -602,17 +580,10 @@ function barColsByZone(data){
    3.11  MARKET GRAPH  (SPX price vs mean)
 ═══════════════════════════════════════════ */
 (()=>{
-  const MEAN=5650, SD=505;
-  const r=mkRng(202);
-  let px=5540;
-  const prices=[], means=[];
-  for(let i=0;i<90;i++){
-    const chg=(r()-.485)*85;
-    px=Math.max(4400,Math.min(6500,px+chg));
-    prices.push(Math.round(px));
-    means.push(MEAN);
-  }
-  prices[89]=5632; // match -18 Zone 4
+  const prices=MOCK.s.SPX.p, means=MOCK.s.SPX.m;
+  // width of one Zone as a share of the mean
+  const o=MOCK.get('SPX'), Z1=(o.high-o.low)/(o.high+o.low)/3;
+  const yLo=Math.min(...means)*(1-3*Z1), yHi=Math.max(...means)*(1+3*Z1);
 
   // local plugin for price-zone bands
   const priceBandPlugin={
@@ -623,27 +594,14 @@ function barColsByZone(data){
       const {top,bottom,left,right}=chartArea;
       const y=scales.y;
       ctx.save();
-      [
-        [MEAN+2*SD, MEAN+3*SD,'#e8353514'],
-        [MEAN+SD,   MEAN+2*SD,'#e0602014'],
-        [MEAN,      MEAN+SD,  '#7acc0014'],
-        [MEAN-SD,   MEAN,     '#c8a80014'],
-        [MEAN-2*SD, MEAN-SD,  '#22d86014'],
-        [MEAN-3*SD, MEAN-2*SD,'#00d4a014'],
-      ].forEach(([lo,hi,c])=>{
-        const yT=y.getPixelForValue(Math.min(hi,y.max));
-        const yB=y.getPixelForValue(Math.max(lo,y.min));
-        const rTop=Math.max(top,yT), rBot=Math.min(bottom,yB);
-        if(rBot>rTop){ctx.fillStyle=c;ctx.fillRect(left,rTop,right-left,rBot-rTop);}
+      // the Zones move with the mean
+      const x=scales.x, N=means.length;
+      [[2,3,'#e8353514'],[1,2,'#e0602014'],[0,1,'#7acc0014'],[-1,0,'#c8a80014'],[-2,-1,'#22d86014'],[-3,-2,'#00d4a014']].forEach(([lo,hi,c])=>{
+        ctx.beginPath();
+        for(let k=0;k<N;k++) ctx[k?'lineTo':'moveTo'](x.getPixelForValue(k),y.getPixelForValue(means[k]*(1+hi*Z1)));
+        for(let k=N-1;k>=0;k--) ctx.lineTo(x.getPixelForValue(k),y.getPixelForValue(means[k]*(1+lo*Z1)));
+        ctx.closePath(); ctx.fillStyle=c; ctx.fill();
       });
-      // mean line
-      const my=y.getPixelForValue(MEAN);
-      if(my>=top&&my<=bottom){
-        ctx.strokeStyle='rgba(255,255,255,.28)';
-        ctx.lineWidth=1;ctx.setLineDash([5,4]);
-        ctx.beginPath();ctx.moveTo(left,my);ctx.lineTo(right,my);ctx.stroke();
-        ctx.setLineDash([]);
-      }
       ctx.restore();
     }
   };
@@ -670,7 +628,7 @@ function barColsByZone(data){
       },
       scales:{
         y:{
-          min:MEAN-3*SD, max:MEAN+3*SD,
+          min:yLo, max:yHi,
           grid:{color:'rgba(255,255,255,.05)'},
           ticks:{color:'#5a7a9a',font:{size:8,family:'Courier New'},
                  callback:v=>'$'+(v/1000).toFixed(1)+'k'},
@@ -686,15 +644,16 @@ function barColsByZone(data){
 /* ═══════════════════════════════════════════
    COMBO CHART BUILDER  (bar=90-day, line=10-day)
 ═══════════════════════════════════════════ */
-function makeCombo(id,s90,s10,barClr,lineClr,ez90=4,ez10=3,v90=0.4,v10=0.75){
-  const d90=genZone(ez90,s90,v90);
-  const d10=genZone(ez10,s10,v10);
+// bars: first issue and horizon; line: second. 'a' = 90-day, 'b' = 10-day
+function makeCombo(id,bar,line,barClr,lineClr){
+  const d90=zonePos(...bar), d10=zonePos(...line);
+  const same=bar[0]===line[0], nm=x=>same?(x[1]==='a'?'90-Day Implied Risk':'10-Day Implied Risk'):x[0]+' 90-Day Implied Risk';
   new Chart(document.getElementById(id),{
     type:'bar',
     data:{labels:DATES,datasets:[
-      {type:'bar', label:'90-Day Implied Risk', data:d90,
+      {type:'bar', label:nm(bar), data:d90,
        backgroundColor:barClr+'99',borderColor:barClr,borderWidth:0.4,borderRadius:1},
-      {type:'line',label:'10-Day Implied Risk', data:d10,
+      {type:'line',label:nm(line), data:d10,
        borderColor:lineClr,borderWidth:1.6,pointRadius:0,fill:false,tension:0.35}
     ]},
     options:{
@@ -708,13 +667,13 @@ function makeCombo(id,s90,s10,barClr,lineClr,ez90=4,ez10=3,v90=0.4,v10=0.75){
 /* ═══════════════════════════════════════════
    3.12  COST OF MONEY  (TNX bar + IRX line)
 ═══════════════════════════════════════════ */
-makeCombo('cRates',301,302,'#c8a800','#e06020',5,3,0.38,0.55);
+makeCombo('cRates',['TNX','a'],['IRX','a'],'#c8a800','#e06020');
 
 /* ═══════════════════════════════════════════
    3.13  VIX  (line only)
 ═══════════════════════════════════════════ */
 (()=>{
-  const d=genZone(3,401,0.5);
+  const d=zonePos('VIX','a');
   new Chart(document.getElementById('cVIX'),{
     type:'line',
     data:{labels:DATES,datasets:[{
@@ -734,47 +693,25 @@ makeCombo('cRates',301,302,'#c8a800','#e06020',5,3,0.38,0.55);
    3.14  DJX    3.15  CBTX
    3.16  GLD/SLV  3.17  GLD/CBTX
 ═══════════════════════════════════════════ */
-makeCombo('cDJX',   501,502,'#3090d8','#22d860',4,3,0.42,0.7);
-makeCombo('cCBTX',  601,602,'#3090d8','#f7931a',5,4,0.9,1.15);
-makeCombo('cGLDSLV',701,702,'#ffd700','#c0c0c0',2,2,0.4,0.5);
-makeCombo('cGLDBTC',801,802,'#ffd700','#f7931a',2,5,0.4,0.9);
+makeCombo('cDJX',['DJX','a'],['DJX','b'],'#3090d8','#22d860');
+makeCombo('cCBTX',['CBTX','a'],['CBTX','b'],'#3090d8','#f7931a');
+makeCombo('cGLDSLV',['GLD','a'],['SLV','a'],'#ffd700','#c0c0c0');
+makeCombo('cGLDBTC',['GLD','a'],['CBTX','a'],'#ffd700','#f7931a');
 
 /* ═══════════════════════════════════════════
    TOGGLE DATA  3.8 / 3.9
 ═══════════════════════════════════════════ */
+const mrows = l => l.split(' ').map(x=>MOCK.get(x)).filter(Boolean).map(o=>({sym:o.sym,nm:o.name,i90:o.ir90,i10:o.ir10,m90:o.mo90,m10:o.mo10}));
 const TDATA = {
   wld:{
     period:90,
     sortF:'ir',sortD:1,   // dir: 1=weak-first (highest IR on top)
-    rows:[
-      {sym:'MXWLD',nm:'MSCI World Index',             i90:+15,i10:+8, m90:+22,m10:+12},
-      {sym:'MXEF', nm:'MSCI Emerging Markets Index',  i90:+31,i10:+45,m90:+18,m10:+28},
-      {sym:'MXEA', nm:'MSCI EAFE Index',              i90:+22,i10:+19,m90:+28,m10:+22},
-      {sym:'MXUSA',nm:'MXUSA Index',                  i90:-18,i10:-22,m90:-8, m10:-12},
-      {sym:'SPGM', nm:'MSCI Global Stock Market ETF', i90:-5, i10:+12,m90:+3, m10:+8 },
-      {sym:'MXACW',nm:'MSCI ACWI Index',              i90:+8, i10:+14,m90:+15,m10:+18},
-      {sym:'VEA',  nm:'FTSE Developed Markets ETF',   i90:+19,i10:+25,m90:+22,m10:+20},
-      {sym:'VWO',  nm:'FTSE Emerging Markets ETF',    i90:+28,i10:+38,m90:+12,m10:+22},
-      {sym:'VGK',  nm:'FTSE Europe ETF',              i90:+24,i10:+30,m90:+18,m10:+25},
-      {sym:'VPL',  nm:'FTSE Pacific ETF',             i90:+11,i10:+6, m90:+19,m10:+15},
-      {sym:'FLLA', nm:'FTSE Latin America ETF',       i90:+35,i10:+42,m90:+20,m10:+30},
-    ]
+    rows:mrows('MXWLD MXEF MXEA MXUSA SPGM MXACW VEA VWO VGK VPL FLLA')
   },
   brd:{
     period:90,
     sortF:'ir',sortD:1,
-    rows:[
-      {sym:'SPX', nm:'S&P 500',                       i90:-18,i10:+22,m90:-5, m10:+10},
-      {sym:'MID', nm:'S&P MidCap 400',                i90:+12,i10:+28,m90:+8, m10:+18},
-      {sym:'SML', nm:'S&P SmallCap 600',              i90:+25,i10:+35,m90:+15,m10:+22},
-      {sym:'CBTX',nm:'CBOE Bitcoin ETF Index',        i90:-55,i10:-38,m90:-42,m10:-30},
-      {sym:'ZAX', nm:'ZAX Microcap Index',            i90:+18,i10:+22,m90:+10,m10:+15},
-      {sym:'CZA', nm:'ZAX Mid-Cap ETF',               i90:+8, i10:+15,m90:+5, m10:+10},
-      {sym:'IWC', nm:'Micro Cap ETF',                 i90:+22,i10:+30,m90:+16,m10:+24},
-      {sym:'MGC', nm:'Mega Cap ETF',                  i90:-12,i10:-5, m90:-8, m10:-3 },
-      {sym:'SPTM',nm:'S&P Composite ETF',             i90:-8, i10:+12,m90:-2, m10:+6 },
-      {sym:'XOEF',nm:"S&P 500 ex-S&P 100 ETF",       i90:+5, i10:+18,m90:+2, m10:+10},
-    ]
+    rows:mrows('SPX MID SML CBTX ZAX CZA IWC MGC SPTM XOEF')
   }
 };
 
@@ -835,115 +772,12 @@ renderTog('brd');
 (()=>{
   // 100 OEX member stocks + OEX index itself (isIdx:true)
   // Sorted by IR descending (Zone 1 = leftmost, Zone 6 = rightmost)
-  const stocks = [
-    // ── Zone 1 ──────────────────────────
-    {s:'HAL',  ir: 88, z:1, sl:2},
-    {s:'COP',  ir: 75, z:1, sl:3},
-    {s:'XOM',  ir: 70, z:1, sl:4},
-    {s:'CVX',  ir: 68, z:1, sl:4},
-    // ── Zone 2 ──────────────────────────
-    {s:'CHTR', ir: 65, z:2, sl:1},
-    {s:'NFLX', ir: 60, z:2, sl:1},
-    {s:'AAPL', ir: 56, z:2, sl:2},
-    {s:'MSFT', ir: 52, z:2, sl:2},
-    {s:'INTC', ir: 48, z:2, sl:3},
-    {s:'DIS',  ir: 44, z:2, sl:3},
-    {s:'AMZN', ir: 43, z:2, sl:3},
-    {s:'PYPL', ir: 40, z:2, sl:4},
-    {s:'GOOG', ir: 38, z:2, sl:4},
-    {s:'F',    ir: 35, z:2, sl:4},
-    {s:'GM',   ir: 34, z:2, sl:4},
-    // ── Zone 3 ──────────────────────────
-    {s:'GOOGL',ir: 32, z:3, sl:1},
-    {s:'AMD',  ir: 30, z:3, sl:1},
-    {s:'TSLA', ir: 28, z:3, sl:1},
-    {s:'ACN',  ir: 26, z:3, sl:1},
-    {s:'META', ir: 25, z:3, sl:2},
-    {s:'NVDA', ir: 23, z:3, sl:2},
-    {s:'CMCSA',ir: 21, z:3, sl:2},
-    {s:'T',    ir: 19, z:3, sl:2},
-    {s:'VZ',   ir: 18, z:3, sl:2},
-    {s:'TMUS', ir: 16, z:3, sl:3},
-    {s:'MO',   ir: 15, z:3, sl:3},
-    {s:'PM',   ir: 14, z:3, sl:3},
-    {s:'PFE',  ir: 13, z:3, sl:3},
-    {s:'CSCO', ir: 11, z:3, sl:3},
-    {s:'MMM',  ir: 10, z:3, sl:3},
-    {s:'MRK',  ir:  9, z:3, sl:3},
-    {s:'DOW',  ir:  8, z:3, sl:4},
-    {s:'KHC',  ir:  6, z:3, sl:4},
-    {s:'USB',  ir:  4, z:3, sl:4},
-    {s:'EMR',  ir:  3, z:3, sl:4},
-    {s:'WFC',  ir:  2, z:3, sl:4},
-    {s:'AMT',  ir:  1, z:3, sl:4},
-    // ── Zone 4  (OEX index = isIdx) ─────
-    {s:'BAC',  ir: -2, z:4, sl:1},
-    {s:'GE',   ir: -3, z:4, sl:1},
-    {s:'LIN',  ir: -5, z:4, sl:1},
-    {s:'C',    ir: -6, z:4, sl:1},
-    {s:'IBM',  ir: -8, z:4, sl:1},
-    {s:'BK',   ir: -9, z:4, sl:2},
-    {s:'AIG',  ir:-11, z:4, sl:2},
-    {s:'MET',  ir:-13, z:4, sl:2},
-    {s:'DUK',  ir:-15, z:4, sl:2},
-    {s:'EXC',  ir:-17, z:4, sl:2},
-    {s:'OEX',  ir:-18, z:4, sl:3, isIdx:true},  // ← THE INDEX
-    {s:'SO',   ir:-19, z:4, sl:3},
-    {s:'CL',   ir:-20, z:4, sl:3},
-    {s:'NEE',  ir:-22, z:4, sl:3},
-    {s:'KO',   ir:-23, z:4, sl:3},
-    {s:'PG',   ir:-25, z:4, sl:3},
-    {s:'MDLZ', ir:-27, z:4, sl:4},
-    {s:'ABT',  ir:-28, z:4, sl:4},
-    {s:'JNJ',  ir:-30, z:4, sl:4},
-    {s:'MDT',  ir:-32, z:4, sl:4},
-    {s:'PEP',  ir:-33, z:4, sl:4},
-    // ── Zone 5 ──────────────────────────
-    {s:'MCD',  ir:-34, z:5, sl:1},
-    {s:'TXN',  ir:-36, z:5, sl:1},
-    {s:'SBUX', ir:-38, z:5, sl:1},
-    {s:'CVS',  ir:-39, z:5, sl:1},
-    {s:'BMY',  ir:-40, z:5, sl:1},
-    {s:'UNH',  ir:-42, z:5, sl:1},
-    {s:'DHR',  ir:-44, z:5, sl:2},
-    {s:'BA',   ir:-46, z:5, sl:2},
-    {s:'TMO',  ir:-47, z:5, sl:2},
-    {s:'ABBV', ir:-49, z:5, sl:2},
-    {s:'LLY',  ir:-50, z:5, sl:2},
-    {s:'GILD', ir:-51, z:5, sl:2},
-    {s:'AMGN', ir:-54, z:5, sl:3},
-    {s:'SCHW', ir:-56, z:5, sl:3},
-    {s:'BLK',  ir:-58, z:5, sl:3},
-    {s:'GS',   ir:-60, z:5, sl:4},
-    {s:'MS',   ir:-62, z:5, sl:4},
-    {s:'JPM',  ir:-64, z:5, sl:4},
-    {s:'MA',   ir:-66, z:5, sl:4},
-    // ── Zone 6 ──────────────────────────
-    {s:'V',    ir:-67, z:6, sl:1},
-    {s:'AXP',  ir:-70, z:6, sl:1},
-    {s:'CAT',  ir:-72, z:6, sl:1},
-    {s:'COF',  ir:-73, z:6, sl:1},
-    {s:'BRK.B',ir:-74, z:6, sl:1},
-    {s:'WMT',  ir:-76, z:6, sl:2},
-    {s:'LMT',  ir:-77, z:6, sl:2},
-    {s:'LOW',  ir:-78, z:6, sl:2},
-    {s:'TGT',  ir:-79, z:6, sl:2},
-    {s:'DE',   ir:-81, z:6, sl:2},
-    {s:'HD',   ir:-82, z:6, sl:2},
-    {s:'COST', ir:-84, z:6, sl:3},
-    {s:'GD',   ir:-85, z:6, sl:3},
-    {s:'NKE',  ir:-86, z:6, sl:3},
-    {s:'HON',  ir:-87, z:6, sl:3},
-    {s:'QCOM', ir:-88, z:6, sl:3},
-    {s:'AVGO', ir:-90, z:6, sl:3},
-    {s:'RTX',  ir:-91, z:6, sl:4},
-    {s:'INTU', ir:-93, z:6, sl:4},
-    {s:'UNP',  ir:-95, z:6, sl:4},
-    {s:'ADBE', ir:-96, z:6, sl:4},
-    {s:'UPS',  ir:-97, z:6, sl:4},
-    {s:'CRM',  ir:-98, z:6, sl:4},
-    {s:'NOW',  ir:-99, z:6, sl:4},
-  ];
+  // slots are four equal steps across each Zone, the same as on the Sector page
+  const EDGE=[91,83,75,67,59,52,43,34,26,18,9,1,-8,-17,-25,-33,-42,-51,-58,-66,-74,-82,-90,-99];
+  const stocks = MOCK.lists.OEX
+    .map(x=>MOCK.get(x)).filter(Boolean).map(o=>{const k=EDGE.findIndex(e=>o.ir90>=e);
+      return {s:o.sym, n:o.name, ir:o.ir90, z:Math.floor(k/4)+1, sl:k%4+1, isIdx:o.sym==='OEX'};})
+    .sort((a,b)=>b.ir-a.ir);
 
   /* SVG constants */
   const W=940, H=272, OW=28, BX=28, BW=884, BY=207, SH=13, FS=9;
