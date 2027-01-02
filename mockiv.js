@@ -348,3 +348,5 @@ MOCK.ivs={"NVDA":[22,38,66,-10],
 "ELV":[59,28,51,-2],
 "DVA":[45,24,46,-4],
 "MCK":[75,27,44,2]};
+/* strategy ETFs: implied volatility as a percent of SPY's, today and usual */
+MOCK.ivq={"JEPI": [71, 63], "SPYI": [71, 75], "XYLD": [71, 75]};

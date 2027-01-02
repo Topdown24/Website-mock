@@ -385,6 +385,18 @@ body{background:#08111e;color:#ddeeff;font-family:'Rajdhani',sans-serif;overflow
           </div>
         </div>
       </div>
+      <div class="rt-wrap" style="margin-top:10px">
+        <div class="rt-hdr">
+          <span class="rt-title">Strategy ETFs vs. SPX</span><span style="font-size:10px;color:#5a7a9a">What their options cost next to SPX options</span>
+        </div>
+        <table class="ir-table">
+          <thead><tr>
+            <th>Ticker</th><th>Name</th><th style="text-align:center">IR</th><th style="text-align:center">Zn</th><th style="text-align:center">IV</th>
+            <th style="text-align:center">Percent of SPX IV</th><th style="text-align:center">Usual</th><th>Options Compared With SPX</th>
+          </tr></thead>
+          <tbody id="strat-c-tbody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>
@@ -547,6 +559,12 @@ function renderHV(){
   const {k,dir}=hvSort,rows='SPY XLC XLY XLP XLE XLF XLV XLI XLK XLB XLRE XLU'.split(' ').map(IVX).sort((a,b)=>(b[k]-a[k])*dir);
   document.getElementById('strat-a-rt-tbody').innerHTML=rows.map(r=>`<tr><td class="ck">${r.sym}</td><td style="color:#5a7a9a;font-size:10px">${r.sym==='SPY'?'S&P 500 ETF':r.name}</td><td style="text-align:center">${r.iv}%</td><td style="text-align:center;color:#5a7a9a">${r.lo}–${r.hi}%</td><td style="text-align:center">${scTag(r.sc)}</td><td style="text-align:center">${r.sym==='SPY'?'—':irFmt(r.vs)+'%'}</td></tr>`).join('');
   ['iv','sc','vs'].forEach(f=>{const on=f===k,a=document.getElementById('hv-arr-'+f);a.textContent=on?(dir===1?'↓':'↑'):'↕';a.classList.toggle('active',on);document.getElementById('hv-th-'+f).classList.toggle('sort-active',on);});
+}
+// ── STRATEGY ETFS VS. SPX ───────────────────────────────────
+function renderSE(){
+  document.getElementById('strat-c-tbody').innerHTML=['SPY','JEPI','SPYI','XYLD'].map(s=>{
+    const o=MOCK.get(s),q=MOCK.ivq[s],d=q?q[0]-q[1]:0,w=!q?'—':d>=3?'More expensive than usual':d<=-3?'Cheaper than usual':'About as usual';
+    return `<tr><td class="ck">${s}</td><td style="color:#5a7a9a;font-size:10px">${s==='SPY'?'S&P 500 ETF':o.name}</td><td class="ci"><span class="${irCls(o.ir90)}">${irFmt(o.ir90)}</span></td><td class="cz">${zoneBadge(irToZone(o.ir90))}</td><td style="text-align:center">${o.iv}%</td><td style="text-align:center">${q?q[0]+'%':'—'}</td><td style="text-align:center;color:#5a7a9a">${q?q[1]+'%':'—'}</td><td>${w}</td></tr>`;}).join('');
 }
 // ── SECTOR OPTION STRATEGIES ─────────────────────────────────
 const osSort={k:'ir90',dir:1};
@@ -736,7 +754,7 @@ RT_DATA['sec-a']=DATA_SEC_A;RT_DATA['sec-b']=DATA_SEC_B;
 buildHistogram('histo-mkt',DATA_MKT);
 buildHistogram('histo-sec',DATA_SEC_FULL);
 buildHistogram('histo-strat',DATA_STRAT_HISTO);
-renderOS();renderHV();stockIV();
+renderOS();renderHV();stockIV();renderSE();
 buildDensityHistogram('histo-stk',DENSITY_COUNTS);
 buildZoneChart('chart-spy',SPY_Z90,SPY_Z10,DATES30);
 buildZoneChart('chart-rsp',RSP_Z90,RSP_Z10,DATES30);
